@@ -1352,8 +1352,10 @@ public partial class MainWindow : Window
                 wanted.Add(("DARNER_MENU_S_OUT", NvSelectedTag(NvSOutBox), ""));
             }
             else
+            {
                 wanted.Add(("DARNER_MENU_RES", NvSelectedTag(NvXResBox), "1440"));
                 wanted.Add(("DARNER_ASPECT", NvSelectedTag(NvAspectBox), ""));
+            }
 
             wanted.AddRange(NvOtherWanted());
 

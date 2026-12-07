@@ -627,6 +627,7 @@ public partial class MainWindow
 
         if (_oneClickUpdateReady)
         {
+            if (OneClickBusy(p)) return;
             _oneClickUpdateReady = false;
             UpdateOneClickState();
             if (IsNvidiaProfile(p))
@@ -687,9 +688,22 @@ public partial class MainWindow
         }
     }
 
+    /// <summary>
+    /// True, with a note under the buttons, while the runner's own page is busy (a download, a build or the game).
+    /// Quick Play calls the handlers of that page directly, so its buttons being greyed out there does not stop it:
+    /// without this, Build started a second build and Play stopped the game that was running.
+    /// </summary>
+    private bool OneClickBusy(RunnerProfile p)
+    {
+        var busy = IsNvidiaProfile(p) ? _nvidiaBusy || _nvidiaRunning : Progress.IsIndeterminate || _launchCts != null;
+        if (busy) OneClickStatusText.Text = "Something is still running for this runner. Wait until it has finished, or stop the game on its page.";
+        return busy;
+    }
+
     private void OneClickBuild_Click(object sender, RoutedEventArgs e)
     {
         if (OneClickProfile is not { } p || IsNvidiaProfile(p)) return;
+        if (OneClickBusy(p)) return;
         RunnerBox.SelectedItem = _launchProfiles.FirstOrDefault(x => x.Id == p.Id);
         LaunchNavButton.IsChecked = true;
         Install_Click(this, new RoutedEventArgs());   // Build with Review Before Build on, else download and build
@@ -705,6 +719,7 @@ public partial class MainWindow
             return;
         }
         if (OneClickProfile is not { } p) return;
+        if (OneClickBusy(p)) return;
         if (IsNvidiaProfile(p))
         {
             NvidiaNavButton.IsChecked = true;

@@ -24,6 +24,7 @@ public partial class MainWindow
     /// <summary>The text for a failed CNF page request. A network failure (site blocked or down) gets a plain explanation; other errors keep their message.</summary>
     private static string CnfReadError(string what, Exception ex, string? site = null)
     {
+        if (ex is GitHubRateLimitException) return ex.Message;   // not a network fault: the message says what it is
         if (!IsNetworkError(ex)) return what + ": " + ex.Message;
         if (string.IsNullOrEmpty(site) || string.Equals(site, CnfSite, StringComparison.OrdinalIgnoreCase))
             return CnfUnreachableText;

@@ -1063,8 +1063,10 @@ public partial class MainWindow
     private static bool CnfIsKeptFile(string relative)
     {
         var r = relative.Replace('\\', '/').TrimStart('/');
+        // options.ini holds the frame rate and stream budget the user set: an update zip does not carry it either.
         return r.StartsWith("data/", StringComparison.OrdinalIgnoreCase)
-            || r.StartsWith("mods/", StringComparison.OrdinalIgnoreCase);
+            || r.StartsWith("mods/", StringComparison.OrdinalIgnoreCase)
+            || r.Equals("options.ini", StringComparison.OrdinalIgnoreCase);
     }
 
     private void CnfErrorFix_Click(object sender, RoutedEventArgs e) =>

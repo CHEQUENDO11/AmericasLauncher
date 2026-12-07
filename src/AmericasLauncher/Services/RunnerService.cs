@@ -252,7 +252,14 @@ public sealed class RunnerService
                 s => { lock (lines) lines.Add(s); }, cts.Token);
 
             if (code != 0)
-                return RunnerHealthState.Broken;
+            {
+                // Only an answer that says the repository is gone makes it Broken. No internet, a blocked site or a
+                // server that is down says nothing about the repository: the runner keeps the state its files give.
+                bool gone;
+                lock (lines) gone = lines.Any(IsRepositoryGoneLine);
+                if (gone) return RunnerHealthState.Broken;
+                return IsInstalled(p) ? RunnerHealthState.UpToDate : RunnerHealthState.NotInstalled;
+            }
 
             if (!IsInstalled(p))
                 return RunnerHealthState.NotInstalled;
@@ -409,6 +416,16 @@ public sealed class RunnerService
 
     /// <summary>Runners that use the Stable / Experimental source channels (Vodka and VIctory-Bogdy).</summary>
     public static bool IsChannelRunner(RunnerProfile? p) => p?.Id is "vodka" or "victory-bogdy";
+
+    /// <summary>
+    /// True for the lines git prints when the server answered that the repository does not exist (or, for a deleted or
+    /// private one, asked for a sign-in that the launcher never gives).
+    /// </summary>
+    private static bool IsRepositoryGoneLine(string line) =>
+        line.Contains("not found", StringComparison.OrdinalIgnoreCase)
+        || line.Contains("Authentication failed", StringComparison.OrdinalIgnoreCase)
+        || line.Contains("could not read Username", StringComparison.OrdinalIgnoreCase)
+        || line.Contains("does not appear to be a git repository", StringComparison.OrdinalIgnoreCase);
 
     public static bool HasSource(RunnerProfile p) => Directory.Exists(Path.Combine(SourceDir(p), ".git"));
 

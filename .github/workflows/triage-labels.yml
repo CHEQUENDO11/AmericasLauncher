@@ -1,0 +1,83 @@
+name: Triage labels
+
+# Labels a new issue or discussion with its runner and its part of the launcher, so posts about the same thing can
+# be found together. The runner comes from the form's "Runner" field; a post without the form is matched on words
+# in its title. Labels that do not exist yet are created. Nothing is closed and no comment is written.
+
+on:
+  issues:
+    types: [opened]
+  discussion:
+    types: [created]
+
+permissions:
+  issues: write
+  discussions: write
+
+jobs:
+  label:
+    name: Add runner and area labels
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const item = context.payload.issue ?? context.payload.discussion;
+            const title = (item.title ?? '').toLowerCase();
+            const body = item.body ?? '';
+
+            // The value under a form heading such as "### Runner".
+            const field = name => {
+              const m = body.match(new RegExp('###\\s*' + name + '\\s*\\n+([^\\n]+)', 'i'));
+              return m ? m[1].trim().toLowerCase() : '';
+            };
+
+            // Form value (or a word in the title) -> label.
+            const runners = [
+              ['runner: vodka', /vodka|voka/],
+              ['runner: darner', /darner/],
+              ['runner: victory', /sandbar|bogdy|victory/],
+              ['runner: larpcity', /larpcity|larp city|community cnf/],
+              ['runner: larp-amd', /larp-amd|larp amd/],
+              ['runner: gimzzy', /gimzzy/],
+              ['runner: cnf', /original cnf|\bcnf\b/],
+            ];
+            // Saves and mods first: "cannot install mods" is about mods.
+            const areas = [
+              ['area: saves', /\bsaves?\b|savegame/],
+              ['area: mods', /\bmods?\b|trainer|menyoo/],
+              ['area: install', /install or build|\binstall|\bbuild|exit code|download/],
+              ['area: launch', /starting the game|crash|black screen|won't start|not start/],
+              ['area: settings', /settings|resolution|ultrawide/],
+              ['area: folders', /folders or storage|\bfolder|storage/],
+              ['area: update', /launcher update|auto update/],
+              ['area: translation', /translation|language/],
+            ];
+            const pick = (table, formValue) => {
+              const text = formValue && !/^none|^something else|^_no response_/.test(formValue) ? formValue : title;
+              const hit = table.find(([, re]) => re.test(text));
+              return hit ? hit[0] : null;
+            };
+            const labels = [pick(runners, field('Runner')), pick(areas, field('Part of the launcher'))].filter(Boolean);
+            if (labels.length === 0) return;
+
+            const { owner, repo } = context.repo;
+            const ids = [];
+            for (const name of labels) {
+              let label;
+              try {
+                label = (await github.rest.issues.getLabel({ owner, repo, name })).data;
+              } catch (e) {
+                if (e.status !== 404) throw e;
+                label = (await github.rest.issues.createLabel({
+                  owner, repo, name, color: name.startsWith('runner') ? '1d76db' : 'c5def5',
+                })).data;
+              }
+              ids.push(label.node_id);
+            }
+
+            // One call for both kinds: an issue and a discussion are both "labelable".
+            await github.graphql(
+              'mutation($id: ID!, $labels: [ID!]!) { addLabelsToLabelable(input: { labelableId: $id, labelIds: $labels }) { clientMutationId } }',
+              { id: item.node_id, labels: ids });
+            core.info('Added: ' + labels.join(', '));

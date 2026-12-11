@@ -16,8 +16,8 @@ namespace AmericasLauncher;
 /// </summary>
 public partial class MainWindow
 {
-    private const string CommunityApi = "https://git.larpcity.xyz/api/v1/repos/larpcity/larp";
-    private const string CommunityPage = "https://git.larpcity.xyz/larpcity/larp";
+    private const string CommunityApi = "https://api.github.com/repos/larpcity/larp";
+    private const string CommunityPage = "https://github.com/larpcity/larp";
     private const string AmdApi = "https://api.github.com/repos/iceboerg00/larp-amd";
     private const string AmdPage = "https://github.com/iceboerg00/larp-amd";
     private const string GimzzyApi = "https://git.gtahub.st/api/v1/repos/gimzzy/GimzzyLarp";
@@ -48,6 +48,7 @@ public partial class MainWindow
             return CommunityLinuxUrl(release);
 
         bool amd = string.Equals(platform, "Windows-AMD", StringComparison.OrdinalIgnoreCase);
+        bool arc = string.Equals(platform, "Windows-Arc", StringComparison.OrdinalIgnoreCase);
         if (!release.TryGetProperty("assets", out var assets) || assets.ValueKind != JsonValueKind.Array) return "";
         string? windowsFull = null;
         foreach (var asset in assets.EnumerateArray())
@@ -59,6 +60,12 @@ public partial class MainWindow
             if (amd)
             {
                 if (name.EndsWith("-windows-amd-FULL.zip", StringComparison.OrdinalIgnoreCase))
+                    return url;
+                continue;
+            }
+            if (arc)
+            {
+                if (name.EndsWith("-windows-arc-FULL.zip", StringComparison.OrdinalIgnoreCase))
                     return url;
                 continue;
             }
@@ -121,6 +128,15 @@ public partial class MainWindow
             {
                 var first = File.ReadLines(Path.Combine(folder, "BUILD.txt")).FirstOrDefault() ?? "";
                 return first.Contains("AMD", StringComparison.OrdinalIgnoreCase) && File.Exists(Path.Combine(folder, "bin", "larp.exe"));
+            }
+            catch { return false; }
+        }
+        if (string.Equals(platform, "Windows-Arc", StringComparison.OrdinalIgnoreCase))
+        {
+            try
+            {
+                var first = File.ReadLines(Path.Combine(folder, "BUILD.txt")).FirstOrDefault() ?? "";
+                return first.Contains("Arc", StringComparison.OrdinalIgnoreCase) && File.Exists(Path.Combine(folder, "bin", "larp.exe"));
             }
             catch { return false; }
         }
@@ -221,6 +237,8 @@ public partial class MainWindow
         }
         if (string.Equals(platform, "Windows-AMD", StringComparison.OrdinalIgnoreCase))
             Add("Windows AMD", CommunityFullUrl(release, "Windows-AMD"));
+        else if (string.Equals(platform, "Windows-Arc", StringComparison.OrdinalIgnoreCase))
+            Add("Windows Arc", CommunityFullUrl(release, "Windows-Arc"));
         else if (string.Equals(platform, "Linux", StringComparison.OrdinalIgnoreCase))
             Add("Linux", CommunityFullUrl(release, "Linux"));
         else

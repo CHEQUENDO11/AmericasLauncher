@@ -2215,8 +2215,27 @@
 
                                                 <!-- Play is the primary action; Stop sits beside it -->
                                                 <WrapPanel Margin="0,22,0,0">
-                                                    <Button x:Name="CnfPlaySButton" Style="{StaticResource SubPagePlayButton}" ContentTemplate="{StaticResource PlayIconContent}" Content="Play Series S" Padding="24,10" Margin="0,0,10,8" Click="CnfPlayS_Click"/>
-                                                    <Button x:Name="CnfPlayXButton" Style="{StaticResource SubPagePlayButton}" ContentTemplate="{StaticResource PlayIconContent}" Content="Play Series X" Padding="24,10" Margin="0,0,10,8" Click="CnfPlayX_Click"/>
+                                                    <Button x:Name="CnfPlayButton" Style="{StaticResource SubPagePlayButton}" ContentTemplate="{StaticResource PlayIconContent}" Content="Play" Padding="24,10" Margin="0,0,10,8" Click="CnfPlay_Click"/>
+                                                    <!-- Console switch: one sliding thumb under the two labels. Play uses the selected console. -->
+                                                    <Grid x:Name="CnfConsoleSwitch" Width="200" Height="44" Margin="0,0,0,8" VerticalAlignment="Center">
+                                                        <Border CornerRadius="22" Background="{DynamicResource Surface.Input}" BorderBrush="{DynamicResource Border.Input}" BorderThickness="1"/>
+                                                        <Border x:Name="CnfConsoleThumb" Width="96" Height="36" Margin="3,0,0,0" HorizontalAlignment="Left" CornerRadius="18"
+                                                                Background="{DynamicResource Accent.Red}" IsHitTestVisible="False">
+                                                            <Border.RenderTransform>
+                                                                <TranslateTransform x:Name="CnfConsoleThumbOffset" X="0"/>
+                                                            </Border.RenderTransform>
+                                                        </Border>
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*"/>
+                                                                <ColumnDefinition Width="*"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <Button x:Name="CnfConsoleSButton" Grid.Column="0" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource Text.OnAccent}"
+                                                                    Content="Series S" FontWeight="SemiBold" Cursor="Hand" Click="CnfConsoleS_Click"/>
+                                                            <Button x:Name="CnfConsoleXButton" Grid.Column="1" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource Text.OnAccent}"
+                                                                    Content="Series X" FontWeight="SemiBold" Cursor="Hand" Click="CnfConsoleX_Click"/>
+                                                        </Grid>
+                                                    </Grid>
                                                     <!-- Stop only appears while CNF runs; idle, a dimmed button would just be noise on the art -->
                                                     <Button x:Name="CnfStopButton" Content="Stop" MinHeight="44" MinWidth="88" Padding="20,8" Margin="0,0,8,8" IsEnabled="False" Click="CnfStop_Click">
                                                         <Button.Style>

@@ -237,8 +237,8 @@ public partial class MainWindow
         if (CnfSetDefaultFolderButton != null)
             CnfSetDefaultFolderButton.Visibility = string.IsNullOrWhiteSpace(CnfActiveFolderOverride) ? Visibility.Collapsed : Visibility.Visible;
         if (CnfOriginalWarningText != null) CnfOriginalWarningText.Visibility = CnfActive == CnfRunner.Original ? Visibility.Visible : Visibility.Collapsed;
-        CnfPlaySButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
-        CnfPlayXButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
+        CnfPlayButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
+        ApplyCnfConsoleThumb(animate: false);
         CnfStopButton.IsEnabled = _cnfRunning;
         UpdateCnfCards(hasUpdate);
         // The error guide is for LarpCity only (the Community runner).
@@ -1005,6 +1005,43 @@ public partial class MainWindow
         Process.Start(new ProcessStartInfo("https://larpcity.xyz/wiki/errors.html") { UseShellExecute = true });
 
     private void CnfPlayS_Click(object sender, RoutedEventArgs e) => _ = CnfRunAsync("series-s.cmd");
+
+    /// <summary>Play starts the console the switch shows: Series X when the switch is on X, otherwise Series S.</summary>
+    private void CnfPlay_Click(object sender, RoutedEventArgs e) =>
+        _ = CnfRunAsync(CnfSelectedIsX() ? "series-x.cmd" : "series-s.cmd");
+
+    private bool CnfSelectedIsX() => _config.OneClickCnfConsole == "x";
+
+    private void CnfConsoleS_Click(object sender, RoutedEventArgs e) => SetCnfConsole(isX: false);
+
+    private void CnfConsoleX_Click(object sender, RoutedEventArgs e) => SetCnfConsole(isX: true);
+
+    /// <summary>Saves the chosen console (shared with Quick Play) and slides the thumb to it.</summary>
+    private void SetCnfConsole(bool isX)
+    {
+        _config.OneClickCnfConsole = isX ? "x" : "s";
+        try { _configService.Save(_config); } catch { }
+        ApplyCnfConsoleThumb(animate: true);
+    }
+
+    /// <summary>Moves the thumb under the selected label. The track is 200 px; the thumb is 96 px with 3 px margin on the left.</summary>
+    private void ApplyCnfConsoleThumb(bool animate)
+    {
+        if (CnfConsoleThumbOffset is null) return;
+        double target = CnfSelectedIsX() ? 101 : 0;
+        if (!animate)
+        {
+            // A held animation would override a direct value, so clear it first.
+            CnfConsoleThumbOffset.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, null);
+            CnfConsoleThumbOffset.X = target;
+            return;
+        }
+        var anim = new System.Windows.Media.Animation.DoubleAnimation(target, TimeSpan.FromMilliseconds(180))
+        {
+            EasingFunction = new System.Windows.Media.Animation.QuadraticEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut }
+        };
+        CnfConsoleThumbOffset.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, anim);
+    }
 
     private void CnfPlayX_Click(object sender, RoutedEventArgs e) => _ = CnfRunAsync("series-x.cmd");
 

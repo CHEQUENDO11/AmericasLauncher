@@ -15,7 +15,7 @@ namespace AmericasLauncher;
 //  - "Area: text" lines (and the ### headings of older notes) are grouped under their area,
 //  - "Fixed:" / "New:" get their own coloured tag,
 //  - [text](url) links, **bold** and `code` render as links, bold and code instead of raw markdown,
-//  - a "Contributors" section becomes a row of links at the end.
+//  - a "Contributors" section is not shown (parsing stops at it).
 public partial class MainWindow
 {
     private sealed record ReleaseChange(string Text, List<string> Subs);
@@ -122,6 +122,9 @@ public partial class MainWindow
             var line = raw.TrimEnd('\r');
             var trimmed = line.Trim();
             if (trimmed.Length == 0) continue;
+            // The Contributors section is not shown in the launcher: it is the last part of a note, so stop there.
+            var key = trimmed.TrimStart('#', ' ').TrimEnd(':', ' ', '*');
+            if (key.Equals("Contributors", StringComparison.OrdinalIgnoreCase) || key.Equals("Contributor", StringComparison.OrdinalIgnoreCase)) break;
             if (trimmed.StartsWith("Installation:", StringComparison.OrdinalIgnoreCase) ||
                 trimmed.StartsWith("Disclaimer:", StringComparison.OrdinalIgnoreCase) ||
                 trimmed.StartsWith("What's new", StringComparison.OrdinalIgnoreCase)) continue;

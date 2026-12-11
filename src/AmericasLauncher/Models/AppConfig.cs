@@ -35,11 +35,7 @@ public sealed class AppConfig
     /// <summary>Darner page: the release tag of the darner.exe that was downloaded.</summary>
     public string NvidiaTag { get; set; } = "";
 
-    /// <summary>Leila page-less runner: the folder its leila.exe was downloaded to.</summary>
-    public string LeilaFolder { get; set; } = "";
 
-    /// <summary>Leila: the release tag of the leila.exe that was downloaded.</summary>
-    public string LeilaTag { get; set; } = "";
 
     /// <summary>Custom Runner id -> the name the user gave it (Launch page, pencil on the card).</summary>
     public Dictionary<string, string> CustomRunnerNames { get; set; } = new();

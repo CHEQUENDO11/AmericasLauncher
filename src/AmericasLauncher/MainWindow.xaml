@@ -975,12 +975,7 @@
                                                     </Popup>
                                                     <Button x:Name="InstallButton" Style="{StaticResource DockButton}" Tag="&#xE896;"
                                                             Content="Install / Update" Click="Install_Click"/>
-                                                    <Button x:Name="LeilaInstallLastButton" Style="{StaticResource DockButton}" Tag="&#xE896;" Content="Install last"
-                                                            Visibility="Collapsed" ToolTip="Downloads the newest leila.exe into the folder you choose."
-                                                            Click="LeilaInstallLast_Click"/>
-                                                    <Button x:Name="LeilaInstallOldButton" Style="{StaticResource DockButton}" Tag="&#xE81C;" Content="Install old"
-                                                            Visibility="Collapsed" ToolTip="Pick an earlier release of leila.exe."
-                                                            Click="LeilaInstallOld_Click"/>
+
                                                     <!-- Darner, FoxHound and ReVIctory only: their page's own Check for updates -->
                                                     <Button x:Name="PageRunnerCheckButton" Style="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates"
                                                             Visibility="Collapsed" ToolTip="Checks whether the runner has a newer release." Click="PageRunnerCheck_Click"/>

@@ -99,7 +99,6 @@ public partial class MainWindow
             _configService.Save(_config);
         }
         UpdateRunnerLegendAndButtons(Selected);
-        UpdateLeilaButtons();
         await RefreshVersionAsync();
     }
 
@@ -197,6 +196,10 @@ public partial class MainWindow
         yield return _foxHoundItem;
         yield return _reVIctoryItem;
     }
+
+    /// <summary>Installed: Darner / FoxHound / ReVIctory by their page's check, every other runner by its own check.</summary>
+    private bool RunnerInstalled(RunnerProfile p) =>
+        p.IsPageRunner ? PageRunnerInstalled(p) : _runners.IsInstalled(p);
 
     private bool PageRunnerInstalled(RunnerProfile p) =>
         IsNvidiaProfile(p) ? NvidiaInstalled : SameId(p.Id, "foxhound") ? FoxHoundInstalled : ReVIctoryInstalled;

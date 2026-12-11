@@ -2250,7 +2250,7 @@ public partial class MainWindow : Window
     /// <summary>One line of the Runners card: the runner's name, its address and the page it opens.</summary>
     private sealed record RunnerLink(string Name, string Description, string Url);
 
-    /// <summary>Custom Runners first, then Darner, FoxHound, ReVIctory, CNF, Leila and VIctory - SandBar.</summary>
+    /// <summary>Custom Runners first, then Darner, FoxHound, ReVIctory, CNF and VIctory - SandBar.</summary>
     private List<RunnerLink> BuildRunnerLinks()
     {
         var links = new List<RunnerLink>();
@@ -2265,7 +2265,6 @@ public partial class MainWindow : Window
             ("FoxHound", FoxHoundPage),
             ("ReVIctory", "https://github.com/ReTerryDavis/ReVIctory"),
             ("CNF", CnfPage),
-            ("Leila", "https://github.com/tshadofr/Leila"),
             ("VIctory - SandBar", "https://github.com/SandBar-developer/VIctory-SandBar"),
         })
             links.Add(new RunnerLink(name, url, url));
@@ -2431,7 +2430,6 @@ public partial class MainWindow : Window
         LaunchButton.IsEnabled = !busy && !missingCustom;
         RunnerBox.IsEnabled = !busy;
         Progress.IsIndeterminate = busy;
-        UpdateLeilaButtons();
     }
 
     /// <summary>Switches the Launch button between "Launch Game" and "Stop Game" and locks the rest of the UI.</summary>
@@ -2445,7 +2443,6 @@ public partial class MainWindow : Window
         InstallButton.IsEnabled = !active && !isBroken && !missingCustom;
         RunnerBox.IsEnabled = !active;
         Progress.IsIndeterminate = active;
-        UpdateLeilaButtons();
     }
 
     private void EndLaunch(CancellationTokenSource cts)
@@ -2642,7 +2639,6 @@ public partial class MainWindow : Window
         if (Selected is not { } profile) return;
         if (profile.IsPageRunner) { PageRunnerInstall(profile); return; }   // its page's own Install
         if (!RequireGamePaths()) return;
-        if (IsLeila(profile)) { await LeilaInstallAsync(null, null); return; }   // prebuilt: nothing is built
         if (RunnerService.IsChannelRunner(profile) && !VodkaBuildPending(profile)) return;   // grey Build button: nothing new to build
         SetBusy(true);
         try
@@ -2741,13 +2737,6 @@ public partial class MainWindow : Window
         if (Selected is not { } profile) return;
         if (profile.IsPageRunner) { PageRunnerPrimary(profile); return; }   // Install or start, by its page's own handlers
         FlushLaunchOptionsSave();
-
-        if (IsLeila(profile))
-        {
-            if (!LeilaInstalled) { Log("Click 'Install last' first."); return; }
-            LaunchLeila(profile);
-            return;
-        }
 
         if (!RunnerInstalled(profile))
         {

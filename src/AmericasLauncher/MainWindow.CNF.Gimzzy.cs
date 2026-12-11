@@ -1,14 +1,95 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using System.IO;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
 using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
 
-// Gimzzy: after configure.ps1, its own shader cache question (bin\launch.ps1 -ChooseCache) is answered with 1,
-// which keeps the shader cache in the Gimzzy folder's cache\ folder. Read-Host is replaced so the answer is
-// written to the log and never waits for a key.
+// Gimzzy: its Xbox (the Series S / Series X switch at the top of the page) and its resolution (Game Settings) are
+// kept in %APPDATA%\GimzzyLarp\last-choice.txt, the file its play.cmd reads. After configure.ps1, its own shader cache
+// question (bin\launch.ps1 -ChooseCache) is answered with 1, so the cache goes into the Gimzzy folder's cache\ folder.
 public partial class MainWindow
 {
+    // The sizes the package's menu offers (bin\menu.ps1).
+    private static readonly string[] GimzzySizes =
+    {
+        "3840x2160", "7680x2160", "5120x2160", "5120x1440", "3440x1440", "2560x1080", "3840x2400",
+        "2880x1800", "2560x1600", "2560x1440", "1920x1200", "1920x1080", "1664x936", "1280x720",
+    };
+
+    private static string GimzzyChoicePath =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GimzzyLarp", "last-choice.txt");
+
+    /// <summary>Reads last-choice.txt: console (0 = Series X, 1 = Series S), resolution, ultrawide (0 = on, 1 = off). Defaults when missing.</summary>
+    private static (int Console, string Size, int Ultrawide) ReadGimzzyChoice()
+    {
+        try
+        {
+            var parts = (File.ReadLines(GimzzyChoicePath).FirstOrDefault() ?? "").Split(';');
+            if (parts.Length == 3 && int.TryParse(parts[0], out var console) && int.TryParse(parts[2], out var uw)
+                && parts[1].Length > 0)
+                return (console, parts[1], uw);
+        }
+        catch { /* no file yet */ }
+        return (0, "1920x1080", 1);
+    }
+
+    /// <summary>Writes the Xbox and/or the resolution to last-choice.txt; the other values are kept as they are.</summary>
+    private void WriteGimzzyChoice(int? console, string? size)
+    {
+        var (c, s, uw) = ReadGimzzyChoice();
+        var value = $"{console ?? c};{size ?? s};{uw}";
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(GimzzyChoicePath)!);
+            File.WriteAllText(GimzzyChoicePath, value + "\r\n", System.Text.Encoding.ASCII);
+        }
+        catch (Exception ex)
+        {
+            CnfLog("Could not save the Gimzzy start settings: " + ex.Message);
+        }
+    }
+
+    /// <summary>Game Settings for Gimzzy: its resolution at the top, above the settings.</summary>
+    private UIElement WithGimzzyResolution(UIElement content)
+    {
+        var box = new ComboBox { Style = (Style)FindResource("ModernComboBox"), Width = 240, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 16) };
+        foreach (var size in GimzzySizes) box.Items.Add(size);
+        var saved = ReadGimzzyChoice().Size;
+        box.SelectedItem = GimzzySizes.Contains(saved) ? saved : "1920x1080";
+        box.SelectionChanged += (_, _) =>
+        {
+            if (box.SelectedItem is string size) WriteGimzzyChoice(console: null, size: size);
+        };
+        var label = new TextBlock
+        {
+            Text = "Resolution the game starts with", FontSize = (double)FindResource("Type.Small"),
+            Foreground = Themed("Text.Muted"), Margin = new Thickness(0, 0, 0, 4)
+        };
+        var panel = new StackPanel();
+        panel.Children.Add(label);
+        panel.Children.Add(box);
+        panel.Children.Add(content);
+        return panel;
+    }
+
+    /// <summary>The short name of the shown version in the first-launch note: "CNF" for the original, else the runner's name.</summary>
+    private void ApplyCnfFirstLaunchName()
+    {
+        if (CnfFirstLaunchText == null) return;
+        CnfFirstLaunchText.Tag ??= CnfFirstLaunchText.Text;
+        var name = CnfActive switch
+        {
+            CnfRunner.Community => "Larpcity",
+            CnfRunner.Amd => "Larp-AMD",
+            CnfRunner.Gimzzy => "Gimzzy",
+            _ => "CNF",
+        };
+        CnfFirstLaunchText.Text = ((string)CnfFirstLaunchText.Tag).Replace("CNF compiles", name + " compiles");
+    }
+
     private async Task GimzzyChooseCacheAsync()
     {
         var folder = CnfFolderPath;
@@ -42,69 +123,6 @@ public partial class MainWindow
         catch (Exception ex)
         {
             CnfLog("ERROR: " + ex.Message);
-        }
-    }
-
-    // The package reads the Xbox, resolution and ultrawide choice from %APPDATA%\GimzzyLarp\last-choice.txt
-    // ("console;size;ultrawide"). The launcher's pickers write the same file, so play.cmd starts with them.
-    private bool _gimzzyChoiceLoading;
-
-    private static string GimzzyChoicePath =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GimzzyLarp", "last-choice.txt");
-
-    /// <summary>Shows the saved Xbox and resolution in the pickers (Gimzzy only); the default is Series X at 1920x1080.</summary>
-    private void SyncGimzzyChoiceBoxes()
-    {
-        if (CnfGimzzyConsoleBox == null || CnfGimzzyResolutionBox == null) return;
-        var gimzzy = CnfActive == CnfRunner.Gimzzy;
-        CnfGimzzyConsoleBox.Visibility = gimzzy ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
-        CnfGimzzyResolutionBox.Visibility = gimzzy ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
-        if (!gimzzy) return;
-
-        var (console, size, _) = ReadGimzzyChoice();
-        _gimzzyChoiceLoading = true;
-        try
-        {
-            CnfGimzzyConsoleBox.SelectedIndex = console == 1 ? 1 : 0;
-            CnfGimzzyResolutionBox.SelectedItem = CnfGimzzyResolutionBox.Items.Cast<System.Windows.Controls.ComboBoxItem>()
-                .FirstOrDefault(i => string.Equals(i.Content?.ToString(), size, StringComparison.OrdinalIgnoreCase))
-                ?? CnfGimzzyResolutionBox.Items.Cast<System.Windows.Controls.ComboBoxItem>()
-                    .First(i => string.Equals(i.Content?.ToString(), "1920x1080", StringComparison.OrdinalIgnoreCase));
-        }
-        finally { _gimzzyChoiceLoading = false; }
-    }
-
-    /// <summary>Reads last-choice.txt: console (0 = Series X, 1 = Series S), resolution, ultrawide (0 = on, 1 = off). Defaults when missing.</summary>
-    private static (int Console, string Size, int Ultrawide) ReadGimzzyChoice()
-    {
-        try
-        {
-            var parts = (File.ReadLines(GimzzyChoicePath).FirstOrDefault() ?? "").Split(';');
-            if (parts.Length == 3 && int.TryParse(parts[0], out var console) && int.TryParse(parts[2], out var uw)
-                && parts[1].Length > 0)
-                return (console, parts[1], uw);
-        }
-        catch { /* no file yet */ }
-        return (0, "1920x1080", 1);
-    }
-
-    /// <summary>Writes the picked Xbox and resolution to last-choice.txt, keeping the ultrawide setting already there.</summary>
-    private void CnfGimzzyChoice_Changed(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
-    {
-        if (_gimzzyChoiceLoading || CnfActive != CnfRunner.Gimzzy) return;
-        if (CnfGimzzyConsoleBox?.SelectedItem is not System.Windows.Controls.ComboBoxItem console) return;
-        if (CnfGimzzyResolutionBox?.SelectedItem is not System.Windows.Controls.ComboBoxItem resolution) return;
-        var (_, _, uw) = ReadGimzzyChoice();
-        var value = $"{(console.Tag as string) ?? "0"};{resolution.Content};{uw}";
-        try
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(GimzzyChoicePath)!);
-            File.WriteAllText(GimzzyChoicePath, value + "\r\n", System.Text.Encoding.ASCII);
-            CnfLog($"Gimzzy start settings saved: {(console.Content)}, {resolution.Content}");
-        }
-        catch (Exception ex)
-        {
-            CnfLog("Could not save the Gimzzy start settings: " + ex.Message);
         }
     }
 }

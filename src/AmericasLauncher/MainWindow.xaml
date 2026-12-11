@@ -849,6 +849,8 @@
                                             <Ellipse DockPanel.Dock="Left" Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center"
                                                      Fill="{Binding SelectedItem.StatusColor, ElementName=RunnerBox}"
                                                      Stroke="{DynamicResource Border.InputHover}" StrokeThickness="1"/>
+                                            <Button x:Name="VodkaGithubButton" DockPanel.Dock="Right" Style="{StaticResource LinkAction}" Height="28" Padding="8,0" FontSize="{StaticResource Type.Small}" Content="GitHub" Visibility="Collapsed"
+                                                    ToolTip="Open Vodka's GitHub page in your browser." Click="RunnerGithub_Click" VerticalAlignment="Top"/>
                                             <TextBlock x:Name="RunnerColorLegendText"
                                                        Text="Please select a runner"
                                                        FontSize="{StaticResource Type.Body}"
@@ -917,6 +919,16 @@
                                                                Foreground="{DynamicResource Text.Muted}" Margin="0,2,8,0" VerticalAlignment="Top"/>
                                                     <TextBlock Text="Before you start the game, press Runtime and download the required files."
                                                                FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.BodyMuted}" TextWrapping="Wrap"/>
+                                                </DockPanel>
+<DockPanel>
+                                                <TextBlock DockPanel.Dock="Left" Text="&#xE7BA;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16" Foreground="{DynamicResource Status.Attention}" Margin="0,1,12,0" VerticalAlignment="Top"/>
+                                                <TextBlock x:Name="CnfFirstLaunchText" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" LineHeight="19"
+                                                Text="First launch only: Vodka compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once."/>
+                                                </DockPanel>
+<DockPanel Margin="0,10,0,0">
+                                                <TextBlock DockPanel.Dock="Left" Text="&#xE946;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16" Foreground="{DynamicResource Text.Secondary}" Margin="0,1,12,0" VerticalAlignment="Top"/>
+                                                <TextBlock FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" LineHeight="17"
+                                                Text="F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch."/>
                                                 </DockPanel>
                                             </StackPanel>
                                         </Border>
@@ -2145,7 +2157,7 @@
                                     </Grid>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="Gimzzy" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
-                                        <TextBlock Text="Xbox Series compatibility layer for Windows" FontSize="{StaticResource Type.Caption}" Foreground="{DynamicResource Text.Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                        <TextBlock Text="Gimzzy - Based Larp-CNF Runner" FontSize="{StaticResource Type.Caption}" Foreground="{DynamicResource Text.Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
                                     </StackPanel>
                                 </Grid>
                             </Button>
@@ -2278,29 +2290,6 @@
                                                     <Border Style="{StaticResource ActionDock}" Margin="0,0,10,8">
                                                         <StackPanel Orientation="Horizontal">
                                                             <!-- Which build Install fetches (Larpcity only); then a hairline before the actions -->
-                                                                <!-- Gimzzy only: the Xbox and the resolution it starts with (saved to last-choice.txt) -->
-                                                                <ComboBox x:Name="CnfGimzzyConsoleBox" Style="{StaticResource DockComboBox}" Tag="&#xE7FC;" Visibility="Collapsed"
-                                                                          SelectionChanged="CnfGimzzyChoice_Changed">
-                                                                    <ComboBoxItem Content="Series X" Tag="0"/>
-                                                                    <ComboBoxItem Content="Series S" Tag="1"/>
-                                                                </ComboBox>
-                                                                <ComboBox x:Name="CnfGimzzyResolutionBox" Style="{StaticResource DockComboBox}" Tag="&#xE799;" Visibility="Collapsed"
-                                                                          SelectionChanged="CnfGimzzyChoice_Changed">
-                                                                    <ComboBoxItem Content="3840x2160"/>
-                                                                    <ComboBoxItem Content="7680x2160"/>
-                                                                    <ComboBoxItem Content="5120x2160"/>
-                                                                    <ComboBoxItem Content="5120x1440"/>
-                                                                    <ComboBoxItem Content="3440x1440"/>
-                                                                    <ComboBoxItem Content="2560x1080"/>
-                                                                    <ComboBoxItem Content="3840x2400"/>
-                                                                    <ComboBoxItem Content="2880x1800"/>
-                                                                    <ComboBoxItem Content="2560x1600"/>
-                                                                    <ComboBoxItem Content="2560x1440"/>
-                                                                    <ComboBoxItem Content="1920x1200"/>
-                                                                    <ComboBoxItem Content="1920x1080"/>
-                                                                    <ComboBoxItem Content="1664x936"/>
-                                                                    <ComboBoxItem Content="1280x720"/>
-                                                                </ComboBox>
                                                                 <ComboBox x:Name="CnfPlatformBox" Style="{StaticResource DockComboBox}" Tag="&#xE7F4;" Visibility="Collapsed"
                                                                           SelectionChanged="CnfPlatform_SelectionChanged">
                                                                     <ComboBoxItem Content="Windows-Nvidia"/>

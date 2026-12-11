@@ -17,7 +17,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/isaac-btw/AmericasLauncher/issues/new">Report a bug</a> &nbsp;|&nbsp;
+  <a href="docs/known-issues.md">Known issues</a> &nbsp;|&nbsp;
+  <a href="https://github.com/isaac-btw/AmericasLauncher/issues/new/choose">Report a bug</a> &nbsp;|&nbsp;
   <a href="#installation">Installation</a> &nbsp;|&nbsp;
   <a href="https://github.com/isaac-btw/AmericasLauncher-linux">Linux launcher</a>
 </p>

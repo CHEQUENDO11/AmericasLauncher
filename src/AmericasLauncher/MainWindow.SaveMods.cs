@@ -123,11 +123,14 @@ public partial class MainWindow
         ModsPathBox.Text = _modsFolder;
         ModsOpenButton.IsEnabled = Directory.Exists(_modsFolder);
         RefreshVictoryModsPage();
+        SetModsBox(ModsVodkaPathBox, ModsVodkaOpenButton, RunnerService.VodkaModsDirectory);
         RefreshCnfModsBoxes();
     }
 
     private static string CnfCommunityModsPath => Path.Combine(CnfCommunityFolder, "mods");
     private static string CnfAmdModsPath => Path.Combine(CnfAmdFolder, "mods");
+    // Gimzzy has no mod loader yet: the row only shows where its mods folder would be.
+    private static string CnfGimzzyModsPath => Path.Combine(CnfGimzzyFolder, "mods");
 
     /// <summary>Shows one mods folder in its box. It is not created here; Open is enabled only when the folder exists.</summary>
     private static void SetModsBox(TextBox? box, Button? open, string folder, bool onlyWhenInstalled = false)
@@ -144,12 +147,13 @@ public partial class MainWindow
         open.IsEnabled = Directory.Exists(folder);
     }
 
-    /// <summary>Refreshes the CNF mods boxes: Original, Community CNF-Larp and Larp-AMD.</summary>
+    /// <summary>Refreshes the CNF mods boxes: Original, Community CNF-Larp, Larp-AMD and Gimzzy.</summary>
     private void RefreshCnfModsBoxes()
     {
         SetModsBox(CnfModsPathBox, CnfModsOpenButton, CnfModsPath, onlyWhenInstalled: true);
         SetModsBox(ModsCommunityPathBox, ModsCommunityOpenButton, CnfCommunityModsPath, onlyWhenInstalled: true);
         SetModsBox(ModsAmdPathBox, ModsAmdOpenButton, CnfAmdModsPath, onlyWhenInstalled: true);
+        SetModsBox(ModsGimzzyPathBox, ModsGimzzyOpenButton, CnfGimzzyModsPath, onlyWhenInstalled: true);
     }
 
     private void CnfModsRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfModsBoxes();
@@ -177,10 +181,28 @@ public partial class MainWindow
     private void ModsAmdClear_Click(object sender, RoutedEventArgs e) =>
         ClearModsFolder(CnfAmdModsPath, "Larp-AMD", () => { _config.WorldSmithInstalled.Remove(WorldSmithKeyAmd); _config.MfgUnlockerInstalled.Remove(WorldSmithKeyAmd); });
 
+    private void ModsGimzzyOpen_Click(object sender, RoutedEventArgs e)
+    {
+        if (Directory.Exists(CnfGimzzyModsPath)) OpenFolder(CnfGimzzyModsPath);
+    }
+
+    private void ModsGimzzyRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfModsBoxes();
+
+    private void ModsGimzzyClear_Click(object sender, RoutedEventArgs e) =>
+        ClearModsFolder(CnfGimzzyModsPath, "Gimzzy", null);
+
     private void ModsRefresh_Click(object sender, RoutedEventArgs e) => RefreshModsPage();
 
     private void ModsClear_Click(object sender, RoutedEventArgs e) =>
         ClearModsFolder(_modsFolder, "Darner", () => { _config.WorldSmithInstalled.Remove(WorldSmithKeyDarner); _config.MfgUnlockerInstalled.Remove(WorldSmithKeyDarner); });
+
+    private void ModsVodkaOpen_Click(object sender, RoutedEventArgs e)
+    {
+        if (Directory.Exists(RunnerService.VodkaModsDirectory)) OpenFolder(RunnerService.VodkaModsDirectory);
+    }
+
+    private void ModsVodkaClear_Click(object sender, RoutedEventArgs e) =>
+        ClearModsFolder(RunnerService.VodkaModsDirectory, "Vodka", () => _config.WorldSmithInstalled.Remove(WorldSmithKeyVodka));
 
     private void ModsVicClear_Click(object sender, RoutedEventArgs e) =>
         ClearModsFolder(_vicModsFolder, "VIctory Based Runners", () => { _config.WorldSmithInstalled.Remove(WorldSmithKeyVictory); _config.MfgUnlockerInstalled.Remove(WorldSmithKeyVictory); });

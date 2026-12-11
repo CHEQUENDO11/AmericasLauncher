@@ -1087,7 +1087,7 @@ Larpcity (Community) Mods Folder ||| Папка модів Larpcity (Community)
 The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Папка модів усередині папки Community CNF-Larp. Лаунчер створює її, якщо її немає. Папку тут змінити не можна.
 Larp-AMD Mods Folder ||| Папка модів Larp-AMD
 The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Папка модів усередині папки Larp-AMD. Лаунчер створює її, якщо її немає. Папку тут змінити не можна.
-Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| Встановлює worldsmith.dll у вибрані вами ранери: Darner, ранери на основі VIctory, Community CNF-Larp і Larp-AMD. Original CNF не входить.
+Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Vodka, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| Встановлює worldsmith.dll у вибрані вами ранери: Darner, ранери на основі VIctory, Vodka, Community CNF-Larp і Larp-AMD. Original CNF не входить.
 Choose a World Smith Trainer VI version to download: ||| Виберіть версію World Smith Trainer VI для завантаження:
 Install an older World Smith Trainer VI ||| Встановити старішу версію World Smith Trainer VI
 Could not read the World Smith Trainer VI releases: {0} ||| Не вдалося прочитати релізи World Smith Trainer VI: {0}

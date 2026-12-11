@@ -1113,7 +1113,7 @@ Larpcity (Community) Mods Folder ||| Larpcity (Community) 模組資料夾
 The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Community CNF-Larp 資料夾內的模組資料夾。缺失時啟動器會自動建立。此處無法更改該資料夾。
 Larp-AMD Mods Folder ||| Larp-AMD 模組資料夾
 The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Larp-AMD 資料夾內的模組資料夾。缺失時啟動器會自動建立。此處無法更改該資料夾。
-Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| 將 worldsmith.dll 安裝到您選擇的執行器：Darner、VIctory Based Runners、Community CNF-Larp 和 Larp-AMD。不包括 Original CNF。
+Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Vodka, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| 將 worldsmith.dll 安裝到您選擇的執行器：Darner、VIctory Based Runners、Vodka、Community CNF-Larp 和 Larp-AMD。不包括 Original CNF。
 Choose a World Smith Trainer VI version to download: ||| 選擇要下載的 World Smith Trainer VI 版本：
 Install an older World Smith Trainer VI ||| 安裝舊版 World Smith Trainer VI
 Could not read the World Smith Trainer VI releases: {0} ||| 無法讀取 World Smith Trainer VI 釋出版本：{0}

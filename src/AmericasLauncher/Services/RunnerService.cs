@@ -21,6 +21,9 @@ public sealed class RunnerService
         ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "larp")
         : VodkaRoot;
 
+    /// <summary>Vodka's mods folder: root\mods. Vodka is started with LARP_MODS_DIR set to it (LaunchService).</summary>
+    public static string VodkaModsDirectory => Path.Combine(VodkaRootDirectory, "mods");
+
     public static string EffectiveRunnersRoot =>
         !string.IsNullOrWhiteSpace(CustomRunnersRoot) ? CustomRunnersRoot : Paths.Root;
 

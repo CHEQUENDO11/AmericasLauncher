@@ -1155,7 +1155,7 @@ Larpcity (Community) Mods Folder ||| Pasta de mods do Larpcity (Community)
 The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Pasta de mods dentro da pasta do Community CNF-Larp. O launcher a cria se estiver faltando. A pasta não pode ser alterada aqui.
 Larp-AMD Mods Folder ||| Pasta de mods do Larp-AMD
 The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Pasta de mods dentro da pasta do Larp-AMD. O launcher a cria se estiver faltando. A pasta não pode ser alterada aqui.
-Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| Instala o worldsmith.dll nos runners que você escolher: Darner, VIctory Based Runners, Community CNF-Larp e Larp-AMD. O Original CNF não está incluído.
+Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Vodka, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| Instala o worldsmith.dll nos runners que você escolher: Darner, VIctory Based Runners, Vodka, Community CNF-Larp e Larp-AMD. O Original CNF não está incluído.
 Choose a World Smith Trainer VI version to download: ||| Escolha uma versão do World Smith Trainer VI para baixar:
 Install an older World Smith Trainer VI ||| Instalar uma versão anterior do World Smith Trainer VI
 Could not read the World Smith Trainer VI releases: {0} ||| Não foi possível ler as versões do World Smith Trainer VI: {0}

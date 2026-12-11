@@ -2840,7 +2840,7 @@
                                                         </Grid.ColumnDefinitions>
                                                         <StackPanel Margin="0,0,24,0">
                                                             <TextBlock Text="World Smith Trainer VI" Style="{StaticResource SubPageStepTitle}"/>
-                                                    <TextBlock Text="Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included." Style="{StaticResource PanelNote}"/>
+                                                    <TextBlock Text="Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Vodka, Community CNF-Larp and Larp-AMD. Original CNF is not included." Style="{StaticResource PanelNote}"/>
                                                     <TextBlock Text="For Darner, enable mods when asked during install. You can also change Load mods under Game Settings → Other settings → Tools. Restart the game, then press F8." Style="{StaticResource PanelNote}" Margin="0,4,0,0"/>
                                                         </StackPanel>
                                                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
@@ -2956,6 +2956,21 @@
                                             <StackPanel>
                                                 <DockPanel>
                                                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                        <Button Style="{StaticResource FolderRowButton}" x:Name="ModsVodkaOpenButton" Tag="&#xE838;" ToolTip="Open mods folder" Click="ModsVodkaOpen_Click"/>
+                                                        <Button Style="{StaticResource FolderRowButton}" Tag="&#xE72C;" ToolTip="Refresh" Click="ModsRefresh_Click"/>
+                                                        <Button Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Clear all mods" Click="ModsVodkaClear_Click"/>
+                                                    </StackPanel>
+                                                    <Ellipse Style="{StaticResource FolderDot}" Tag="{Binding IsEnabled, ElementName=ModsVodkaOpenButton}"/>
+                                                    <TextBlock Text="Vodka Mods Folder" Style="{StaticResource FolderRowTitle}"/>
+                                                    <TextBlock Style="{StaticResource FolderRowInfo}" ToolTip="The mods folder inside the Vodka folder (%LOCALAPPDATA%\larp\mods by default). Vodka loads every .dll and .asi in it at the next start. It also loads the mods in the mods folder beside vodka.exe, which is not shown here. The folder cannot be changed here."/>
+                                                </DockPanel>
+                                                <TextBox x:Name="ModsVodkaPathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource FolderRow}">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                                                         <Button Style="{StaticResource FolderRowButton}" x:Name="CnfModsOpenButton" Tag="&#xE838;" ToolTip="Open mods folder" Click="CnfModsOpen_Click"/>
                                                         <Button Style="{StaticResource FolderRowButton}" Tag="&#xE72C;" ToolTip="Refresh" Click="CnfModsRefresh_Click"/>
                                                         <Button Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Clear all mods" Click="CnfModsClear_Click"/>
@@ -2996,6 +3011,22 @@
                                                     <TextBlock Style="{StaticResource FolderRowInfo}" ToolTip="The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here."/>
                                                 </DockPanel>
                                                 <TextBox x:Name="ModsAmdPathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource FolderRow}">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                        <Button Style="{StaticResource FolderRowButton}" x:Name="ModsGimzzyOpenButton" Tag="&#xE838;" ToolTip="Open mods folder" Click="ModsGimzzyOpen_Click"/>
+                                                        <Button Style="{StaticResource FolderRowButton}" Tag="&#xE72C;" ToolTip="Refresh" Click="ModsGimzzyRefresh_Click"/>
+                                                        <Button Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Clear all mods" Click="ModsGimzzyClear_Click"/>
+                                                    </StackPanel>
+                                                    <Ellipse Style="{StaticResource FolderDot}" Tag="{Binding IsEnabled, ElementName=ModsGimzzyOpenButton}"/>
+                                                    <TextBlock Text="Gimzzy Mods Folder" Style="{StaticResource FolderRowTitle}"/>
+                                                    <TextBlock Style="{StaticResource FolderRowInfo}" ToolTip="The mods folder inside the Gimzzy folder. The launcher does not create it. The folder cannot be changed here."/>
+                                                </DockPanel>
+                                                <TextBox x:Name="ModsGimzzyPathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
+                                                <TextBlock Text="Gimzzy does not load mods yet. Files in this folder have no effect." Style="{StaticResource FolderRowNote}" FontWeight="SemiBold" Foreground="{DynamicResource Status.DangerText}" Margin="20,6,0,0"/>
                                             </StackPanel>
                                         </Border>
                                     </StackPanel>

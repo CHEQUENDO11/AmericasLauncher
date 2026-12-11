@@ -1087,7 +1087,7 @@ Larpcity (Community) Mods Folder ||| مجلد مودات Larpcity (المجتم�
 The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| مجلد المودات داخل مجلد CNF-Larp الخاص بالمجتمع. ينشئه اللانشر إذا لم يكن موجودًا. لا يمكن تغيير المجلد من هنا.
 Larp-AMD Mods Folder ||| مجلد مودات Larp-AMD
 The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| مجلد المودات داخل مجلد Larp-AMD. ينشئه اللانشر إذا لم يكن موجودًا. لا يمكن تغيير المجلد من هنا.
-Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| يثبّت worldsmith.dll في المشغّلات التي تختارها: Darner والمشغّلات المبنية على VIctory وCNF-Larp الخاص بالمجتمع وLarp-AMD. لا يشمل CNF الأصلي.
+Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Vodka, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| يثبّت worldsmith.dll في المشغّلات التي تختارها: Darner والمشغّلات المبنية على VIctory وVodka وCNF-Larp الخاص بالمجتمع وLarp-AMD. لا يشمل CNF الأصلي.
 Choose a World Smith Trainer VI version to download: ||| اختر إصدار World Smith Trainer VI الذي تريد تنزيله:
 Install an older World Smith Trainer VI ||| تثبيت إصدار أقدم من World Smith Trainer VI
 Could not read the World Smith Trainer VI releases: {0} ||| تعذّرت قراءة إصدارات World Smith Trainer VI: {0}

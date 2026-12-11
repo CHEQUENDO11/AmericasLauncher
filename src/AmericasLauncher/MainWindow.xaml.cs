@@ -2738,6 +2738,7 @@ public partial class MainWindow : Window
             StopGame();
             return;
         }
+        if (_vodkaMoving) return;   // Vodka's saves and cache are between two folders (Folders page)
 
         if (Selected is not { } profile) return;
         if (profile.IsPageRunner) { PageRunnerPrimary(profile); return; }   // Install or start, by its page's own handlers

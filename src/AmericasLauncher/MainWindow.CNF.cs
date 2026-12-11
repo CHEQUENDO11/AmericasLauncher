@@ -110,9 +110,9 @@ public partial class MainWindow
     private static string CnfAmdFolder =>
         string.IsNullOrWhiteSpace(CnfAmdFolderOverride) ? CnfAmdDefaultFolder : CnfAmdFolderOverride;
 
-    /// <summary>Gimzzy has one fixed folder, %LOCALAPPDATA%\gimzzy (no folder choice).</summary>
+    /// <summary>Gimzzy has one fixed folder, %LOCALAPPDATA%\gimzzylarp (no folder choice).</summary>
     internal static string CnfGimzzyFolder =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "gimzzy");
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "gimzzylarp");
 
     /// <summary>The default folder of the runner that is shown.</summary>
     private static string CnfActiveDefaultFolder => CnfActive switch
@@ -382,6 +382,7 @@ public partial class MainWindow
     {
         if (CnfPlatformBox == null) return;
         CnfPlatformBox.Visibility = CnfActive == CnfRunner.Community ? Visibility.Visible : Visibility.Collapsed;
+        SyncGimzzyChoiceBoxes();
         var target = SelectedCommunityPlatform;
         foreach (System.Windows.Controls.ComboBoxItem item in CnfPlatformBox.Items)
         {

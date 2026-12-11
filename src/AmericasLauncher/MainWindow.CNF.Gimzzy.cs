@@ -44,4 +44,67 @@ public partial class MainWindow
             CnfLog("ERROR: " + ex.Message);
         }
     }
+
+    // The package reads the Xbox, resolution and ultrawide choice from %APPDATA%\GimzzyLarp\last-choice.txt
+    // ("console;size;ultrawide"). The launcher's pickers write the same file, so play.cmd starts with them.
+    private bool _gimzzyChoiceLoading;
+
+    private static string GimzzyChoicePath =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GimzzyLarp", "last-choice.txt");
+
+    /// <summary>Shows the saved Xbox and resolution in the pickers (Gimzzy only); the default is Series X at 1920x1080.</summary>
+    private void SyncGimzzyChoiceBoxes()
+    {
+        if (CnfGimzzyConsoleBox == null || CnfGimzzyResolutionBox == null) return;
+        var gimzzy = CnfActive == CnfRunner.Gimzzy;
+        CnfGimzzyConsoleBox.Visibility = gimzzy ? Visibility.Visible : Visibility.Collapsed;
+        CnfGimzzyResolutionBox.Visibility = gimzzy ? Visibility.Visible : Visibility.Collapsed;
+        if (!gimzzy) return;
+
+        var (console, size, _) = ReadGimzzyChoice();
+        _gimzzyChoiceLoading = true;
+        try
+        {
+            CnfGimzzyConsoleBox.SelectedIndex = console == 1 ? 1 : 0;
+            CnfGimzzyResolutionBox.SelectedItem = CnfGimzzyResolutionBox.Items.Cast<System.Windows.Controls.ComboBoxItem>()
+                .FirstOrDefault(i => string.Equals(i.Content?.ToString(), size, StringComparison.OrdinalIgnoreCase))
+                ?? CnfGimzzyResolutionBox.Items.Cast<System.Windows.Controls.ComboBoxItem>()
+                    .First(i => string.Equals(i.Content?.ToString(), "1920x1080", StringComparison.OrdinalIgnoreCase));
+        }
+        finally { _gimzzyChoiceLoading = false; }
+    }
+
+    /// <summary>Reads last-choice.txt: console (0 = Series X, 1 = Series S), resolution, ultrawide (0 = on, 1 = off). Defaults when missing.</summary>
+    private static (int Console, string Size, int Ultrawide) ReadGimzzyChoice()
+    {
+        try
+        {
+            var parts = (File.ReadLines(GimzzyChoicePath).FirstOrDefault() ?? "").Split(';');
+            if (parts.Length == 3 && int.TryParse(parts[0], out var console) && int.TryParse(parts[2], out var uw)
+                && parts[1].Length > 0)
+                return (console, parts[1], uw);
+        }
+        catch { /* no file yet */ }
+        return (0, "1920x1080", 1);
+    }
+
+    /// <summary>Writes the picked Xbox and resolution to last-choice.txt, keeping the ultrawide setting already there.</summary>
+    private void CnfGimzzyChoice_Changed(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        if (_gimzzyChoiceLoading || CnfActive != CnfRunner.Gimzzy) return;
+        if (CnfGimzzyConsoleBox?.SelectedItem is not System.Windows.Controls.ComboBoxItem console) return;
+        if (CnfGimzzyResolutionBox?.SelectedItem is not System.Windows.Controls.ComboBoxItem resolution) return;
+        var (_, _, uw) = ReadGimzzyChoice();
+        var value = $"{(console.Tag as string) ?? "0"};{resolution.Content};{uw}";
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(GimzzyChoicePath)!);
+            File.WriteAllText(GimzzyChoicePath, value + "\r\n", System.Text.Encoding.ASCII);
+            CnfLog($"Gimzzy start settings saved: {(console.Content)}, {resolution.Content}");
+        }
+        catch (Exception ex)
+        {
+            CnfLog("Could not save the Gimzzy start settings: " + ex.Message);
+        }
+    }
 }

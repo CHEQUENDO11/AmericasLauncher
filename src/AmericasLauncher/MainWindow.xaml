@@ -2278,6 +2278,29 @@
                                                     <Border Style="{StaticResource ActionDock}" Margin="0,0,10,8">
                                                         <StackPanel Orientation="Horizontal">
                                                             <!-- Which build Install fetches (Larpcity only); then a hairline before the actions -->
+                                                                <!-- Gimzzy only: the Xbox and the resolution it starts with (saved to last-choice.txt) -->
+                                                                <ComboBox x:Name="CnfGimzzyConsoleBox" Style="{StaticResource DockComboBox}" Tag="&#xE7FC;" Visibility="Collapsed"
+                                                                          SelectionChanged="CnfGimzzyChoice_Changed">
+                                                                    <ComboBoxItem Content="Series X" Tag="0"/>
+                                                                    <ComboBoxItem Content="Series S" Tag="1"/>
+                                                                </ComboBox>
+                                                                <ComboBox x:Name="CnfGimzzyResolutionBox" Style="{StaticResource DockComboBox}" Tag="&#xE799;" Visibility="Collapsed"
+                                                                          SelectionChanged="CnfGimzzyChoice_Changed">
+                                                                    <ComboBoxItem Content="3840x2160"/>
+                                                                    <ComboBoxItem Content="7680x2160"/>
+                                                                    <ComboBoxItem Content="5120x2160"/>
+                                                                    <ComboBoxItem Content="5120x1440"/>
+                                                                    <ComboBoxItem Content="3440x1440"/>
+                                                                    <ComboBoxItem Content="2560x1080"/>
+                                                                    <ComboBoxItem Content="3840x2400"/>
+                                                                    <ComboBoxItem Content="2880x1800"/>
+                                                                    <ComboBoxItem Content="2560x1600"/>
+                                                                    <ComboBoxItem Content="2560x1440"/>
+                                                                    <ComboBoxItem Content="1920x1200"/>
+                                                                    <ComboBoxItem Content="1920x1080"/>
+                                                                    <ComboBoxItem Content="1664x936"/>
+                                                                    <ComboBoxItem Content="1280x720"/>
+                                                                </ComboBox>
                                                                 <ComboBox x:Name="CnfPlatformBox" Style="{StaticResource DockComboBox}" Tag="&#xE7F4;" Visibility="Collapsed"
                                                                           SelectionChanged="CnfPlatform_SelectionChanged">
                                                                     <ComboBoxItem Content="Windows-Nvidia"/>

@@ -13,7 +13,7 @@ using Microsoft.Win32;
 namespace AmericasLauncher;
 
 // Folders page: one section per runner with the folder it uses, Add local folder and Move folder.
-// Move folder is only enabled when the folder exists. Adding a folder makes it the place updates and saves use from then on.
+// Move folder is only enabled when the folder exists and can be moved. Adding a folder makes it the place updates and saves use from then on.
 public partial class MainWindow
 {
     private void RefreshFoldersPage()
@@ -37,10 +37,14 @@ public partial class MainWindow
                 () => { CnfActive = r; UpdateCnfState(); CnfMoveFolder_Click(this, new RoutedEventArgs()); Refresh(); });
         }
 
-        // Darner's base is the darner folder that appears in %LOCALAPPDATA% once darner has run.
-        AddFolderSection("Darner", Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "darner"), null,
+        // Darner has two folders, each with its own section, so every button works on the folder its section shows.
+        // darner.exe is in the game folder: Add local folder and Move folder are about that one.
+        AddFolderSection("Darner", _config.NvidiaFolder, null,
             () => { NvidiaChangeFolder_Click(this, new RoutedEventArgs()); Refresh(); },
             () => MoveRunnerExe(_config.NvidiaFolder, "darner.exe", f => _config.NvidiaFolder = f));
+        // Its saves, mods and settings are in the darner folder that appears in %LOCALAPPDATA% once darner has run
+        // (the folder the Save and Mods pages use). Darner chooses that place itself: it can only be opened.
+        AddFolderSection("Darner saves and mods", VictoryHome(), null, null, null, addEnabled: false);
 
         // Vodka: its folder (%LOCALAPPDATA%\larp by default). Add local folder is shown but not active yet.
         AddFolderSection("Vodka", RunnerService.VodkaRootDirectory, null, null, MoveVodkaFolder, addEnabled: false);
@@ -101,7 +105,7 @@ public partial class MainWindow
         return "Build: " + (m.Success ? m.Value : "unknown");
     }
 
-    private void AddFolderSection(string title, string folder, string? info, Action? add, Action move, bool addEnabled = true)
+    private void AddFolderSection(string title, string folder, string? info, Action? add, Action? move, bool addEnabled = true)
     {
         var exists = !string.IsNullOrWhiteSpace(folder) && Directory.Exists(folder);
 
@@ -141,7 +145,7 @@ public partial class MainWindow
         }
         var actions = new StackPanel { Orientation = Orientation.Horizontal };
         actions.Children.Add(DockButton("Add local folder", "\uE8F4", addEnabled, add));
-        actions.Children.Add(DockButton("Move folder", "\uE8DE", exists, move));
+        actions.Children.Add(DockButton("Move folder", "\uE8DE", exists && move != null, move));
         actions.Children.Add(DockButton("Open folder", "\uE838", exists, () =>
         {
             // The folder may have been deleted since this page was drawn: check again, never start a missing path.

@@ -1270,8 +1270,7 @@
                             <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource HomeTile}" VerticalAlignment="Top" Padding="20,20,8,20">
                                 <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,12,0">
                                 <StackPanel>
-                                    <Grid Margin="0">
-                                        
+                                    
                                     <Grid Margin="0,16,0,0">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto"/>
@@ -1332,8 +1331,7 @@
                                         <TextBlock Grid.Column="1" Style="{StaticResource HomeRoadmapItem}" Margin="0" VerticalAlignment="Center"
                                                    Text="Adding OptiScaler will be available from the mod list."/>
                                     </Grid>
-                                    <Grid Margin="0,16,0,0">
-                                        
+                                    
                                 </StackPanel>
                                 </ScrollViewer>
                             </Border>

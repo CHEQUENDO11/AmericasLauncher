@@ -385,7 +385,8 @@ public partial class MainWindow : Window
                 Path.Combine(localAppData, "revictory"),
                 CnfDefaultFolder,      // CNF (original), incl. the folder after a move
                 CnfCommunityDefaultFolder, // Community CNF-Larp (Larpcity)
-                CnfAmdDefaultFolder        // Larp-AMD
+                CnfAmdDefaultFolder,       // Larp-AMD
+                CnfGimzzyFolder            // Gimzzy
             ];
             if (!string.IsNullOrWhiteSpace(CnfFolderOverride)) dirsToDelete = dirsToDelete.Append(CnfFolderOverride).ToArray();
             if (!string.IsNullOrWhiteSpace(CnfCommunityFolderOverride)) dirsToDelete = dirsToDelete.Append(CnfCommunityFolderOverride).ToArray();
@@ -402,6 +403,7 @@ public partial class MainWindow : Window
             _config.CnfTag = "";
             _config.CnfCommunityTag = "";
             _config.CnfAmdTag = "";
+            _config.CnfGimzzyTag = "";
             CnfFolderOverride = "";
             _config.CnfCommunityFolder = "";
             _config.CnfAmdFolder = "";
@@ -1761,6 +1763,7 @@ public partial class MainWindow : Window
             list.Add(CnfStorageItem(CnfDisplayName(CnfRunner.Original), CnfOriginalFolder));
             list.Add(CnfStorageItem(CnfDisplayName(CnfRunner.Community), CnfCommunityFolder));
             list.Add(CnfStorageItem(CnfDisplayName(CnfRunner.Amd), CnfAmdFolder));
+            list.Add(CnfStorageItem(CnfDisplayName(CnfRunner.Gimzzy), CnfGimzzyFolder));
             list.AddRange(_profiles.Where(p => p.IsCustom && !string.IsNullOrWhiteSpace(p.GitUrl)).Select(StorageItemFor));
             return (cBytes, list);
         });
@@ -1923,6 +1926,7 @@ public partial class MainWindow : Window
             await Task.Run(() => RunnerService.DeleteDirectorySafe(folder));
             if (folder == CnfCommunityFolder) _config.CnfCommunityTag = "";
             else if (folder == CnfAmdFolder) _config.CnfAmdTag = "";
+            else if (folder == CnfGimzzyFolder) _config.CnfGimzzyTag = "";
             else _config.CnfTag = "";
             _configService.Save(_config);
             await RefreshStorageAsync();

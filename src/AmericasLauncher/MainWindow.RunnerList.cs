@@ -251,7 +251,8 @@ public partial class MainWindow
                 PageRunnerCheckButton.Visibility = Visibility.Collapsed;
                 PageRunnerReleasesButton.Visibility = Visibility.Collapsed;
                 PageRunnerNoteText.Visibility = Visibility.Collapsed;
-                RunnerGithubButton.Visibility = Visibility.Visible;
+                RunnerGithubButton.Visibility = Visibility.Collapsed;
+                VodkaGithubButton.Visibility = Visibility.Visible;
                 VodkaCheckButton.Visibility = Visibility.Visible;
                 VodkaCheckButton.IsEnabled = true;
                 // Launch needs a built vodka.exe; until then it is the dark dock style, like Update Source.
@@ -269,6 +270,7 @@ public partial class MainWindow
             InstallButton.Tag = review ? "\uE90F" : "\uE896";   // wrench for Build, download for Install / Update
             InstallButton.ToolTip = review ? "Build the source that is already downloaded. The source is not updated." : null;
             RunnerGithubButton.Visibility = Visibility.Visible;
+            VodkaGithubButton.Visibility = Visibility.Collapsed;
             PageRunnerOpenButton.Visibility = Visibility.Collapsed;
             PageRunnerCheckButton.Visibility = Visibility.Collapsed;
             PageRunnerReleasesButton.Visibility = Visibility.Collapsed;
@@ -290,6 +292,7 @@ public partial class MainWindow
 
         UpdateSourceButton.Visibility = Visibility.Collapsed;
         RunnerGithubButton.Visibility = Visibility.Collapsed;
+        VodkaGithubButton.Visibility = Visibility.Collapsed;
         PageRunnerOpenButton.Visibility = Visibility.Visible;
         PageRunnerCheckButton.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;
         PageRunnerCheckButton.IsEnabled = idle;

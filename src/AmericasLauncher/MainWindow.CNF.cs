@@ -250,6 +250,7 @@ public partial class MainWindow
             CnfSetDefaultFolderButton.Visibility = string.IsNullOrWhiteSpace(CnfActiveFolderOverride) ? Visibility.Collapsed : Visibility.Visible;
         if (CnfOriginalWarningText != null) CnfOriginalWarningText.Visibility = CnfActive == CnfRunner.Original ? Visibility.Visible : Visibility.Collapsed;
         CnfPlayButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
+        ApplyCnfFirstLaunchName();
         ApplyCnfConsoleThumb(animate: false);
         CnfStopButton.IsEnabled = _cnfRunning;
         UpdateCnfCards(hasUpdate);
@@ -382,7 +383,7 @@ public partial class MainWindow
     {
         if (CnfPlatformBox == null) return;
         CnfPlatformBox.Visibility = CnfActive == CnfRunner.Community ? Visibility.Visible : Visibility.Collapsed;
-        SyncGimzzyChoiceBoxes();
+        ApplyCnfConsoleThumb(animate: false);
         var target = SelectedCommunityPlatform;
         foreach (System.Windows.Controls.ComboBoxItem item in CnfPlatformBox.Items)
         {
@@ -458,7 +459,7 @@ public partial class MainWindow
         {
             CnfRunner.Community => "Install downloads the nvidia-FULL or amd-FULL release from git.larpcity.xyz/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
             CnfRunner.Amd => "Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
-            CnfRunner.Gimzzy => "Install downloads the Gimzzy release zip from git.gtahub.st/gimzzy/GimzzyLarp into %LOCALAPPDATA%\\gimzzy, then runs configure.ps1 with the Game Folder from Settings and answers 1 to the shader cache question (the game folder cache). Play runs play.cmd.",
+            CnfRunner.Gimzzy => "Gimzzy - Based from Larp",
             _ => "Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
         });
         if (_config.CnfSelected != runner.ToString())
@@ -513,7 +514,7 @@ public partial class MainWindow
         var scroller = new ScrollViewer
         {
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-            Padding = new Thickness(0, 0, 8, 0), Content = content
+            Padding = new Thickness(0, 0, 8, 0), Content = CnfActive == CnfRunner.Gimzzy ? WithGimzzyResolution(content) : content
         };
         var heading = new TextBlock
         {
@@ -1074,7 +1075,7 @@ public partial class MainWindow
     private void CnfPlay_Click(object sender, RoutedEventArgs e) =>
         _ = CnfRunAsync(CnfActive == CnfRunner.Gimzzy ? "play.cmd" : CnfSelectedIsX() ? "series-x.cmd" : "series-s.cmd");
 
-    private bool CnfSelectedIsX() => _config.OneClickCnfConsole == "x";
+    private bool CnfSelectedIsX() => CnfActive == CnfRunner.Gimzzy ? ReadGimzzyChoice().Console == 0 : _config.OneClickCnfConsole == "x";
 
     private void CnfConsoleS_Click(object sender, RoutedEventArgs e) => SetCnfConsole(isX: false);
 
@@ -1083,8 +1084,15 @@ public partial class MainWindow
     /// <summary>Saves the chosen console (shared with Quick Play) and slides the thumb to it.</summary>
     private void SetCnfConsole(bool isX)
     {
-        _config.OneClickCnfConsole = isX ? "x" : "s";
-        try { _configService.Save(_config); } catch { }
+        if (CnfActive == CnfRunner.Gimzzy)
+        {
+            WriteGimzzyChoice(console: isX ? 0 : 1, size: null);   // Gimzzy reads its start settings from last-choice.txt
+        }
+        else
+        {
+            _config.OneClickCnfConsole = isX ? "x" : "s";
+            try { _configService.Save(_config); } catch { }
+        }
         ApplyCnfConsoleThumb(animate: true);
     }
 

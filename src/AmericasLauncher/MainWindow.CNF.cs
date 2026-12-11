@@ -354,6 +354,8 @@ public partial class MainWindow
             LaunchView.Children.Add(LaunchDetailPanel);
             Grid.SetColumn(LaunchDetailPanel, 2);
         }
+        // Vodka replaces the shown CNF version: none is selected then, so clicking one of them selects it again.
+        if (on) _cnfExpanded = false;
         RebuildLaunchList(on ? "vodka" : null);
         UpdateCnfCards();
     }

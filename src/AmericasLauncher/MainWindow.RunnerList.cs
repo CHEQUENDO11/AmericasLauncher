@@ -243,6 +243,24 @@ public partial class MainWindow
         var review = _config.ReviewBeforeBuild;
         if (Selected is not { IsPageRunner: true } page)
         {
+            // Vodka and VIctory-Bogdy: ApplyActionButtons already set their Install / Build / Runtime buttons.
+            // The generic lines below would overwrite them, so they stop here.
+            if (RunnerService.IsChannelRunner(Selected))
+            {
+                PageRunnerOpenButton.Visibility = Visibility.Collapsed;
+                PageRunnerCheckButton.Visibility = Visibility.Collapsed;
+                PageRunnerReleasesButton.Visibility = Visibility.Collapsed;
+                PageRunnerNoteText.Visibility = Visibility.Collapsed;
+                RunnerGithubButton.Visibility = Visibility.Visible;
+                VodkaCheckButton.Visibility = Visibility.Visible;
+                VodkaCheckButton.IsEnabled = true;
+                LaunchButton.IsEnabled = !Progress.IsIndeterminate;
+                PageRunnerEmptyState.Visibility = Visibility.Collapsed;
+                PlacePageConsoles();
+                SyncActionDock(LaunchActionDock);
+                return;
+            }
+            VodkaCheckButton.Visibility = Visibility.Collapsed;
             UpdateSourceButton.Visibility = review ? Visibility.Visible : Visibility.Collapsed;
             InstallButton.Content = review ? "⚙  Build" : "Install / Update";
             InstallButton.Tag = review ? "\uE90F" : "\uE896";   // wrench for Build, download for Install / Update
@@ -276,6 +294,7 @@ public partial class MainWindow
         // One status line: its page's own (installed path and release, update checks, downloads), shown live.
         PageRunnerNoteText.Visibility = Visibility.Collapsed;
         // Darner and ReVIctory run inside the launcher: while one runs, the primary button stops it.
+        VodkaCheckButton.Visibility = Visibility.Collapsed;
         var stoppable = running && !SameId(page.Id, "foxhound");
         LaunchButton.Content = stoppable ? "■  Stop Game" : installed ? "▶  Launch Game" : "Install";
         LaunchButton.IsEnabled = idle || stoppable;
@@ -412,6 +431,29 @@ public partial class MainWindow
     }
 
     /// <summary>A dock with none of its buttons showing would be an empty glass box: hide it then.</summary>
+    /// <summary>Vodka / VIctory-Bogdy: checks the release or main against the installed source, and says what it found.</summary>
+    private async void VodkaCheck_Click(object sender, RoutedEventArgs e)
+    {
+        if (Selected is not { } profile || !RunnerService.IsChannelRunner(profile)) return;
+        VodkaCheckButton.IsEnabled = false;
+        try
+        {
+            profile.HealthState = await _runners.CheckHealthAsync(profile);
+            Log(profile.HealthState == RunnerHealthState.UpdateAvailable
+                ? $"{profile.Name}: a newer version is available. Use Install ▾ to update."
+                : $"{profile.Name}: no update.");
+        }
+        catch (Exception ex)
+        {
+            Log("ERROR: " + ex.Message);
+        }
+        finally
+        {
+            VodkaCheckButton.IsEnabled = true;
+            UpdateRunnerLegendAndButtons(profile);
+        }
+    }
+
     private static void SyncActionDock(Border dock)
     {
         var any = dock.Child is Panel panel && panel.Children.OfType<UIElement>().Any(c => c.Visibility == Visibility.Visible);

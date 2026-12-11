@@ -51,6 +51,7 @@ public partial class MainWindow
                 ?? VodkaResolutionBox.Items[0];
             RuntimeButton.Visibility = Visibility.Visible;
             VodkaNoteBorder.Visibility = Visibility.Visible;
+            VodkaFirstLaunchCard.Visibility = Visibility.Visible;
             ApplyVodkaSourceButtons(profile!);
             return;
         }
@@ -59,6 +60,7 @@ public partial class MainWindow
         {
             RuntimeButton.Visibility = Visibility.Collapsed;
             VodkaNoteBorder.Visibility = Visibility.Collapsed;
+            VodkaFirstLaunchCard.Visibility = Visibility.Collapsed;
             ApplyVodkaSourceButtons(profile!);
             return;
         }
@@ -66,6 +68,7 @@ public partial class MainWindow
         var review = _config.ReviewBeforeBuild;
         RuntimeButton.Visibility = Visibility.Collapsed;
         VodkaNoteBorder.Visibility = Visibility.Collapsed;
+        VodkaFirstLaunchCard.Visibility = Visibility.Collapsed;
         UpdateSourceButton.Visibility = review ? Visibility.Visible : Visibility.Collapsed;
         UpdateSourceButton.Content = "↻  Update Source";
         UpdateSourceButton.ToolTip = "Download or update the runner's source with git. Nothing is built or run.";

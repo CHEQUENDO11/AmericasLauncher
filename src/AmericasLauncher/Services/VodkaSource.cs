@@ -13,6 +13,10 @@ public static class VodkaSource
 {
     public const string Stable = "stable";
     public const string Experimental = "experimental";
+    /// <summary>A release chosen by hand from the list, pre-releases included.</summary>
+    public const string Version = "version";
+
+    public sealed record ReleaseTag(string Tag, bool PreRelease);
 
     private const string StateFile = ".launcher-source";
 
@@ -41,6 +45,25 @@ public static class VodkaSource
         var json = await Http.GetStringAsync($"https://api.github.com/repos/{repo}/releases/latest", ct);
         using var doc = JsonDocument.Parse(json);
         return doc.RootElement.TryGetProperty("tag_name", out var tag) ? tag.GetString() : null;
+    }
+
+    /// <summary>Every published release (pre-releases included), newest first. Drafts are left out.</summary>
+    public static async Task<IReadOnlyList<ReleaseTag>> ReleaseTagsAsync(string gitUrl, CancellationToken ct = default)
+    {
+        var repo = RepoPath(gitUrl);
+        if (repo == null) return Array.Empty<ReleaseTag>();
+        var json = await Http.GetStringAsync($"https://api.github.com/repos/{repo}/releases?per_page=50", ct);
+        using var doc = JsonDocument.Parse(json);
+        var list = new List<ReleaseTag>();
+        foreach (var r in doc.RootElement.EnumerateArray())
+        {
+            if (r.TryGetProperty("draft", out var draft) && draft.GetBoolean()) continue;
+            var tag = r.TryGetProperty("tag_name", out var t) ? t.GetString() : null;
+            if (string.IsNullOrEmpty(tag)) continue;
+            var pre = r.TryGetProperty("prerelease", out var p) && p.GetBoolean();
+            list.Add(new ReleaseTag(tag, pre));
+        }
+        return list;
     }
 
     public sealed record State(string Channel, string Tag, string StableSeen, string Head, string Built);

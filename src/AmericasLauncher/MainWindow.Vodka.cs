@@ -93,7 +93,7 @@ public partial class MainWindow
                 : $"Installed: Stable {state.Tag}. Update to the latest Stable or Experimental.")
             : "Download the source: Stable (latest release) or Experimental (latest commit). Nothing is built.";
         VodkaSourceStableButton.Content = has ? "Update Stable" : "Install Stable";
-        VodkaSourceExperimentalButton.Content = has ? "Update Experimental" : "Install Experimental";
+        VodkaSourceVersionButton.Content = "Select Version";
 
         var label = new StackPanel { Orientation = Orientation.Horizontal };
         label.Children.Add(new TextBlock { Text = "⚙  Build", VerticalAlignment = VerticalAlignment.Center,
@@ -126,11 +126,98 @@ public partial class MainWindow
     {
         VodkaSourceMenu.IsOpen = false;
         if (Selected is not { } profile) return;
-        var channel = ReferenceEquals(sender, VodkaSourceStableButton) ? VodkaSource.Stable : VodkaSource.Experimental;
+        await RunVodkaSourceAsync(profile, VodkaSource.Stable, null);
+    }
+
+    /// <summary>Select Version: lists the GitHub releases (pre-releases included) and downloads the one picked.</summary>
+    private async void VodkaSourceVersion_Click(object sender, RoutedEventArgs e)
+    {
+        VodkaSourceMenu.IsOpen = false;
+        if (Selected is not { } profile) return;
+        IReadOnlyList<VodkaSource.ReleaseTag> tags;
+        try
+        {
+            tags = await VodkaSource.ReleaseTagsAsync(profile.GitUrl);
+        }
+        catch (Exception ex)
+        {
+            Log("[!!] Could not read the releases from GitHub: " + ex.Message);
+            return;
+        }
+        if (tags.Count == 0)
+        {
+            Log("[!!] Vodka has no published release yet.");
+            return;
+        }
+        var picked = PickVodkaVersion(tags, VodkaSource.ReadState(RunnerService.SourceDir(profile)).Tag);
+        if (picked is null) return;
+        await RunVodkaSourceAsync(profile, VodkaSource.Version, picked);
+    }
+
+    /// <summary>Small list window: the releases, newest first. Returns the picked tag, or null when cancelled.</summary>
+    private string? PickVodkaVersion(IReadOnlyList<VodkaSource.ReleaseTag> tags, string current)
+    {
+        string? result = null;
+        var list = new ListBox
+        {
+            MinHeight = 200, MaxHeight = 360, Margin = new Thickness(0, 0, 0, 12),
+            Background = Themed("Surface.Input"), Foreground = Themed("Text.Body"), BorderBrush = Themed("Border.Input")
+        };
+        foreach (var t in tags)
+        {
+            var text = t.Tag + (t.PreRelease ? "   (pre-release)" : "   (release)")
+                       + (string.Equals(t.Tag, current, StringComparison.OrdinalIgnoreCase) ? "   • installed" : "");
+            list.Items.Add(new ListBoxItem { Content = text, Tag = t.Tag });
+        }
+        list.SelectedIndex = 0;
+
+        var select = new Button { Content = "Select", Padding = new Thickness(20, 6, 20, 6), IsDefault = true, Margin = new Thickness(0, 0, 8, 0) };
+        var cancel = new Button { Content = "Cancel", Padding = new Thickness(20, 6, 20, 6), IsCancel = true };
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
+        buttons.Children.Add(select);
+        buttons.Children.Add(cancel);
+
+        var panel = new StackPanel { Margin = new Thickness(16) };
+        panel.Children.Add(new TextBlock
+        {
+            Text = "Pick a release. Its commit is downloaded and built. Pre-releases are included.",
+            TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 10), Foreground = Themed("Text.BodyMuted")
+        });
+        panel.Children.Add(list);
+        panel.Children.Add(buttons);
+
+        var win = new Window
+        {
+            Title = "Select Version", Owner = this, Width = 420, SizeToContent = SizeToContent.Height,
+            ResizeMode = ResizeMode.NoResize, WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Background = Themed("Surface.Card"), Content = panel
+        };
+        select.Click += (_, _) =>
+        {
+            if (list.SelectedItem is ListBoxItem { Tag: string tag })
+            {
+                result = tag;
+                win.DialogResult = true;
+            }
+        };
+        return win.ShowDialog() == true ? result : null;
+    }
+
+    private async Task RunVodkaSourceAsync(RunnerProfile profile, string channel, string? version)
+    {
+        var state = VodkaSource.ReadState(RunnerService.SourceDir(profile));
+        if (channel == VodkaSource.Version && RunnerService.HasSource(profile)
+            && state.Channel == VodkaSource.Version
+            && string.Equals(state.Tag, version, StringComparison.OrdinalIgnoreCase))
+        {
+            // Same release already on disk: nothing to download. A newer release still shows up as an update.
+            Log($"No update: {version} is already the selected version.");
+            return;
+        }
         SetBusy(true);
         try
         {
-            var ok = await _runners.UpdateVodkaSourceAsync(profile, channel, Log);
+            var ok = await _runners.UpdateVodkaSourceAsync(profile, channel, Log, version: version);
             _config.SelectedRunnerId = profile.Id;
             _configService.Save(_config);
             if (!ok) Log("Source update did not finish. Check the messages above.");

@@ -968,9 +968,9 @@
                                                                 <Button x:Name="VodkaSourceStableButton" Style="{StaticResource MenuItemButton}"
                                                                         Content="Install Stable" Click="VodkaSource_Click"
                                                                         ToolTip="The commit of the latest GitHub release (recommended)."/>
-                                                                <Button x:Name="VodkaSourceExperimentalButton" Style="{StaticResource MenuItemButton}"
-                                                                        Content="Install Experimental" Click="VodkaSource_Click"
-                                                                        ToolTip="The latest commit of the development branch. May be unstable."/>
+                                                                <Button x:Name="VodkaSourceVersionButton" Style="{StaticResource MenuItemButton}"
+                                                                        Content="Select Version" Click="VodkaSourceVersion_Click"
+                                                                        ToolTip="Pick any GitHub release, pre-releases included. Its commit is downloaded and built."/>
                                                             </StackPanel>
                                                         </Border>
                                                     </Popup>

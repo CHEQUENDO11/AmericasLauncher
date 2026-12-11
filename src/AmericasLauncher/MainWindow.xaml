@@ -465,7 +465,7 @@
                                          Checked="Nav_Checked">
                                 <Grid>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="Larp Based Runners" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Larp Based" VerticalAlignment="Center"/>
                                         <Border Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
                                             <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
                                         </Border>
@@ -981,6 +981,9 @@
                                                             Visibility="Collapsed" ToolTip="Checks whether a newer release or commit is available." Click="VodkaCheck_Click"/>
                                                     <Button x:Name="InstallButton" Style="{StaticResource DockButton}" Tag="&#xE896;"
                                                             Content="Install / Update" Click="Install_Click"/>
+                                                    <!-- Vodka only: a yellow dot next to Build when a downloaded source is not built yet -->
+                                                    <Ellipse x:Name="VodkaBuildDot" Width="8" Height="8" Fill="{DynamicResource Status.Attention}" Margin="-6,0,6,0"
+                                                             VerticalAlignment="Center" Visibility="Collapsed" ToolTip="New source is downloaded. Build it to get vodka.exe."/>
                                                     <Button x:Name="PageRunnerCheckButton" Style="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates"
                                                             Visibility="Collapsed" ToolTip="Checks whether the runner has a newer release." Click="PageRunnerCheck_Click"/>
                                                 </StackPanel>
@@ -1239,8 +1242,8 @@
                                         </StackPanel>
                                         <WrapPanel Grid.Column="1">
                                             <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Vodka (Inside of Launch page)"/></Border>
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larpcity in Larp Based Runners"/></Border>
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Original CNF in Larp Based Runners"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larpcity in Larp Based"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Original CNF in Larp Based"/></Border>
                                         </WrapPanel>
                                     </Grid>
                                     <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="0,16,0,0"/>
@@ -1254,8 +1257,8 @@
                                             <TextBlock Text="AMD" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}"/>
                                         </StackPanel>
                                         <WrapPanel Grid.Column="1">
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larpcity in Larp Based Runners"/></Border>
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larp-AMD in Larp Based Runners"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larpcity in Larp Based"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larp-AMD in Larp Based"/></Border>
                                             <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="ReVIctory"/></Border>
                                         </WrapPanel>
                                     </Grid>
@@ -1268,17 +1271,7 @@
                                 <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,12,0">
                                 <StackPanel>
                                     <Grid Margin="0">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <Border Grid.Column="0" Style="{StaticResource HomeRoadmapIcon}">
-                                            <TextBlock Text="&#xE790;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"
-                                                       Foreground="{DynamicResource Text.Heading}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                        </Border>
-                                        <TextBlock Grid.Column="1" Style="{StaticResource HomeRoadmapItem}" Margin="0" VerticalAlignment="Center"
-                                                   Text="The UI will be completely changed and moved to a more modern UI."/>
-                                    </Grid>
+                                        
                                     <Grid Margin="0,16,0,0">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto"/>
@@ -1340,17 +1333,7 @@
                                                    Text="Adding OptiScaler will be available from the mod list."/>
                                     </Grid>
                                     <Grid Margin="0,16,0,0">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <Border Grid.Column="0" Style="{StaticResource HomeRoadmapIcon}">
-                                            <TextBlock Text="&#xE768;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"
-                                                       Foreground="{DynamicResource Text.Heading}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                        </Border>
-                                        <TextBlock Grid.Column="1" Style="{StaticResource HomeRoadmapItem}" Margin="0" VerticalAlignment="Center"
-                                                   Text="Quick Play will be more useful and better looking."/>
-                                    </Grid>
+                                        
                                 </StackPanel>
                                 </ScrollViewer>
                             </Border>

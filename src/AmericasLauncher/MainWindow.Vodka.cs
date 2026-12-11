@@ -95,18 +95,9 @@ public partial class MainWindow
         VodkaSourceStableButton.Content = has ? "Update Stable" : "Install Stable";
         VodkaSourceVersionButton.Content = "Select Version";
 
-        var label = new StackPanel { Orientation = Orientation.Horizontal };
-        label.Children.Add(new TextBlock { Text = "⚙  Build", VerticalAlignment = VerticalAlignment.Center,
-            Foreground = pending ? Themed("Status.Success") : Themed("Text.BodyMuted") });   // green when there is something to build
-        if (pending)
-        {
-            label.Children.Add(new TextBlock
-            {
-                Text = "●", Foreground = Themed("Status.Attention"), FontSize = 14,
-                Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center
-            });
-        }
-        InstallButton.Content = label;
+        // A string, so the dock button shows its icon (Tag) and the word "Build"; a panel as Content would show only the icon.
+        InstallButton.Content = "⚙  Build";
+        VodkaBuildDot.Visibility = pending ? Visibility.Visible : Visibility.Collapsed;
         InstallButton.ToolTip = !has ? "Install the source first."
             : pending ? "New source is downloaded. Build it to get vodka.exe."
             : "Already built. Update the source to build a newer version.";

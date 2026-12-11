@@ -33,10 +33,10 @@ public partial class MainWindow
     /// </summary>
     private static void GimzzyRedirectDataFolder(string folder)
     {
-        var bin = Path.Combine(folder, "launcher", "bin");
-        var roots = new[] { folder, bin }.Where(Directory.Exists).SelectMany(d => Directory.EnumerateFiles(d, "*.*", SearchOption.TopDirectoryOnly))
+        // The package has bin\ and the .cmd files at its top level; a zip with an extra folder level is covered too.
+        var files = Directory.EnumerateFiles(folder, "*.*", SearchOption.AllDirectories)
             .Where(f => f.EndsWith(".ps1", StringComparison.OrdinalIgnoreCase) || f.EndsWith(".cmd", StringComparison.OrdinalIgnoreCase));
-        foreach (var file in roots)
+        foreach (var file in files)
         {
             var text = System.Text.Encoding.Latin1.GetString(File.ReadAllBytes(file));
             var changed = text

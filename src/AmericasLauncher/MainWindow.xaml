@@ -447,10 +447,6 @@
                                 <DockPanel>
                                     <TextBlock Style="{StaticResource NavIcon}" Text="&#xE768;"/>
                                     <TextBlock Text="Launch" VerticalAlignment="Center"/>
-                                    <!-- Same "New" pill as Folders; the right margin clears the fold chevron -->
-                                    <Border Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,34,0" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                        <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
-                                    </Border>
                                 </DockPanel>
                             </RadioButton>
                             <Button x:Name="LaunchGroupToggle" Style="{StaticResource SidebarIconButton}" Width="28" Height="28"
@@ -468,7 +464,12 @@
                                          Style="{StaticResource NavSubRadioStyle}"
                                          Checked="Nav_Checked">
                                 <Grid>
-                                    <TextBlock Text="Larp-CNF" VerticalAlignment="Center"/>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Larp Based Runners" VerticalAlignment="Center"/>
+                                        <Border Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
+                                        </Border>
+                                    </StackPanel>
                                     <TextBlock Text="CNF" Tag="Monogram" Visibility="Collapsed" Width="36" TextAlignment="Center"
                                                FontSize="{StaticResource Type.Caption}" VerticalAlignment="Center"/>
                                 </Grid>
@@ -1235,8 +1236,8 @@
                                         </StackPanel>
                                         <WrapPanel Grid.Column="1">
                                             <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Vodka (Inside of Launch page)"/></Border>
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larpcity in Larp-CNF"/></Border>
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Original CNF in Larp-CNF"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larpcity in Larp Based Runners"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Original CNF in Larp Based Runners"/></Border>
                                         </WrapPanel>
                                     </Grid>
                                     <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="0,16,0,0"/>
@@ -1250,8 +1251,8 @@
                                             <TextBlock Text="AMD" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}"/>
                                         </StackPanel>
                                         <WrapPanel Grid.Column="1">
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larpcity in Larp-CNF"/></Border>
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larp-AMD in Larp-CNF"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larpcity in Larp Based Runners"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larp-AMD in Larp Based Runners"/></Border>
                                             <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="ReVIctory"/></Border>
                                         </WrapPanel>
                                     </Grid>

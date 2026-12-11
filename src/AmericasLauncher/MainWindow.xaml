@@ -1682,7 +1682,7 @@
                                                         </Border>
                                 <TextBlock Text="Log" Style="{StaticResource SubPageStepTitle}" Margin="0,12,0,12"/>
                             </StackPanel>
-                            <Border MinHeight="280" Style="{StaticResource SubPageConsole}" Margin="0">
+                            <Border Height="260" Style="{StaticResource SubPageConsole}" Margin="0">
                                 <Grid x:Name="NvidiaConsole">
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="*"/>
@@ -2043,7 +2043,7 @@
                                 </Popup>
                                 <Border Height="12"/>
                             </StackPanel>
-                            <Border MinHeight="280" Style="{StaticResource SubPageConsole}">
+                            <Border Height="260" Style="{StaticResource SubPageConsole}">
                                 <Grid x:Name="ReVIctoryConsole">
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="*"/>
@@ -2357,7 +2357,7 @@
                                 </Border>
                             </StackPanel>
                             <!-- Log and input line: they fill the space under the notices -->
-                            <Border Height="420" Style="{StaticResource SubPageConsole}">
+                            <Border Height="340" Style="{StaticResource SubPageConsole}">
                               <Grid>
                                 <Grid.RowDefinitions>
                                   <RowDefinition Height="*"/>

@@ -2294,6 +2294,7 @@
                                                                           SelectionChanged="CnfPlatform_SelectionChanged">
                                                                     <ComboBoxItem Content="Windows-Nvidia"/>
                                                                     <ComboBoxItem Content="Windows-AMD"/>
+                                                                    <ComboBoxItem Content="Windows-Arc"/>
                                                                     <ComboBoxItem Content="Linux"/>
                                                                 </ComboBox>
                                                             <Border Style="{StaticResource DockDivider}" Visibility="{Binding Visibility, ElementName=CnfPlatformBox}"/>
@@ -2356,7 +2357,7 @@
                                 </Border>
                             </StackPanel>
                             <!-- Log and input line: they fill the space under the notices -->
-                            <Border MinHeight="240" Style="{StaticResource SubPageConsole}">
+                            <Border Height="420" Style="{StaticResource SubPageConsole}">
                               <Grid>
                                 <Grid.RowDefinitions>
                                   <RowDefinition Height="*"/>

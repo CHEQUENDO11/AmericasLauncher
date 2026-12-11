@@ -50,7 +50,7 @@ public partial class MainWindow
                 .FirstOrDefault(i => string.Equals(i.Tag as string, saved, StringComparison.OrdinalIgnoreCase))
                 ?? VodkaResolutionBox.Items[0];
             RuntimeButton.Visibility = Visibility.Visible;
-            VodkaNoteBorder.Visibility = Visibility.Visible;
+            VodkaNoteBorder.Visibility = Visibility.Collapsed;
             VodkaFirstLaunchCard.Visibility = Visibility.Visible;
             ApplyVodkaSourceButtons(profile!);
             return;

@@ -1003,7 +1003,7 @@ Delete MFGUnlocker.dll from: {0}? Other mods are not touched. ||| MFGUnlocker.dl
 Could not install MFG Unlocker: {0} ||| MFG Unlocker konnte nicht installiert werden: {0}
 The zip has no MFGUnlocker.dll. ||| Das ZIP enthält keine MFGUnlocker.dll.
 (newest) ||| (neueste)
-Select Build(All) ||| Build (alle) auswählen
+Select Version (+ Pre-Release) ||| Build (alle) auswählen
 Stable Last ||| Neueste Stabile
 Controller Navigation: ON ||| Controller-Navigation: AN
 Controller Navigation: OFF ||| Controller-Navigation: AUS

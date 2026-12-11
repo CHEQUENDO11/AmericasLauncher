@@ -1200,7 +1200,7 @@ Open this runner's GitHub page in your browser. ||| Відкрити сторі�
 Quit ||| Вийти
 Re-Save brings back the saves from before Install for:  ||| «Повернути збереження» повертає збереження, що були до встановлення, для: 
 Re-Save failed:  ||| Не вдалося повернути збереження: 
-Select Build(All) ||| Вибрати збірку (усі)
+Select Version (+ Pre-Release) ||| Вибрати збірку (усі)
 Show Runners Name: ON ||| Назва ранера: УВІМК.
 Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| Показувати назву ранера в Discord, поки запущена гра. Вимкніть, щоб показувалося лише GTA VI.
 Some files could not be deleted:\n ||| Деякі файли не вдалося видалити:\n

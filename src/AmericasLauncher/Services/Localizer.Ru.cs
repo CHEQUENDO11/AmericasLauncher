@@ -1012,7 +1012,7 @@ Delete MFGUnlocker.dll from: {0}? Other mods are not touched. ||| Удалить
 Could not install MFG Unlocker: {0} ||| Не удалось установить MFG Unlocker: {0}
 The zip has no MFGUnlocker.dll. ||| В zip-архиве нет MFGUnlocker.dll.
 (newest) ||| (новейшая)
-Select Build(All) ||| Выбрать сборку (все)
+Select Version (+ Pre-Release) ||| Выбрать сборку (все)
 Stable Last ||| Последняя стабильная
 Controller Navigation: ON ||| Управление контроллером: ON
 Controller Navigation: OFF ||| Управление контроллером: OFF

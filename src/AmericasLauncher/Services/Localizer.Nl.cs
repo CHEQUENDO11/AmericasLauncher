@@ -1003,7 +1003,7 @@ Delete winmm.dll from: {0}? Other mods are not touched. ||| winmm.dll uit {0} ve
 Could not install MFG Unlocker: {0} ||| MFG Unlocker installeren mislukt: {0}
 The zip has no MFGUnlocker.dll. ||| De zip bevat geen MFGUnlocker.dll.
 (newest) ||| (nieuwste)
-Select Build(All) ||| Build(All) selecteren
+Select Version (+ Pre-Release) ||| Build(All) selecteren
 Stable Last ||| Stabiel, laatste
 Controller Navigation: ON ||| Controllernavigatie: AAN
 Controller Navigation: OFF ||| Controllernavigatie: UIT

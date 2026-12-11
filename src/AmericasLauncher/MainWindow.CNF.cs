@@ -230,8 +230,8 @@ public partial class MainWindow
 
         CnfInstallButton.IsEnabled = !_cnfBusy && !_cnfRunning;
         if (CnfGitHubButton != null) CnfGitHubButton.ToolTip = CnfIsCommunity ? CommunityPageFor(CnfActive) : CnfPage;
-        // Larpcity keeps the same two actions under the names Select Build(All) and Stable Last.
-        CnfInstallOldButton.Content = Localizer.T("Select Build(All)");
+        // Larpcity keeps the same two actions under the names Select Version (+ Pre-Release) and Stable Last.
+        CnfInstallOldButton.Content = Localizer.T("Select Version (+ Pre-Release)");
         CnfInstallLastButton.Content = Localizer.T("Stable Last");
         CnfCheckButton.IsEnabled = !_cnfBusy && !_cnfRunning;
         if (CnfSetDefaultFolderButton != null)

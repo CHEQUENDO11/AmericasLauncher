@@ -1004,7 +1004,7 @@ Delete MFGUnlocker.dll from: {0}? Other mods are not touched. ||| 从 {0} 删除
 Could not install MFG Unlocker: {0} ||| 无法安装 MFG Unlocker：{0}
 The zip has no MFGUnlocker.dll. ||| 压缩包中没有 MFGUnlocker.dll。
 (newest) ||| （最新）
-Select Build(All) ||| 选择版本（全部）
+Select Version (+ Pre-Release) ||| 选择版本（全部）
 Stable Last ||| 最新稳定版
 Controller Navigation: ON ||| 手柄导航：开
 Controller Navigation: OFF ||| 手柄导航：关

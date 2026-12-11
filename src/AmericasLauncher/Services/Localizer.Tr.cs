@@ -1002,7 +1002,7 @@ Delete MFGUnlocker.dll from: {0}? Other mods are not touched. ||| MFGUnlocker.dl
 Could not install MFG Unlocker: {0} ||| MFG Unlocker kurulamadı: {0}
 The zip has no MFGUnlocker.dll. ||| Zip dosyasında MFGUnlocker.dll yok.
 (newest) ||| (en yeni)
-Select Build(All) ||| Derleme seç (tümü)
+Select Version (+ Pre-Release) ||| Derleme seç (tümü)
 Stable Last ||| Son kararlı
 Controller Navigation: ON ||| Kumanda ile gezinme: AÇIK
 Controller Navigation: OFF ||| Kumanda ile gezinme: KAPALI

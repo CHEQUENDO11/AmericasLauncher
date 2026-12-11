@@ -974,13 +974,13 @@
                                                             </StackPanel>
                                                         </Border>
                                                     </Popup>
-                                                    <Button x:Name="InstallButton" Style="{StaticResource DockButton}" Tag="&#xE896;"
-                                                            Content="Install / Update" Click="Install_Click"/>
 
                                                     <!-- Darner, FoxHound and ReVIctory only: their page's own Check for updates -->
                                                     <!-- Vodka and VIctory-Bogdy: checks their release (or main) against the installed source -->
                                                     <Button x:Name="VodkaCheckButton" Style="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates"
                                                             Visibility="Collapsed" ToolTip="Checks whether a newer release or commit is available." Click="VodkaCheck_Click"/>
+                                                    <Button x:Name="InstallButton" Style="{StaticResource DockButton}" Tag="&#xE896;"
+                                                            Content="Install / Update" Click="Install_Click"/>
                                                     <Button x:Name="PageRunnerCheckButton" Style="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates"
                                                             Visibility="Collapsed" ToolTip="Checks whether the runner has a newer release." Click="PageRunnerCheck_Click"/>
                                                 </StackPanel>

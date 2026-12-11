@@ -1242,7 +1242,7 @@ Yes ||| Sí
 No ||| No
 Re-Save brings back the saves from before Install for:  ||| Re-Save recupera les partides desades d'abans de la instal·lació de: 
 Re-Save failed:  ||| Ha fallat Re-Save: 
-Select Build(All) ||| Selecciona Build(All)
+Select Version (+ Pre-Release) ||| Selecciona Build(All)
 Show Runners Name: ON ||| Mostra el nom dels runners: ACTIVAT
 Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| Mostra el nom del runner a Discord mentre hi ha un joc en marxa. Desactiva-ho per mostrar només GTA VI.
 Some files could not be deleted:\n ||| No s'han pogut eliminar alguns fitxers:\n

@@ -254,7 +254,10 @@ public partial class MainWindow
                 RunnerGithubButton.Visibility = Visibility.Visible;
                 VodkaCheckButton.Visibility = Visibility.Visible;
                 VodkaCheckButton.IsEnabled = true;
-                LaunchButton.IsEnabled = !Progress.IsIndeterminate;
+                // Launch needs a built vodka.exe; until then it is the dark dock style, like Update Source.
+                var built = _runners.IsInstalled(profile);
+                LaunchButton.IsEnabled = built && !Progress.IsIndeterminate;
+                LaunchButton.Style = (Style)FindResource(built ? "PatriotRedButton" : "DockButton");
                 PageRunnerEmptyState.Visibility = Visibility.Collapsed;
                 PlacePageConsoles();
                 SyncActionDock(LaunchActionDock);
@@ -439,6 +442,11 @@ public partial class MainWindow
         try
         {
             profile.HealthState = await _runners.CheckHealthAsync(profile);
+            if (VodkaSource.ReadState(RunnerService.SourceDir(profile)).Channel != VodkaSource.Stable)
+            {
+                Log($"{profile.Name}: Check for updates looks at the Stable release only. The installed source is not Stable.");
+                return;
+            }
             Log(profile.HealthState == RunnerHealthState.UpdateAvailable
                 ? $"{profile.Name}: a newer version is available. Use Install ▾ to update."
                 : $"{profile.Name}: no update.");

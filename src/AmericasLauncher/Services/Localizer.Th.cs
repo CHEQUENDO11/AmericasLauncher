@@ -685,7 +685,7 @@ Delete MFGUnlocker.dll from: {0}? Other mods are not touched. ||| ลบ MFGUnlo
 Could not install MFG Unlocker: {0} ||| ติดตั้ง MFG Unlocker ไม่ได้: {0}
 The zip has no MFGUnlocker.dll. ||| ไฟล์ zip ไม่มี MFGUnlocker.dll
 (newest) ||| (ล่าสุด)
-Select Build(All) ||| เลือกบิลด์ (ทั้งหมด)
+Select Version (+ Pre-Release) ||| เลือกบิลด์ (ทั้งหมด)
 Stable Last ||| เวอร์ชันเสถียรล่าสุด
 Controller Navigation: ON ||| นำทางด้วยจอย: เปิด
 Controller Navigation: OFF ||| นำทางด้วยจอย: ปิด

@@ -289,6 +289,7 @@ public sealed class RunnerService
     {
         if (!HasSource(p)) return UpdateStatus.NotInstalled;
         var state = VodkaSource.ReadState(SourceDir(p));
+        if (state.Channel != VodkaSource.Stable) return UpdateStatus.UpToDate;   // Check for updates looks at Stable only
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
         cts.CancelAfter(TimeSpan.FromSeconds(20));
         // Select Version compares against the newest release of any kind; a pre-release with nothing newer is "no update".

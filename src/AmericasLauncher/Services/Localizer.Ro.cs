@@ -1200,7 +1200,7 @@ Open this runner's GitHub page in your browser. ||| Deschideți pagina GitHub a 
 Quit ||| Ieșire
 Re-Save brings back the saves from before Install for:  ||| „Resalvează” readuce salvările de dinainte de instalare pentru: 
 Re-Save failed:  ||| Resalvarea a eșuat: 
-Select Build(All) ||| Selectează versiunea (toate)
+Select Version (+ Pre-Release) ||| Selectează versiunea (toate)
 Show Runners Name: ON ||| Afișează numele runnerului: ACTIVAT
 Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| Afișează numele runnerului pe Discord cât timp rulează un joc. Dezactivați pentru a afișa doar GTA VI.
 Some files could not be deleted:\n ||| Unele fișiere nu au putut fi șterse:\n

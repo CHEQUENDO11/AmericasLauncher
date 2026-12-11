@@ -86,7 +86,7 @@ public partial class MainWindow
         var pending = VodkaBuildPending(profile);
 
         UpdateSourceButton.Visibility = Visibility.Visible;
-        UpdateSourceButton.Content = has ? "Update ▾" : "Install ▾";
+        UpdateSourceButton.Content = has ? "Update Source ▾" : "Install Source ▾";
         UpdateSourceButton.ToolTip = has
             ? (state.Channel == VodkaSource.Experimental
                 ? "Installed: Experimental (latest commit). Update to the latest Stable or Experimental."
@@ -111,6 +111,17 @@ public partial class MainWindow
             : pending ? "New source is downloaded. Build it to get vodka.exe."
             : "Already built. Update the source to build a newer version.";
         InstallButton.Opacity = pending ? 1 : 0.6;
+        // Build is blue with the yellow dot once a new source is downloaded; otherwise the normal dock colour.
+        if (pending)
+        {
+            InstallButton.Background = Themed("Accent.Blue");
+            InstallButton.Foreground = Themed("Text.OnAccent");
+        }
+        else
+        {
+            InstallButton.ClearValue(Control.BackgroundProperty);
+            InstallButton.ClearValue(Control.ForegroundProperty);
+        }
     }
 
     /// <summary>True when the downloaded Vodka source has not been built yet.</summary>

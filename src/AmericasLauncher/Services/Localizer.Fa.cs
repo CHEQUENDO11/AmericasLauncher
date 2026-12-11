@@ -1094,7 +1094,7 @@ Delete MFGUnlocker.dll from: {0}? Other mods are not touched. ||| MFGUnlocker.dl
 Could not install MFG Unlocker: {0} ||| نصب MFG Unlocker ممکن نشد: {0}
 The zip has no MFGUnlocker.dll. ||| فایل zip شامل MFGUnlocker.dll نیست.
 (newest) ||| (جدیدترین)
-Select Build(All) ||| انتخاب نسخه (همه)
+Select Version (+ Pre-Release) ||| انتخاب نسخه (همه)
 Stable Last ||| آخرین نسخهٔ پایدار
 Controller Navigation: ON ||| ناوبری با کنترلر: روشن
 Controller Navigation: OFF ||| ناوبری با کنترلر: خاموش

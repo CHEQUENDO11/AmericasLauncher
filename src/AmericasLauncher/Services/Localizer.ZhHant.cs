@@ -1242,7 +1242,7 @@ Yes ||| 是
 No ||| 否
 Re-Save brings back the saves from before Install for:  ||| Re-Save 會還原安裝前的以下存檔： 
 Re-Save failed:  ||| Re-Save 失敗： 
-Select Build(All) ||| 選取 Build(All)
+Select Version (+ Pre-Release) ||| 選取 Build(All)
 Show Runners Name: ON ||| 顯示執行器名稱：開啟
 Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| 遊戲執行時在 Discord 上顯示執行器名稱。關閉後只顯示 GTA VI。
 Some files could not be deleted:\n ||| 部分檔案無法刪除：\n

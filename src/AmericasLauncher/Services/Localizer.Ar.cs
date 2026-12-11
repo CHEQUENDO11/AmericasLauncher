@@ -1200,7 +1200,7 @@ Open this runner's GitHub page in your browser. ||| افتح صفحة GitHub ل�
 Quit ||| خروج
 Re-Save brings back the saves from before Install for:  ||| «إعادة الحفظ» تستعيد ملفات الحفظ التي كانت قبل التثبيت لـ: 
 Re-Save failed:  ||| فشلت إعادة الحفظ: 
-Select Build(All) ||| اختيار البناء (الكل)
+Select Version (+ Pre-Release) ||| اختيار البناء (الكل)
 Show Runners Name: ON ||| عرض اسم المشغّل: تشغيل
 Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| اعرض اسم المشغّل على Discord أثناء تشغيل اللعبة. أوقف هذا الخيار لعرض GTA VI فقط.
 Some files could not be deleted:\n ||| تعذّر حذف بعض الملفات:\n

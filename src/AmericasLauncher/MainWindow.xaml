@@ -803,7 +803,7 @@
                     </ScrollViewer>
 
                     <!-- Selected runner -->
-                    <Grid Grid.Column="2">
+                    <Grid x:Name="LaunchDetailPanel" Grid.Column="2">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="3*" MinHeight="340"/>
                             <RowDefinition Height="Auto"/>
@@ -2093,7 +2093,25 @@
                     <!-- Version list: the same rows as the Launch runner list (status tile, name, note) -->
                     <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <StackPanel x:Name="CnfCardRow">
-                            <Button x:Name="CnfCardCommunity" Style="{StaticResource CnfVariantCard}" Click="CnfCardCommunity_Click" AutomationProperties.Name="Larpcity (Community)">
+                            <Button x:Name="CnfCardVodka" Style="{StaticResource CnfVariantCard}" Click="CnfCardVodka_Click" AutomationProperties.Name="Vodka">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid Width="36" Height="36" Margin="0,0,12,0" VerticalAlignment="Center">
+                                        <Border CornerRadius="10" Background="{DynamicResource Surface.Elevated}"/>
+                                        <Border x:Name="CnfCardVodkaTint" CornerRadius="10" Opacity="0.28" Background="Transparent"/>
+                                        <TextBlock x:Name="CnfCardVodkaIcon" Text="&#xE896;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"
+                                                   Foreground="{DynamicResource Text.Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Grid>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="Vodka" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="Built from source (Stable or Select Version)" FontSize="{StaticResource Type.Caption}" Foreground="{DynamicResource Text.Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Button>
+                                                                <Button x:Name="CnfCardCommunity" Style="{StaticResource CnfVariantCard}" Click="CnfCardCommunity_Click" AutomationProperties.Name="Larpcity (Community)">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto"/>
@@ -2151,7 +2169,9 @@
                     </ScrollViewer>
 
                     <!-- Selected version -->
-                    <ScrollViewer Grid.Column="2" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <!-- Vodka's panel: the Launch detail (same design) is moved in here while Vodka is open on this page -->
+                    <ContentControl x:Name="CnfVodkaHost" Grid.Column="2" Visibility="Collapsed"/>
+                    <ScrollViewer x:Name="CnfDetailScroll" Grid.Column="2" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <!-- At least as tall as the view, so the log fills whatever space is left -->
                         <DockPanel x:Name="CnfDetailPanel" MinHeight="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}">
                             <StackPanel DockPanel.Dock="Top">

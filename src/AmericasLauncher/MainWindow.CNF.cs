@@ -317,6 +317,47 @@ public partial class MainWindow
 
     private void CnfCardOriginal_Click(object sender, RoutedEventArgs e) => CnfSelectRunner(CnfRunner.Original);
 
+    /// <summary>Vodka is listed on this page (not in Launch). Its panel is the Launch detail, moved here while shown.</summary>
+    private bool _vodkaOnCnf;
+
+    private void CnfCardVodka_Click(object sender, RoutedEventArgs e)
+    {
+        if (_cnfBusy || _cnfRunning)
+        {
+            LocBox.Show("Wait until CNF has finished.", "CNF", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        SetVodkaOnCnf(true);
+    }
+
+    /// <summary>
+    /// Moves the Launch detail panel (banner, actions, log) into the Larp Based Runners page and back. Vodka is in the
+    /// runner list only while it is shown here, so the Launch list stays without it.
+    /// </summary>
+    private void SetVodkaOnCnf(bool on)
+    {
+        if (CnfVodkaHost == null || CnfDetailScroll == null || LaunchView == null || LaunchDetailPanel == null) return;
+        if (on == _vodkaOnCnf) return;
+        _vodkaOnCnf = on;
+        if (on)
+        {
+            LaunchView.Children.Remove(LaunchDetailPanel);
+            CnfVodkaHost.Content = LaunchDetailPanel;
+            CnfVodkaHost.Visibility = Visibility.Visible;
+            CnfDetailScroll.Visibility = Visibility.Collapsed;
+        }
+        else
+        {
+            CnfVodkaHost.Content = null;
+            CnfVodkaHost.Visibility = Visibility.Collapsed;
+            CnfDetailScroll.Visibility = Visibility.Visible;
+            LaunchView.Children.Add(LaunchDetailPanel);
+            Grid.SetColumn(LaunchDetailPanel, 2);
+        }
+        RebuildLaunchList(on ? "vodka" : null);
+        UpdateCnfCards();
+    }
+
     private void CnfCardCommunity_Click(object sender, RoutedEventArgs e)
     {
         CnfSelectRunner(CnfRunner.Community);
@@ -356,6 +397,7 @@ public partial class MainWindow
     /// </summary>
     private void UpdateCnfCards(bool activeHasUpdate = false)
     {
+        if (CnfCardVodka != null) CnfCardVodka.Tag = _vodkaOnCnf ? "Selected" : null;
         var rows = new (CnfRunner Runner, Button Card, Border Tint, TextBlock Icon)[]
         {
             (CnfRunner.Community, CnfCardCommunity, CnfCardCommunityTint, CnfCardCommunityIcon),
@@ -384,6 +426,7 @@ public partial class MainWindow
     /// </summary>
     private void ShowCnfRunner(CnfRunner runner, bool clearUpdateUrl = true)
     {
+        SetVodkaOnCnf(false);   // a CNF version replaces Vodka's panel
         CnfActive = runner;
         _cnfExpanded = true;
         _cnfNote = null;

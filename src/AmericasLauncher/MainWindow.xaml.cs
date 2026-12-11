@@ -1412,6 +1412,7 @@ public partial class MainWindow : Window
         if (FoxHoundNavButton.IsChecked == true) { UpdateFoxHoundState(); LoadFoxSettings(); }
         ReVIctoryView.Visibility = ReVIctoryNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         CnfView.Visibility = CnfNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        if (CnfNavButton.IsChecked != true) SetVodkaOnCnf(false);   // leaving the page puts the Launch panel back
         if (CnfNavButton.IsChecked == true && !EnsureCnfShown()) { UpdateCnfState(); LoadCnfSettings(); }
         if (ReVIctoryNavButton.IsChecked == true) UpdateReVIctoryState();
         PortStatusView.Visibility = PortStatusNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;

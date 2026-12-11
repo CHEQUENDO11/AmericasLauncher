@@ -20,7 +20,31 @@ public partial class MainWindow
     };
 
     private static string GimzzyChoicePath =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GimzzyLarp", "last-choice.txt");
+        Path.Combine(GimzzyDataRoot, "last-choice.txt");
+
+    /// <summary>Gimzzy's saves, settings, logs and its last-choice.txt live in %LOCALAPPDATA%\gimzzylarp, not Roaming.</summary>
+    internal static string GimzzyDataRoot =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "gimzzylarp");
+
+    /// <summary>
+    /// The Gimzzy scripts write their data to %APPDATA%\GimzzyLarp. After the package is extracted, point those
+    /// references at %LOCALAPPDATA%\gimzzylarp instead. Only text in the launcher scripts is changed, the same
+    /// replacement is done on every script that uses it, and bytes outside the match are kept as they are.
+    /// </summary>
+    private static void GimzzyRedirectDataFolder(string folder)
+    {
+        var bin = Path.Combine(folder, "launcher", "bin");
+        var roots = new[] { folder, bin }.Where(Directory.Exists).SelectMany(d => Directory.EnumerateFiles(d, "*.*", SearchOption.TopDirectoryOnly))
+            .Where(f => f.EndsWith(".ps1", StringComparison.OrdinalIgnoreCase) || f.EndsWith(".cmd", StringComparison.OrdinalIgnoreCase));
+        foreach (var file in roots)
+        {
+            var text = System.Text.Encoding.Latin1.GetString(File.ReadAllBytes(file));
+            var changed = text
+                .Replace("$env:APPDATA 'GimzzyLarp", "$env:LOCALAPPDATA 'gimzzylarp")
+                .Replace("%APPDATA%\\GimzzyLarp", "%LOCALAPPDATA%\\gimzzylarp");
+            if (changed != text) File.WriteAllBytes(file, System.Text.Encoding.Latin1.GetBytes(changed));
+        }
+    }
 
     /// <summary>Reads last-choice.txt: console (0 = Series X, 1 = Series S), resolution, ultrawide (0 = on, 1 = off). Defaults when missing.</summary>
     private static (int Console, string Size, int Ultrawide) ReadGimzzyChoice()

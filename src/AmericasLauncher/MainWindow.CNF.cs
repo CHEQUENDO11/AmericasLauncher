@@ -1031,6 +1031,7 @@ public partial class MainWindow
                     entry.ExtractToFile(target, overwrite: true);
                 }
             }
+            if (CnfActive == CnfRunner.Gimzzy) GimzzyRedirectDataFolder(dir);
             CnfActiveTag = tag;
             _configService.Save(_config);
             _cnfLatestTag = tag;

@@ -94,6 +94,11 @@ public partial class MainWindow : Window
         Localizer.SetLanguage(_config.Language);
         LanguageBox.SelectedValue = Localizer.Language;
         _languageInit = false;
+
+        // Interface size: a 4K TV at 300% Windows scaling has less room than the default window needs.
+        UiScaleSlider.Value = Math.Clamp(_config.UiScale, 50, 100);
+        ApplyUiScale(UiScaleSlider.Value);
+        Loaded += (_, _) => ClampWindowToScreen();
         Localizer.Apply(this);
         AutoUpdateToggle.Content = _config.AutoUpdate ? "Auto Update: ON" : "Auto Update: OFF";
         DiscordRpcToggle.Content = _config.DiscordRpcEnabled ? "Discord RPC: ON" : "Discord RPC: OFF";
@@ -2122,6 +2127,30 @@ public partial class MainWindow : Window
     }
 
     private bool _languageInit;
+
+    private void UiScale_Changed(object sender, RoutedPropertyChangedEventArgs<double> e)
+    {
+        if (!IsLoaded || UiScaleSlider == null) return;
+        var pct = Math.Round(e.NewValue / 5) * 5;
+        _config.UiScale = pct;
+        _configService.Save(_config);
+        ApplyUiScale(pct);
+    }
+
+    /// <summary>Scales the whole window content (the layout is measured at the scaled size, so it fills the window).</summary>
+    private void ApplyUiScale(double pct)
+    {
+        if (UiScaleText != null) UiScaleText.Text = $"{pct:0}%";
+        if (RootGrid != null) RootGrid.LayoutTransform = new System.Windows.Media.ScaleTransform(pct / 100, pct / 100);
+    }
+
+    /// <summary>The default 1600x900 window is taller than a 4K TV at 300% (about 1280x720 points): fit it to the work area.</summary>
+    private void ClampWindowToScreen()
+    {
+        var area = SystemParameters.WorkArea;
+        if (Width > area.Width) Width = area.Width;
+        if (Height > area.Height) Height = area.Height;
+    }
 
     private void Language_Changed(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
     {

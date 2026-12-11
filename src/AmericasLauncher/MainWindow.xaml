@@ -3716,6 +3716,23 @@
                                         </ComboBox></Grid>
                                             </Grid>
                                         </Border>
+                                        <Border Padding="20,14">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="260"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Border Style="{StaticResource SettingsIconTile}" VerticalAlignment="Center"><TextBlock Text="&#xE799;" Style="{StaticResource SettingsIconGlyph}"/></Border>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock Text="Interface size" Style="{StaticResource SettingsRowTitle}"/>
+                                                    <TextBlock x:Name="UiScaleText" Text="100%" Opacity="0.7"/>
+                                                </StackPanel>
+                                                <Slider x:Name="UiScaleSlider" Grid.Column="2" Minimum="50" Maximum="100" Value="100"
+                                                        TickFrequency="5" IsSnapToTickEnabled="True" FlowDirection="LeftToRight"
+                                                        VerticalAlignment="Center" ToolTip="Interface size" ValueChanged="UiScale_Changed"/>
+                                            </Grid>
+                                        </Border>
                                     </StackPanel>
                                 </Border>
                                 <Border Style="{StaticResource FolderListCard}" Margin="0,0,0,12">

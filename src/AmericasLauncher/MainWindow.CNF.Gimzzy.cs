@@ -57,8 +57,8 @@ public partial class MainWindow
     {
         if (CnfGimzzyConsoleBox == null || CnfGimzzyResolutionBox == null) return;
         var gimzzy = CnfActive == CnfRunner.Gimzzy;
-        CnfGimzzyConsoleBox.Visibility = gimzzy ? Visibility.Visible : Visibility.Collapsed;
-        CnfGimzzyResolutionBox.Visibility = gimzzy ? Visibility.Visible : Visibility.Collapsed;
+        CnfGimzzyConsoleBox.Visibility = gimzzy ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+        CnfGimzzyResolutionBox.Visibility = gimzzy ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
         if (!gimzzy) return;
 
         var (console, size, _) = ReadGimzzyChoice();

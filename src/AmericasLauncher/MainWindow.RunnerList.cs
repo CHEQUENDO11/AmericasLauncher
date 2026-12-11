@@ -255,7 +255,7 @@ public partial class MainWindow
                 VodkaCheckButton.Visibility = Visibility.Visible;
                 VodkaCheckButton.IsEnabled = true;
                 // Launch needs a built vodka.exe; until then it is the dark dock style, like Update Source.
-                var built = _runners.IsInstalled(profile);
+                var built = Selected is { } current && _runners.IsInstalled(current);
                 LaunchButton.IsEnabled = built && !Progress.IsIndeterminate;
                 LaunchButton.Style = (Style)FindResource(built ? "PatriotRedButton" : "DockButton");
                 PageRunnerEmptyState.Visibility = Visibility.Collapsed;

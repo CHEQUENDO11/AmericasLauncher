@@ -1087,7 +1087,7 @@ Larpcity (Community) Mods Folder ||| Folderul de moduri Larpcity (Community)
 The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Folderul de moduri din folderul Community CNF-Larp. Launcherul îl creează dacă lipsește. Folderul nu poate fi modificat aici.
 Larp-AMD Mods Folder ||| Folderul de moduri Larp-AMD
 The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Folderul de moduri din folderul Larp-AMD. Launcherul îl creează dacă lipsește. Folderul nu poate fi modificat aici.
-Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| Instalează worldsmith.dll în runnerele alese: Darner, runnerele bazate pe Victory, Community CNF-Larp și Larp-AMD. Original CNF nu este inclus.
+Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Vodka, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| Instalează worldsmith.dll în runnerele alese: Darner, runnerele bazate pe Victory, Vodka, Community CNF-Larp și Larp-AMD. Original CNF nu este inclus.
 Choose a World Smith Trainer VI version to download: ||| Alegeți o versiune World Smith Trainer VI de descărcat:
 Install an older World Smith Trainer VI ||| Instalează o versiune mai veche de World Smith Trainer VI
 Could not read the World Smith Trainer VI releases: {0} ||| Nu s-au putut citi versiunile World Smith Trainer VI: {0}

@@ -123,6 +123,7 @@ public partial class MainWindow
         ModsPathBox.Text = _modsFolder;
         ModsOpenButton.IsEnabled = Directory.Exists(_modsFolder);
         RefreshVictoryModsPage();
+        SetModsBox(ModsVodkaPathBox, ModsVodkaOpenButton, RunnerService.VodkaModsDirectory);
         RefreshCnfModsBoxes();
     }
 
@@ -181,6 +182,14 @@ public partial class MainWindow
 
     private void ModsClear_Click(object sender, RoutedEventArgs e) =>
         ClearModsFolder(_modsFolder, "Darner", () => { _config.WorldSmithInstalled.Remove(WorldSmithKeyDarner); _config.MfgUnlockerInstalled.Remove(WorldSmithKeyDarner); });
+
+    private void ModsVodkaOpen_Click(object sender, RoutedEventArgs e)
+    {
+        if (Directory.Exists(RunnerService.VodkaModsDirectory)) OpenFolder(RunnerService.VodkaModsDirectory);
+    }
+
+    private void ModsVodkaClear_Click(object sender, RoutedEventArgs e) =>
+        ClearModsFolder(RunnerService.VodkaModsDirectory, "Vodka", () => _config.WorldSmithInstalled.Remove(WorldSmithKeyVodka));
 
     private void ModsVicClear_Click(object sender, RoutedEventArgs e) =>
         ClearModsFolder(_vicModsFolder, "VIctory Based Runners", () => { _config.WorldSmithInstalled.Remove(WorldSmithKeyVictory); _config.MfgUnlockerInstalled.Remove(WorldSmithKeyVictory); });

@@ -66,6 +66,10 @@ public sealed class LaunchService
             if (!env.ContainsKey("LARP_CACHE_DIR")) env["LARP_CACHE_DIR"] = Path.Combine(RunnerService.VodkaRoot, "cache");
             if (!env.ContainsKey("LARP_DATA_DIR")) env["LARP_DATA_DIR"] = Path.Combine(RunnerService.VodkaRoot, "data");
         }
+        // Vodka: by itself it reads mods only from a mods folder beside vodka.exe (inside the build output). The
+        // launcher's mods folder is given with LARP_MODS_DIR, so the mods survive a rebuild and the Mods page finds them.
+        if (p.Id == "vodka" && !env.ContainsKey("LARP_MODS_DIR"))
+            env["LARP_MODS_DIR"] = RunnerService.VodkaModsDirectory;
         if (!string.IsNullOrWhiteSpace(RunnerService.CustomCacheRoot) && !env.ContainsKey("VICTORY_CACHE_DIR"))
             env["VICTORY_CACHE_DIR"] = RunnerService.CustomCacheRoot;
         if (preset != null)

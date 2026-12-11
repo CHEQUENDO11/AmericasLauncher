@@ -25,6 +25,7 @@ public partial class MainWindow
     private const string WorldSmithKeyVictory = "VIctory";
     private const string WorldSmithKeyCommunity = "Community";
     private const string WorldSmithKeyAmd = "AMD";
+    private const string WorldSmithKeyVodka = "Vodka";
 
     private string? _wsLatestTag;   // null until "Check for updates" (or Install) has read the release
     private string? _wsLatestUrl;
@@ -35,6 +36,7 @@ public partial class MainWindow
         WorldSmithKeyDarner => "Darner",
         WorldSmithKeyCommunity => "Larpcity (Community)",
         WorldSmithKeyAmd => "Larp-AMD",
+        WorldSmithKeyVodka => "Vodka",
         _ => "VIctory Based Runners"
     };
 
@@ -43,11 +45,12 @@ public partial class MainWindow
         WorldSmithKeyDarner => Path.Combine(VictoryHome(), "mods"),
         WorldSmithKeyCommunity => CnfCommunityModsPath,
         WorldSmithKeyAmd => CnfAmdModsPath,
+        WorldSmithKeyVodka => RunnerService.VodkaModsDirectory,
         _ => Path.Combine(VictoryBasedHome(), "mods")
     };
 
     private List<string> WorldSmithInstalledRunners() =>
-        new[] { WorldSmithKeyDarner, WorldSmithKeyVictory, WorldSmithKeyCommunity, WorldSmithKeyAmd }
+        new[] { WorldSmithKeyDarner, WorldSmithKeyVictory, WorldSmithKeyVodka, WorldSmithKeyCommunity, WorldSmithKeyAmd }
             .Where(k => _config.WorldSmithInstalled.ContainsKey(k)).ToList();
 
     private void RefreshWorldSmithPanel()
@@ -179,15 +182,16 @@ public partial class MainWindow
         };
         var darnerBox = RunnerBox("Darner", WorldSmithKeyDarner);
         var victoryBox = RunnerBox("VIctory Based Runners", WorldSmithKeyVictory);
+        var vodkaBox = RunnerBox("Vodka", WorldSmithKeyVodka);
         var communityBox = RunnerBox("Larpcity (Community)", WorldSmithKeyCommunity);
         var amdBox = RunnerBox("Larp-AMD", WorldSmithKeyAmd);
         var ok = new Button { Content = "Install", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(18, 8, 18, 8), IsDefault = true };
         var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
-        var win = NewDialog("World Smith Trainer VI", 460, 380);
+        var win = NewDialog("World Smith Trainer VI", 460, 410);
         var picked = false;
         ok.Click += (_, _) =>
         {
-            if (darnerBox.IsChecked != true && victoryBox.IsChecked != true && communityBox.IsChecked != true && amdBox.IsChecked != true)
+            if (darnerBox.IsChecked != true && victoryBox.IsChecked != true && vodkaBox.IsChecked != true && communityBox.IsChecked != true && amdBox.IsChecked != true)
             {
                 LocBox.Show(win, "Choose at least one runner.", "World Smith Trainer VI", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
@@ -200,6 +204,7 @@ public partial class MainWindow
             Txt("Install worldsmith.dll into:", 14, "Text.Heading"),
             darnerBox,
             victoryBox,
+            vodkaBox,
             communityBox,
             amdBox
         }, ok, cancel);
@@ -209,6 +214,7 @@ public partial class MainWindow
         var chosen = new List<string>();
         if (darnerBox.IsChecked == true) chosen.Add(WorldSmithKeyDarner);
         if (victoryBox.IsChecked == true) chosen.Add(WorldSmithKeyVictory);
+        if (vodkaBox.IsChecked == true) chosen.Add(WorldSmithKeyVodka);
         if (communityBox.IsChecked == true) chosen.Add(WorldSmithKeyCommunity);
         if (amdBox.IsChecked == true) chosen.Add(WorldSmithKeyAmd);
         return chosen;

@@ -3012,6 +3012,22 @@
                                                 <TextBox x:Name="ModsAmdPathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
                                             </StackPanel>
                                         </Border>
+                                        <Border Style="{StaticResource FolderRow}">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                        <Button Style="{StaticResource FolderRowButton}" x:Name="ModsGimzzyOpenButton" Tag="&#xE838;" ToolTip="Open mods folder" Click="ModsGimzzyOpen_Click"/>
+                                                        <Button Style="{StaticResource FolderRowButton}" Tag="&#xE72C;" ToolTip="Refresh" Click="ModsGimzzyRefresh_Click"/>
+                                                        <Button Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Clear all mods" Click="ModsGimzzyClear_Click"/>
+                                                    </StackPanel>
+                                                    <Ellipse Style="{StaticResource FolderDot}" Tag="{Binding IsEnabled, ElementName=ModsGimzzyOpenButton}"/>
+                                                    <TextBlock Text="Gimzzy Mods Folder" Style="{StaticResource FolderRowTitle}"/>
+                                                    <TextBlock Style="{StaticResource FolderRowInfo}" ToolTip="The mods folder inside the Gimzzy folder. The launcher does not create it. The folder cannot be changed here."/>
+                                                </DockPanel>
+                                                <TextBox x:Name="ModsGimzzyPathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
+                                                <TextBlock Text="Gimzzy does not load mods yet. Files in this folder have no effect." Style="{StaticResource FolderRowNote}" FontWeight="SemiBold" Foreground="{DynamicResource Status.DangerText}" Margin="20,6,0,0"/>
+                                            </StackPanel>
+                                        </Border>
                                     </StackPanel>
                                     </ScrollViewer>
                                 </Grid>

@@ -581,6 +581,9 @@ public sealed class RunnerService
             lines.Add("if exist \"%AL_CARGO_BIN%\\rustup.exe\" set \"PATH=%AL_CARGO_BIN%;%PATH%\"");
             // libmimalloc-sys writes a UTF-8 #include with an absolute Cargo registry path and no BOM.
             if (isVodka) lines.Add("set \"CL=%CL% /source-charset:utf-8\"");
+            // vcvars64.bat can leave a non-zero ERRORLEVEL behind. A command such as "set" does not reset it, so the
+            // script would report that old error as a failed build. "ver" sets ERRORLEVEL back to 0 first.
+            lines.Add("ver >NUL");
             lines.Add(command);
             lines.Add("exit /b %ERRORLEVEL%");
             await File.WriteAllLinesAsync(buildScript, lines, new System.Text.UTF8Encoding(false), ct);

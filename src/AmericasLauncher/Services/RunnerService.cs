@@ -543,7 +543,9 @@ public sealed class RunnerService
         else if (manualEnv != null)
             log("[..] vcvars64.bat was not found: using the MSVC and Windows SDK folders directly.");
         var buildScript = Path.Combine(Path.GetTempPath(), "AmericasLauncher-build.cmd");
-        var isVodka = p.Id == "vodka";
+        // Vodka and VIctory-Bogdy both compile the same replacement HLSL shaders, which name a variable 'matrix'
+        // (a reserved word in HLSL) and need a dxc that accepts -HV 2021.
+        var isVodka = p.Id is "vodka" or "victory-bogdy";
         if (isVodka) VodkaShaderFix.Apply(dir, log);
         // Vodka's shader build needs a dxc that accepts -HV 2021. Name one for the build (unless DXC is already set).
         string? dxcLine = null;

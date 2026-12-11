@@ -26,6 +26,7 @@ public partial class MainWindow
             (CnfRunner.Original, "Original CNF"),
             (CnfRunner.Community, "Larpcity (Community)"),
             (CnfRunner.Amd, "Larp-AMD"),
+            (CnfRunner.Gimzzy, "Gimzzy"),
         };
         foreach (var (runner, title) in cnfRunners)
         {
@@ -79,6 +80,7 @@ public partial class MainWindow
     {
         CnfRunner.Community => CnfCommunityFolder,
         CnfRunner.Amd => CnfAmdFolder,
+        CnfRunner.Gimzzy => CnfGimzzyFolder,
         _ => string.IsNullOrWhiteSpace(CnfFolderOverride) ? CnfDefaultFolder : CnfFolderOverride,
     };
 

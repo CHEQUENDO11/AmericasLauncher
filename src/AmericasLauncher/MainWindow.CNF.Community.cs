@@ -20,12 +20,19 @@ public partial class MainWindow
     private const string CommunityPage = "https://git.larpcity.xyz/larpcity/larp";
     private const string AmdApi = "https://api.github.com/repos/iceboerg00/larp-amd";
     private const string AmdPage = "https://github.com/iceboerg00/larp-amd";
+    private const string GimzzyApi = "https://git.gtahub.st/api/v1/repos/gimzzy/GimzzyLarp";
+    private const string GimzzyPage = "https://git.gtahub.st/gimzzy/GimzzyLarp";
 
-    private static string CommunityPageFor(CnfRunner runner) => runner == CnfRunner.Amd ? AmdPage : CommunityPage;
+    private static string CommunityPageFor(CnfRunner runner) => runner switch
+    {
+        CnfRunner.Amd => AmdPage,
+        CnfRunner.Gimzzy => GimzzyPage,
+        _ => CommunityPage,
+    };
 
     private static async Task<JsonElement> GetCommunityApiAsync(CnfRunner runner, string path)
     {
-        var api = runner == CnfRunner.Amd ? AmdApi : CommunityApi;
+        var api = runner switch { CnfRunner.Amd => AmdApi, CnfRunner.Gimzzy => GimzzyApi, _ => CommunityApi };
         using var resp = await ApiHttp.GetAsync($"{api}/{path}");
         resp.EnsureSuccessStatusCode();
         using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
@@ -158,7 +165,28 @@ public partial class MainWindow
 
     /// <summary>The download that Install uses for a release of the given community runner.</summary>
     private static string CommunityDownloadUrl(CnfRunner runner, JsonElement release, string platform = "Windows-Nvidia") =>
-        runner == CnfRunner.Amd ? AmdZipUrl(release) : CommunityFullUrl(release, platform);
+        runner switch
+        {
+            CnfRunner.Amd => AmdZipUrl(release),
+            CnfRunner.Gimzzy => GimzzyZipUrl(release),
+            _ => CommunityFullUrl(release, platform),
+        };
+
+    /// <summary>The download of a Gimzzy release: its GimzzyLarp*.zip asset; "" when there is none.</summary>
+    private static string GimzzyZipUrl(JsonElement release)
+    {
+        if (!release.TryGetProperty("assets", out var assets) || assets.ValueKind != JsonValueKind.Array) return "";
+        foreach (var asset in assets.EnumerateArray())
+        {
+            if (asset.ValueKind != JsonValueKind.Object) continue;
+            var name = JsonText(asset, "name");
+            var url = JsonText(asset, "browser_download_url");
+            if (string.IsNullOrWhiteSpace(url)) continue;
+            if (name.StartsWith("GimzzyLarp", StringComparison.OrdinalIgnoreCase) && name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
+                return url;
+        }
+        return "";
+    }
 
     /// <summary>The Linux FULL zip of a Community CNF-Larp release, "" when there is none.</summary>
     private static string CommunityLinuxUrl(JsonElement release)
@@ -249,7 +277,7 @@ public partial class MainWindow
             _cnfLatestUpdateUrl = null;
             _cnfUnreachable = IsNetworkError(ex);
             _cnfNote = CnfReadError("Could not read the community releases", ex,
-                CnfActive == CnfRunner.Amd ? AmdApi : CommunityApi);
+                CnfActive == CnfRunner.Amd ? AmdApi : CnfActive == CnfRunner.Gimzzy ? GimzzyApi : CommunityApi);
             return false;
         }
     }

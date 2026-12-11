@@ -13,6 +13,7 @@ public sealed class AppConfig
     public string CnfCommunityTag { get; set; } = "";
     public LarpCityHdr? CommunityHdr { get; set; }
     public string CnfAmdTag { get; set; } = "";
+    public string CnfGimzzyTag { get; set; } = "";
     /// <summary>The community fix (larpcity/larp) applied to CNF's larp.exe; empty when none. Cleared when the normal runner is installed.</summary>
     public string CnfFixTag { get; set; } = "";
     /// <summary>The CNF-Larp folder the user chose or moved it to; empty = %LOCALAPPDATA%\CNF-Larp.</summary>

@@ -72,11 +72,12 @@ public partial class MainWindow
     {
         CnfRunner.Community => CnfCommunityFolder,
         CnfRunner.Amd => CnfAmdFolder,
+        CnfRunner.Gimzzy => CnfGimzzyFolder,
         _ => string.IsNullOrWhiteSpace(CnfFolderOverride) ? CnfDefaultFolder : CnfFolderOverride,
     };
 
     /// <summary>Which runner the CNF page shows: the original CNF, the Community CNF-Larp or the Larp-AMD.</summary>
-    internal enum CnfRunner { Original, Community, Amd }
+    internal enum CnfRunner { Original, Community, Amd, Gimzzy }
 
     /// <summary>Canonical display name for a CNF runner (used by Discord RPC, Quick Play and storage views).</summary>
     internal static string CnfDisplayName(CnfRunner runner) => runner switch
@@ -84,6 +85,7 @@ public partial class MainWindow
         CnfRunner.Original => "Original CNF",
         CnfRunner.Community => "Larpcity (Community)",
         CnfRunner.Amd => "Larp-AMD",
+        CnfRunner.Gimzzy => "Gimzzy",
         _ => runner.ToString()
     };
 
@@ -108,11 +110,16 @@ public partial class MainWindow
     private static string CnfAmdFolder =>
         string.IsNullOrWhiteSpace(CnfAmdFolderOverride) ? CnfAmdDefaultFolder : CnfAmdFolderOverride;
 
+    /// <summary>Gimzzy has one fixed folder, %LOCALAPPDATA%\gimzzy (no folder choice).</summary>
+    internal static string CnfGimzzyFolder =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "gimzzy");
+
     /// <summary>The default folder of the runner that is shown.</summary>
     private static string CnfActiveDefaultFolder => CnfActive switch
     {
         CnfRunner.Community => CnfCommunityDefaultFolder,
         CnfRunner.Amd => CnfAmdDefaultFolder,
+        CnfRunner.Gimzzy => CnfGimzzyFolder,
         _ => CnfDefaultFolder,
     };
 
@@ -121,6 +128,7 @@ public partial class MainWindow
     {
         CnfRunner.Community => CnfCommunityFolderOverride,
         CnfRunner.Amd => CnfAmdFolderOverride,
+        CnfRunner.Gimzzy => "",
         _ => CnfFolderOverride,
     };
 
@@ -134,12 +142,14 @@ public partial class MainWindow
         {
             CnfRunner.Community => _config.CnfCommunityTag,
             CnfRunner.Amd => _config.CnfAmdTag,
+            CnfRunner.Gimzzy => _config.CnfGimzzyTag,
             _ => _config.CnfTag,
         };
         set
         {
             if (CnfActive == CnfRunner.Community) _config.CnfCommunityTag = value;
             else if (CnfActive == CnfRunner.Amd) _config.CnfAmdTag = value;
+            else if (CnfActive == CnfRunner.Gimzzy) _config.CnfGimzzyTag = value;
             else _config.CnfTag = value;
         }
     }
@@ -151,8 +161,10 @@ public partial class MainWindow
     private bool CnfFilesPresent => CnfFilesPresentIn(CnfFolderPath);
 
     private static bool CnfFilesPresentIn(string folder) => Directory.Exists(folder)
-        && File.Exists(Path.Combine(folder, "bin", "larp.exe"))
-        && (File.Exists(Path.Combine(folder, "series-s.cmd")) || File.Exists(Path.Combine(folder, "series-x.cmd")));
+        && ((File.Exists(Path.Combine(folder, "bin", "larp.exe"))
+            && (File.Exists(Path.Combine(folder, "series-s.cmd")) || File.Exists(Path.Combine(folder, "series-x.cmd"))))
+            // Gimzzy starts with play.cmd and has no series-*.cmd
+            || (File.Exists(Path.Combine(folder, "bin", "launch.ps1")) && File.Exists(Path.Combine(folder, "play.cmd"))));
 
     // Installed means the game files are there. A saved tag or an existing (mods) folder alone does not count: both stay
     // behind after the files are deleted.
@@ -392,6 +404,8 @@ public partial class MainWindow
 
     private void CnfCardAmd_Click(object sender, RoutedEventArgs e) => CnfSelectRunner(CnfRunner.Amd);
 
+    private void CnfCardGimzzy_Click(object sender, RoutedEventArgs e) => CnfSelectRunner(CnfRunner.Gimzzy);
+
     /// <summary>
     /// The version list on the left, styled like the Launch runner list: the shown version is the selected row, and each
     /// row's status tile says whether that version is installed (a check), has a newer release (the shown one, after a check)
@@ -404,6 +418,7 @@ public partial class MainWindow
         {
             (CnfRunner.Community, CnfCardCommunity, CnfCardCommunityTint, CnfCardCommunityIcon),
             (CnfRunner.Amd, CnfCardAmd, CnfCardAmdTint, CnfCardAmdIcon),
+            (CnfRunner.Gimzzy, CnfCardGimzzy, CnfCardGimzzyTint, CnfCardGimzzyIcon),
             (CnfRunner.Original, CnfCardOriginal, CnfCardOriginalTint, CnfCardOriginalIcon),
         };
         foreach (var (runner, card, tint, icon) in rows)
@@ -442,6 +457,7 @@ public partial class MainWindow
         {
             CnfRunner.Community => "Install downloads the nvidia-FULL or amd-FULL release from git.larpcity.xyz/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
             CnfRunner.Amd => "Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
+            CnfRunner.Gimzzy => "Install downloads the Gimzzy release zip from git.gtahub.st/gimzzy/GimzzyLarp into %LOCALAPPDATA%\\gimzzy, then runs configure.ps1 with the Game Folder from Settings and answers 1 to the shader cache question (the game folder cache). Play runs play.cmd.",
             _ => "Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
         });
         if (_config.CnfSelected != runner.ToString())
@@ -552,6 +568,8 @@ public partial class MainWindow
                 CnfAmdFolderOverride = value;
                 _config.CnfAmdFolder = value;
                 break;
+            case CnfRunner.Gimzzy:
+                break;   // Gimzzy has one fixed folder
             default:
                 CnfFolderOverride = value;
                 _config.CnfFolder = value;
@@ -894,7 +912,7 @@ public partial class MainWindow
         catch (Exception ex)
         {
             _cnfNote = CnfReadError("Could not load the CNF releases", ex,
-                CnfActive == CnfRunner.Amd ? AmdApi : CnfActive == CnfRunner.Community ? CommunityApi : CnfSite);
+                CnfActive == CnfRunner.Amd ? AmdApi : CnfActive == CnfRunner.Gimzzy ? GimzzyApi : CnfActive == CnfRunner.Community ? CommunityApi : CnfSite);
             _cnfUnreachable = IsNetworkError(ex);
         }
         finally
@@ -1053,7 +1071,7 @@ public partial class MainWindow
 
     /// <summary>Play starts the console the switch shows: Series X when the switch is on X, otherwise Series S.</summary>
     private void CnfPlay_Click(object sender, RoutedEventArgs e) =>
-        _ = CnfRunAsync(CnfSelectedIsX() ? "series-x.cmd" : "series-s.cmd");
+        _ = CnfRunAsync(CnfActive == CnfRunner.Gimzzy ? "play.cmd" : CnfSelectedIsX() ? "series-x.cmd" : "series-s.cmd");
 
     private bool CnfSelectedIsX() => _config.OneClickCnfConsole == "x";
 
@@ -1153,6 +1171,7 @@ public partial class MainWindow
             var code = await ProcessRunner.RunInteractiveAsync("powershell.exe", args, CnfFolderPath, Line,
                 send => { _cnfSend = send; }, cts.Token, partial: Partial);
             CnfLog($"configure finished with code {code}.");
+            if (code == 0 && CnfActive == CnfRunner.Gimzzy) await GimzzyChooseCacheAsync();
         }
         catch (OperationCanceledException)
         {

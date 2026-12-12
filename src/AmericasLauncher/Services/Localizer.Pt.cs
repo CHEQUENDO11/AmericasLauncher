@@ -498,7 +498,7 @@ PROFILE ||| PERFIL
 Quality ||| Qualidade
 RESOLUTION ||| RESOLUÇÃO
 Releases page ||| Página de versões
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Funciona sozinho. Instalar baixa o zip do FoxHound e o descompacta; Abrir FoxHound inicia o Foxhound.exe, que tem a própria janela de configurações (pressione F1 no jogo para as configurações dele).
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Funciona sozinho. Instalar baixa o zip do FoxHound e o descompacta; Iniciar jogo inicia o Foxhound.exe, que tem a própria janela de configurações (pressione F1 no jogo para as configurações dele).
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| PASTA DO STREAMLINE (para DLSS; bin\x64 do SDK Streamline da NVIDIA)
 Series S (faster) ||| Series S (mais rápido)
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| Inicia o Foxhound.exe. As configurações dele (resolução, DLSS, pastas...) ficam na própria janela.
@@ -644,7 +644,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| Iniciar ReVIctory
 Running... ||| Em execução...
 Choose a ReVIctory release to download: ||| Escolha uma versão do ReVIctory para baixar:
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| Install baixa o victory.exe na sua Pasta do jogo (em Configurações). Launch ReVIctory o inicia; Stop o encerra.
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| Install baixa o victory.exe na sua Pasta do jogo (em Configurações). Iniciar jogo o inicia; Parar jogo o encerra.
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Defina primeiro a Pasta do jogo em Configurações. O victory.exe será baixado nela.
 Delete victory.exe in folder ||| Excluir victory.exe na pasta
 Delete everything about ReVIctory ||| Excluir tudo sobre o ReVIctory

@@ -173,20 +173,17 @@ public partial class MainWindow
         {
             LaunchBanner.SetResourceReference(BackgroundProperty, "Surface.Card");
             CnfBanner.SetResourceReference(BackgroundProperty, "Surface.Card");
-            foreach (var b in new Border[] { NvidiaBanner, FoxHoundBanner, ReVIctoryBanner }) b.SetResourceReference(BackgroundProperty, "Surface.Card");
+            NvidiaBanner.SetResourceReference(BackgroundProperty, "Surface.Card");
             return;
         }
         LaunchBanner.Background = LaunchBannerArt;
         CnfBanner.Background = CnfBannerArt;
-        // Launch, CNF and the runner pages show the whole splash the same way, a little higher so the VI sits mid-banner;
+        // Launch, CNF and Darner's page show the whole splash the same way, a little higher so the VI sits mid-banner;
         // Launch and CNF are narrower (their list sits beside them), so there it moves right to clear the text.
         PinBannerArt(LaunchBanner, LaunchBannerArt, art, 1400, 0.5, -40, 160);
         PinBannerArt(CnfBanner, CnfBannerArt, art, 1400, 0.5, -40, 160);
-        foreach (var (banner, brush) in new[] { (NvidiaBanner, NvidiaBannerArt), (FoxHoundBanner, FoxHoundBannerArt), (ReVIctoryBanner, ReVIctoryBannerArt) })
-        {
-            banner.Background = brush;
-            PinBannerArt(banner, brush, art, 1400, 0.5, -40);
-        }
+        NvidiaBanner.Background = NvidiaBannerArt;
+        PinBannerArt(NvidiaBanner, NvidiaBannerArt, art, 1400, 0.5, -40);
     }
 
     /// <summary>Draws the art at a fixed width (in DIPs), centred in its banner, instead of stretching it to the banner:

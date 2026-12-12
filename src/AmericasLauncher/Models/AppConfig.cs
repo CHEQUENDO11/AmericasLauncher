@@ -6,7 +6,7 @@ public sealed class AppConfig
     /// <summary>Darner page: the folder darner.exe was downloaded to (next to the game files and exe).</summary>
     public string NvidiaFolder { get; set; } = "";
 
-    /// <summary>FoxHound page: the release tag of the FoxHound zip that was unpacked.</summary>
+    /// <summary>FoxHound: the release tag of the FoxHound zip that was unpacked.</summary>
     public string FoxHoundTag { get; set; } = "";
     public string ReVIctoryTag { get; set; } = "";
     public string CnfTag { get; set; } = "";

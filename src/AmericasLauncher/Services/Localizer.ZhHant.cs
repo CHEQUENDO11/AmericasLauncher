@@ -483,7 +483,7 @@ PROFILE ||| 配置檔案
 Quality ||| 品質
 RESOLUTION ||| 解析度
 Releases page ||| 釋出頁面
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| 獨立執行。安裝會下載 FoxHound 壓縮包並解壓；開啟 FoxHound 會啟動 Foxhound.exe，它有自己的設定視窗（在遊戲中按 F1 開啟其設定）。
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| 獨立執行。安裝會下載 FoxHound 壓縮包並解壓；啟動遊戲 會啟動 Foxhound.exe，它有自己的設定視窗（在遊戲中按 F1 開啟其設定）。
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| STREAMLINE 資料夾（用於 DLSS；NVIDIA Streamline SDK 的 bin\x64）
 Series S (faster) ||| Series S（更快）
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| 啟動 Foxhound.exe。其設定（解析度、DLSS、資料夾等）在其自己的視窗中。
@@ -677,7 +677,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| 啟動 ReVIctory
 Running... ||| 執行中...
 Choose a ReVIctory release to download: ||| 選擇要下載的 ReVIctory 版本：
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| 安裝會將 victory.exe 下載到設定中的遊戲資料夾。啟動 ReVIctory 會執行它；停止會結束它。
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| 安裝會將 victory.exe 下載到設定中的遊戲資料夾。啟動遊戲會執行它；停止遊戲會結束它。
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| 請先在設定中選擇遊戲資料夾，victory.exe 將下載到那裡。
 Delete victory.exe in folder ||| 刪除資料夾中的 victory.exe
 Delete everything about ReVIctory ||| 刪除有關 ReVIctory 的所有內容

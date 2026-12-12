@@ -110,7 +110,7 @@ The launcher updates itself: it checks for a new version on startup, and the opt
 <table>
   <tr>
     <td width="50%" valign="top"><b>🏠 Home</b><br>Opens on <b>Quick Play</b>, with <b>Recommended Runners for now</b> per graphics card and the <b>Planned / Future Updates</b> list under it. The <b>Release Notes</b> have their own page in the sidebar.</td>
-    <td width="50%" valign="top"><b>🚀 Launch</b><br>Four pages under <b>Launch</b>: <b>Larp Based Runners</b>, <b>Darner</b>, <b>FoxHound</b> and <b>ReVIctory</b>. See <a href="#the-launch-pages">The Launch pages</a>.</td>
+    <td width="50%" valign="top"><b>🚀 Launch</b><br>The runner cards on <b>Launch</b> (<b>FoxHound</b> and <b>ReVIctory</b> among them) and two pages under it: <b>Larp Based Runners</b> and <b>Darner</b>. See <a href="#the-launch-pages">The Launch pages</a>.</td>
   </tr>
   <tr>
     <td valign="top"><b>💾 Save and Mods</b><br>Shows the save and mod folders of each runner. See <a href="#save-and-mods">Save and Mods</a>.</td>
@@ -130,7 +130,7 @@ The launcher updates itself: it checks for a new version on startup, and the opt
 
 **1. Set up your game.** Open **Settings** in the left sidebar. Pick your **Game Folder** (the folder with your unpacked game files) and your **Game Executable**.
 
-**2. Pick a runner.** Open **Launch** in the sidebar and choose the page you want: **Larp Based Runners**, **Darner**, **FoxHound** or **ReVIctory**.
+**2. Pick a runner.** Open **Launch** in the sidebar and select a runner card (**FoxHound** and **ReVIctory** are cards there), or open one of the pages under it: **Larp Based Runners** or **Darner**.
 
 **3. Install and play.** Each page has its own **Install** / **Check for updates** and **Play** buttons. Read the log box at the bottom of the page to follow what the launcher is doing. Click **Stop** (or **Stop Game**) to close the game.
 
@@ -144,8 +144,8 @@ The launcher updates itself: it checks for a new version on startup, and the opt
 |---|---|
 | **Larp Based Runners** | Four cards: Larpcity (Community), Larp-AMD, Original CNF and Vodka. See below. |
 | **Darner** | Darner (Old Nvidia-VIctory) has its own page with **Install last** (newest `darner.exe` from the [releases](https://git.gtahub.st/TrustNo1/Darner/releases)) and **Install old** (pick an earlier release). **Check for updates** tells you if there is a newer one, and **Play with Framegen** starts the game. Once in the game, press **F1** for the game's own settings menu. |
-| **FoxHound** | Runs as a separate program. **Install** downloads its zip from the latest release and unpacks it. **Open FoxHound** starts `Foxhound.exe`, which has its own settings window. |
-| **ReVIctory** | Has its own page under **Launch**, with the same install, update and play steps as the other pages. |
+| **FoxHound** | A card on the **Launch** page. Runs as a separate program. **Install** downloads its zip from the latest release and unpacks it. **Launch Game** starts `Foxhound.exe`, which has its own settings window. **Settings** opens the same settings in the launcher. |
+| **ReVIctory** | A card on the **Launch** page, with the same install, update and play steps as the other runners. Its log and input line are under the buttons, and the gear holds its delete options. |
 
 ### Larp Based Runners
 

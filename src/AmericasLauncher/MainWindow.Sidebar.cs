@@ -29,7 +29,7 @@ public partial class MainWindow
         ApplyLaunchGroupState(animate: true);
     }
 
-    // Folds the runner pages (CNF, Darner, FoxHound, ReVIctory) under Launch; the chevron turns with it.
+    // Folds the runner pages (CNF, Darner) under Launch; the chevron turns with it.
     private void ApplyLaunchGroupState(bool animate)
     {
         bool folded = _config.LaunchMenuCollapsed;
@@ -246,8 +246,8 @@ public partial class MainWindow
 
     private IEnumerable<ContentControl> SidebarNavItems() => new ContentControl[]
     {
-        HomeNavButton, ReleaseNotesNavButton, LaunchNavButton, CnfNavButton, NvidiaNavButton, FoxHoundNavButton,
-        ReVIctoryNavButton, SaveNavButton, ModsNavButton, FoldersNavButton, RuntimeNavButton, DownloadGameNavButton, PortStatusNavButton,
+        HomeNavButton, ReleaseNotesNavButton, LaunchNavButton, CnfNavButton, NvidiaNavButton,
+        SaveNavButton, ModsNavButton, FoldersNavButton, RuntimeNavButton, DownloadGameNavButton, PortStatusNavButton,
         SettingsNavButton
     };
 
@@ -274,12 +274,13 @@ public partial class MainWindow
         else if (item.Content is Grid sub)
         {
             item.Tag = collapsed ? "Rail" : null;
+            // The monogram shows in the rail and everything else in the full menu. The name is a TextBlock, or
+            // (Larp Based) a row with the name and its "New" badge: that row has to go too, or it sits under the monogram.
             foreach (UIElement child in sub.Children)
             {
-                if (child is not TextBlock tb) continue;
-                bool mono = Equals(tb.Tag, "Monogram");
-                if (!mono) label = tb;
-                tb.Visibility = mono == collapsed ? Visibility.Visible : Visibility.Collapsed;
+                bool mono = child is TextBlock { Tag: "Monogram" };
+                if (!mono) label ??= child as TextBlock ?? (child as Panel)?.Children.OfType<TextBlock>().FirstOrDefault();
+                child.Visibility = mono == collapsed ? Visibility.Visible : Visibility.Collapsed;
             }
         }
 

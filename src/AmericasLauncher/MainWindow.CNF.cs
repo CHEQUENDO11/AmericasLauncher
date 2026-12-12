@@ -374,11 +374,20 @@ public partial class MainWindow
             LaunchView.Children.Add(LaunchDetailPanel);
             Grid.SetColumn(LaunchDetailPanel, 2);
         }
+        // Vodka's banner has one more row than the others (Console and Resolution): on Larp Based the banner is
+        // that much taller, so its description, version line and GitHub link have room in a small window too.
+        var bannerMin = on ? 452 : 380;
+        LaunchBanner.MinHeight = bannerMin;
+        LaunchDetailPanel.RowDefinitions[0].MinHeight = bannerMin;
         // Vodka replaces the shown CNF version: none is selected then, so clicking one of them selects it again.
         if (on) _cnfExpanded = false;
-        RebuildLaunchList(on ? "vodka" : null);
+        RebuildLaunchList(on ? "vodka" : _config.SelectedRunnerId);   // back on Launch: the card that was selected there
+        // The rebuild changes the selected runner without the selection handler: the panel still has the buttons of
+        // the card that was selected before (ReVIctory's options and console, a page runner's Install ...).
+        // While a game runs the primary button stays Stop Game (UpdatePageRunnerUi sees to that).
+        UpdateRunnerLegendAndButtons(Selected);
         UpdateCnfCards();
-        if (on) _ = RefreshVersionAsync();
+        if (on || (_launchCts == null && !Progress.IsIndeterminate)) _ = RefreshVersionAsync();   // version line and pill of the card that is shown now
     }
 
     private void CnfCardCommunity_Click(object sender, RoutedEventArgs e)

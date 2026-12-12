@@ -1279,5 +1279,17 @@ UI design by ||| طراحی رابط کاربری توسط
 Open its page: settings, updates and the log. ||| صفحهٔ آن را باز می‌کند: تنظیمات، به‌روزرسانی‌ها و گزارش.
 Game Settings ||| تنظیمات بازی
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| نسخه کنسولی که اینجا انتخاب می‌کنید ذخیره می‌شود و اجراهای بعدی مستقیماً همان کنسول را راه‌اندازی می‌کنند. بعداً می‌توانید این گزینه را از تنظیمات بالا سمت راست Quick Play تغییر دهید.
+# Play time
+Play time ||| زمان بازی
+No play time yet. It is counted from Play until the game closes. ||| هنوز زمان بازی ثبت نشده است. از زدن اجرا تا بسته شدن بازی شمرده می‌شود.
+{n0} h {n1} min ||| {n0} ساعت {n1} دقیقه
+{n0} h ||| {n0} ساعت
+{n0} min ||| {n0} دقیقه
+less than a minute ||| کمتر از یک دقیقه
+Played: {0} ||| بازی شده: {0}
+In all: {0} ||| در مجموع: {0}
+Running now ||| در حال اجرا
+Last played {0} ||| آخرین بازی {0}
+Played {0} this time, {1} in all. ||| این بار {0} بازی کردید، در مجموع {1}.
 """;
 }

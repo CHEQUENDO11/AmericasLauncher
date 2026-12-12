@@ -1281,5 +1281,17 @@ UI design by ||| 介面設計：
 Open its page: settings, updates and the log. ||| 開啟它的頁面：設定、更新和記錄。
 Game Settings ||| 遊戲設定
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| 您在此選擇的主機版本會被儲存，之後啟動時將直接啟動所選主機。您可以稍後在 Quick Play 右上角的設定中變更此選項。
+# Play time
+Play time ||| 遊戲時數
+No play time yet. It is counted from Play until the game closes. ||| 還沒有遊戲時數。從按下開始遊戲到遊戲關閉期間計時。
+{n0} h {n1} min ||| {n0} 小時 {n1} 分鐘
+{n0} h ||| {n0} 小時
+{n0} min ||| {n0} 分鐘
+less than a minute ||| 不到一分鐘
+Played: {0} ||| 已玩：{0}
+In all: {0} ||| 總計：{0}
+Running now ||| 正在執行
+Last played {0} ||| 上次遊玩 {0}
+Played {0} this time, {1} in all. ||| 本次遊玩 {0}，總計 {1}。
 """;
 }

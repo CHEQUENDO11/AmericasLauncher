@@ -1276,5 +1276,17 @@ UI design by ||| 界面设计：
 Open its page: settings, updates and the log. ||| 打开它的页面：设置、更新和日志。
 Game Settings ||| 游戏设置
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| 您在此选择的主机版本会被保存，之后启动时将直接启动所选主机。您可以稍后在 Quick Play 右上角的设置中更改此选项。
+# Play time
+Play time ||| 游戏时长
+No play time yet. It is counted from Play until the game closes. ||| 还没有游戏时长。从点击开始游戏到游戏关闭期间计时。
+{n0} h {n1} min ||| {n0} 小时 {n1} 分钟
+{n0} h ||| {n0} 小时
+{n0} min ||| {n0} 分钟
+less than a minute ||| 不到一分钟
+Played: {0} ||| 已玩：{0}
+In all: {0} ||| 总计：{0}
+Running now ||| 正在运行
+Last played {0} ||| 上次游玩 {0}
+Played {0} this time, {1} in all. ||| 本次游玩 {0}，总计 {1}。
 """;
 }

@@ -1201,5 +1201,17 @@ Settings on its own page ||| Instellingen op eigen pagina
 UI design by ||| UI-ontwerp door
 Open its page: settings, updates and the log. ||| Opent de eigen pagina: instellingen, updates en het logboek.
 Game Settings ||| Spelinstellingen
+# Play time
+Play time ||| Speeltijd
+No play time yet. It is counted from Play until the game closes. ||| Nog geen speeltijd. Die wordt geteld vanaf Spelen tot het spel sluit.
+{n0} h {n1} min ||| {n0} u {n1} min
+{n0} h ||| {n0} u
+{n0} min ||| {n0} min
+less than a minute ||| minder dan een minuut
+Played: {0} ||| Gespeeld: {0}
+In all: {0} ||| In totaal: {0}
+Running now ||| Draait nu
+Last played {0} ||| Laatst gespeeld {0}
+Played {0} this time, {1} in all. ||| Deze keer {0} gespeeld, {1} in totaal.
 """;
 }

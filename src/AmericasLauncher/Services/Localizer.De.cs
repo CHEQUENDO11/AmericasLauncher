@@ -1201,5 +1201,17 @@ Settings on its own page ||| Einstellungen auf eigener Seite
 UI design by ||| UI-Design von
 Open its page: settings, updates and the log. ||| Öffnet die eigene Seite: Einstellungen, Updates und das Log.
 Game Settings ||| Spieleinstellungen
+# Play time
+Play time ||| Spielzeit
+No play time yet. It is counted from Play until the game closes. ||| Noch keine Spielzeit. Sie wird ab Spielen gezählt, bis das Spiel geschlossen wird.
+{n0} h {n1} min ||| {n0} Std. {n1} Min.
+{n0} h ||| {n0} Std.
+{n0} min ||| {n0} Min.
+less than a minute ||| weniger als eine Minute
+Played: {0} ||| Gespielt: {0}
+In all: {0} ||| Insgesamt: {0}
+Running now ||| Läuft gerade
+Last played {0} ||| Zuletzt gespielt {0}
+Played {0} this time, {1} in all. ||| Diesmal {0} gespielt, insgesamt {1}.
 """;
 }

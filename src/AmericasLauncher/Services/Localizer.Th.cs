@@ -1276,5 +1276,17 @@ UI design by ||| ออกแบบ UI โดย
 Open its page: settings, updates and the log. ||| เปิดหน้าของมัน: การตั้งค่า การอัปเดต และบันทึก
 Game Settings ||| ตั้งค่าเกม
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| เวอร์ชันคอนโซลที่คุณเลือกที่นี่จะถูกบันทึก และการเปิดครั้งต่อไปจะเปิดคอนโซลที่เลือกโดยตรง คุณเปลี่ยนตัวเลือกนี้ทีหลังได้จากการตั้งค่ามุมขวาบนของ Quick Play
+# Play time
+Play time ||| เวลาเล่น
+No play time yet. It is counted from Play until the game closes. ||| ยังไม่มีเวลาเล่น นับตั้งแต่กดเล่นจนเกมปิด
+{n0} h {n1} min ||| {n0} ชม. {n1} นาที
+{n0} h ||| {n0} ชม.
+{n0} min ||| {n0} นาที
+less than a minute ||| น้อยกว่าหนึ่งนาที
+Played: {0} ||| เล่นไปแล้ว: {0}
+In all: {0} ||| รวมทั้งหมด: {0}
+Running now ||| กำลังทำงาน
+Last played {0} ||| เล่นล่าสุด {0}
+Played {0} this time, {1} in all. ||| ครั้งนี้เล่น {0} รวมทั้งหมด {1}
 """;
 }

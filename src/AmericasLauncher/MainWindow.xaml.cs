@@ -122,12 +122,14 @@ public partial class MainWindow : Window
 
         Loaded += async (_, _) => await CheckAllRunnersHealthAsync();
         Loaded += (_, _) => UpdateTitleSection(HomeNavButton);
+        Loaded += (_, _) => UpdatePlayTimeViews();
         UpdateRunnerLegendAndButtons(Selected);
 
         // Attached after the initial selection so it does not fire during setup.
         RunnerBox.SelectionChanged += async (_, _) => await OnRunnerSelectionChangedAsync();
         Loaded += async (_, _) => await RefreshVersionAsync();
-        Closing += (_, _) => FlushLaunchOptionsSave();   // a launch-options edit made just before closing is saved
+        Closing += (_, _) => FlushLaunchOptionsSave();
+        Closing += (_, _) => PlayTimeCheckpoint();   // a runner still running: its time so far is kept   // a launch-options edit made just before closing is saved
         StateChanged += (_, _) =>
         {
             var isMax = WindowState == WindowState.Maximized;
@@ -928,6 +930,7 @@ public partial class MainWindow : Window
         _nvidiaRunning = true;
         UpdateNvidiaState();
         DiscordRpcService.SetBuild("Darner");
+        PlayTimeStart("nvidia", "Darner");
         NvidiaLog($"> {exe}");
         // "Preload shaders" is for this start only.
         var preload = _preloadOnce;
@@ -961,6 +964,7 @@ public partial class MainWindow : Window
             _nvidiaRunning = false;
             UpdateNvidiaState();
             DiscordRpcService.ClearBuild();
+            if (PlayTimeStop("nvidia") is { } played) NvidiaLog(played);
             LoadNvidiaSettings();   // the first run creates the settings file
         }
     }
@@ -2160,6 +2164,7 @@ public partial class MainWindow : Window
         Localizer.SetLanguage(language);
         // The page name after the title is a copy of the translated menu label: copy it again in the new language.
         UpdateTitleSection(_titleNav);
+        UpdatePlayTimeViews();
         if (!CnfSaveOpenButton.IsEnabled)
         {
             CnfSavePathBox.Text = Localizer.T("Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh.");
@@ -2365,6 +2370,7 @@ public partial class MainWindow : Window
     private async Task RefreshVersionAsync()
     {
         var ticket = ++_refreshCounter;   // ignore results if the selection changed meanwhile
+        UpdatePlayTimeViews();
 
         if (Selected is not { } profile)
         {
@@ -2483,6 +2489,7 @@ public partial class MainWindow : Window
     {
         if (!ReferenceEquals(_launchCts, cts)) return;   // already ended
         _launchCts = null;
+        if (_launchProfile?.Id is { } playKey && PlayTimeStop(playKey) is { } played) Log(played);
         _launchProfile = null;
         _runningProcess = null;
         SetLogInputSender(null);
@@ -2801,6 +2808,7 @@ public partial class MainWindow : Window
         _launchCts = cts;
         _launchProfile = profile;
         DiscordRpcService.SetBuild(DiscordBuildName(profile));
+        PlayTimeStart(profile.Id, DiscordBuildName(profile));
         SetLaunchUi(true);
 
         try

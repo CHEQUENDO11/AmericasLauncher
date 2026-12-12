@@ -1275,5 +1275,17 @@ UI design by ||| Arayüz tasarımı:
 Open its page: settings, updates and the log. ||| Kendi sayfasını açar: ayarlar, güncellemeler ve günlük.
 Game Settings ||| Oyun ayarları
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| Burada seçtiğiniz konsol sürümü kaydedilecek ve sonraki başlatmalar seçilen konsolu doğrudan açacak. Bu seçeneği daha sonra Quick Play'in sağ üstündeki ayarlardan değiştirebilirsiniz.
+# Play time
+Play time ||| Oynama süresi
+No play time yet. It is counted from Play until the game closes. ||| Henüz oynama süresi yok. Oyna'dan oyun kapanana kadar sayılır.
+{n0} h {n1} min ||| {n0} sa {n1} dk
+{n0} h ||| {n0} sa
+{n0} min ||| {n0} dk
+less than a minute ||| bir dakikadan az
+Played: {0} ||| Oynandı: {0}
+In all: {0} ||| Toplam: {0}
+Running now ||| Şu an çalışıyor
+Last played {0} ||| Son oynama {0}
+Played {0} this time, {1} in all. ||| Bu sefer {0} oynandı, toplam {1}.
 """;
 }

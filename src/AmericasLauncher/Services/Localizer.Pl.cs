@@ -1285,5 +1285,17 @@ UI design by ||| Projekt interfejsu:
 Open its page: settings, updates and the log. ||| Otwiera jego stronę: ustawienia, aktualizacje i dziennik.
 Game Settings ||| Ustawienia gry
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| Wybrana tutaj wersja konsoli zostanie zapisana, a kolejne uruchomienia będą bezpośrednio uruchamiać wybraną konsolę. Tę opcję możesz później zmienić w ustawieniach w prawym górnym rogu Quick Play.
+# Play time
+Play time ||| Czas gry
+No play time yet. It is counted from Play until the game closes. ||| Brak czasu gry. Jest liczony od Graj do zamknięcia gry.
+{n0} h {n1} min ||| {n0} godz. {n1} min
+{n0} h ||| {n0} godz.
+{n0} min ||| {n0} min
+less than a minute ||| mniej niż minuta
+Played: {0} ||| Grano: {0}
+In all: {0} ||| Łącznie: {0}
+Running now ||| Uruchomiony teraz
+Last played {0} ||| Ostatnio grano {0}
+Played {0} this time, {1} in all. ||| Tym razem grano {0}, łącznie {1}.
 """;
 }

@@ -1524,5 +1524,17 @@ Install Stable ||| تثبيت الإصدار المستقر
 Install Experimental ||| تثبيت الإصدار التجريبي
 The commit of the latest GitHub release (recommended). ||| الالتزام الخاص بأحدث إصدار على GitHub (موصى به).
 The latest commit of the development branch. May be unstable. ||| أحدث التزام في فرع التطوير. قد يكون غير مستقر.
+# Play time
+Play time ||| وقت اللعب
+No play time yet. It is counted from Play until the game closes. ||| لا يوجد وقت لعب بعد. يُحسب من الضغط على تشغيل حتى تُغلق اللعبة.
+{n0} h {n1} min ||| {n0} س {n1} د
+{n0} h ||| {n0} س
+{n0} min ||| {n0} د
+less than a minute ||| أقل من دقيقة
+Played: {0} ||| وقت اللعب: {0}
+In all: {0} ||| المجموع: {0}
+Running now ||| قيد التشغيل الآن
+Last played {0} ||| آخر لعب {0}
+Played {0} this time, {1} in all. ||| لعبت {0} هذه المرة، و{1} في المجموع.
 """;
 }

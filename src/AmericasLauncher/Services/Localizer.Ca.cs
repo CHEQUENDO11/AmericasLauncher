@@ -1281,5 +1281,17 @@ UI design by ||| Disseny de la interfície per
 Open its page: settings, updates and the log. ||| Obre la seva pàgina: configuració, actualitzacions i el registre.
 Game Settings ||| Ajustos del joc
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| La versió de consola que triïs aquí es desarà i els següents inicis obriran directament la consola seleccionada. Més endavant pots canviar aquesta opció a la configuració de dalt a la dreta de Quick Play.
+# Play time
+Play time ||| Temps de joc
+No play time yet. It is counted from Play until the game closes. ||| Encara no hi ha temps de joc. Es compta des de Jugar fins que es tanca el joc.
+{n0} h {n1} min ||| {n0} h {n1} min
+{n0} h ||| {n0} h
+{n0} min ||| {n0} min
+less than a minute ||| menys d'un minut
+Played: {0} ||| Jugat: {0}
+In all: {0} ||| En total: {0}
+Running now ||| En marxa ara
+Last played {0} ||| Última partida {0}
+Played {0} this time, {1} in all. ||| Has jugat {0} aquesta vegada, {1} en total.
 """;
 }

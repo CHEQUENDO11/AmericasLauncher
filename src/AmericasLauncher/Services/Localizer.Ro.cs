@@ -1525,5 +1525,17 @@ Install Stable ||| Instalează Stable
 Install Experimental ||| Instalează Experimental
 The commit of the latest GitHub release (recommended). ||| Commit-ul ultimei versiuni de pe GitHub (recomandat).
 The latest commit of the development branch. May be unstable. ||| Ultimul commit al ramurii de dezvoltare. Poate fi instabil.
+# Play time
+Play time ||| Timp de joc
+No play time yet. It is counted from Play until the game closes. ||| Încă nu există timp de joc. Se numără de la Joacă până se închide jocul.
+{n0} h {n1} min ||| {n0} h {n1} min
+{n0} h ||| {n0} h
+{n0} min ||| {n0} min
+less than a minute ||| mai puțin de un minut
+Played: {0} ||| Jucat: {0}
+In all: {0} ||| În total: {0}
+Running now ||| Rulează acum
+Last played {0} ||| Ultima dată jucat {0}
+Played {0} this time, {1} in all. ||| Ați jucat {0} de data aceasta, {1} în total.
 """;
 }

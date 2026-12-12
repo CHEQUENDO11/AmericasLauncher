@@ -1285,5 +1285,17 @@ UI design by ||| Дизайн интерфейса:
 Open its page: settings, updates and the log. ||| Открывает его страницу: настройки, обновления и журнал.
 Game Settings ||| Настройки игры
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| Выбранная здесь версия консоли будет сохранена, и последующие запуски будут сразу открывать выбранную консоль. Эту настройку можно изменить позже в параметрах в правом верхнем углу Quick Play.
+# Play time
+Play time ||| Время в игре
+No play time yet. It is counted from Play until the game closes. ||| Времени в игре пока нет. Оно считается от нажатия «Играть» до закрытия игры.
+{n0} h {n1} min ||| {n0} ч {n1} мин
+{n0} h ||| {n0} ч
+{n0} min ||| {n0} мин
+less than a minute ||| меньше минуты
+Played: {0} ||| Сыграно: {0}
+In all: {0} ||| Всего: {0}
+Running now ||| Запущено сейчас
+Last played {0} ||| Последний запуск {0}
+Played {0} this time, {1} in all. ||| В этот раз сыграно {0}, всего {1}.
 """;
 }

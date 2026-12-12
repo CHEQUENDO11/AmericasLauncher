@@ -1525,5 +1525,17 @@ Install Stable ||| Встановити стабільну
 Install Experimental ||| Встановити експериментальну
 The commit of the latest GitHub release (recommended). ||| Коміт останнього релізу на GitHub (рекомендовано).
 The latest commit of the development branch. May be unstable. ||| Останній коміт гілки розробки. Може бути нестабільним.
+# Play time
+Play time ||| Час у грі
+No play time yet. It is counted from Play until the game closes. ||| Часу в грі поки немає. Він рахується від натискання «Грати» до закриття гри.
+{n0} h {n1} min ||| {n0} год {n1} хв
+{n0} h ||| {n0} год
+{n0} min ||| {n0} хв
+less than a minute ||| менше хвилини
+Played: {0} ||| Зіграно: {0}
+In all: {0} ||| Усього: {0}
+Running now ||| Запущено зараз
+Last played {0} ||| Остання гра {0}
+Played {0} this time, {1} in all. ||| Цього разу зіграно {0}, усього {1}.
 """;
 }

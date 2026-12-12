@@ -1968,6 +1968,17 @@
         <Setter Property="TextElement.Foreground" Value="{DynamicResource Text.Heading}"/>
     </Style>
 
+    <!-- A chip that opens a runner's card: turns blue under the pointer -->
+    <Style x:Key="HomeRunnerChipLink" TargetType="Border" BasedOn="{StaticResource HomeRunnerChip}">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource Badge.InfoSurface}"/>
+                <Setter Property="TextElement.Foreground" Value="{DynamicResource Badge.InfoText}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
     <Style x:Key="GlassButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
         <Setter Property="Background" Value="{DynamicResource Surface.Glass}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource Border.Glass}"/>

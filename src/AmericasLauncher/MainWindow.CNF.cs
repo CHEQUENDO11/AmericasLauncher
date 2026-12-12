@@ -540,13 +540,15 @@ public partial class MainWindow
     /// <summary>A click on a version selects it. Clicking the shown one again keeps it: one version is always selected.</summary>
     private void CnfSelectRunner(CnfRunner runner)
     {
-        if (_cnfExpanded && CnfActive == runner) return;
+        // Every click on a card checks that runner for updates, also when it is the one already shown.
+        if (_cnfExpanded && CnfActive == runner) { CnfCheck_Click(this, new RoutedEventArgs()); return; }
         if (_cnfBusy || _cnfRunning)
         {
             LocBox.Show("Wait until CNF has finished.", "CNF", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
         ShowCnfRunner(runner);
+        CnfCheck_Click(this, new RoutedEventArgs());
     }
 
     /// <summary>

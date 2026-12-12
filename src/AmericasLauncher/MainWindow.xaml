@@ -1511,10 +1511,10 @@
                                             <TextBlock Text="NVIDIA" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}"/>
                                         </StackPanel>
                                         <WrapPanel Grid.Column="1">
-                                                                                        <Border Style="{StaticResource HomeRunnerChip}" Tag="vodka" Cursor="Hand" MouseLeftButtonUp="HomeRunnerChip_Click"><TextBlock Text="Vodka in Larp Based"/></Border>
-                                            <Border Style="{StaticResource HomeRunnerChip}" Tag="community" Cursor="Hand" MouseLeftButtonUp="HomeRunnerChip_Click"><TextBlock Text="Larpcity in Larp Based"/></Border>
-                                            <Border Style="{StaticResource HomeRunnerChip}" Tag="original" Cursor="Hand" MouseLeftButtonUp="HomeRunnerChip_Click"><TextBlock Text="Original CNF in Larp Based"/></Border>
-                                            <Border Style="{StaticResource HomeRunnerChip}" Tag="gimzzy" Cursor="Hand" MouseLeftButtonUp="HomeRunnerChip_Click"><TextBlock Text="Gimzzy in Larp Based"/></Border>
+                                                                                        <Border Style="{StaticResource HomeRunnerChipLink}" Tag="vodka" Cursor="Hand" MouseLeftButtonUp="HomeRunnerChip_Click"><TextBlock Text="Vodka in Larp Based"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChipLink}" Tag="community" Cursor="Hand" MouseLeftButtonUp="HomeRunnerChip_Click"><TextBlock Text="Larpcity in Larp Based"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChipLink}" Tag="original" Cursor="Hand" MouseLeftButtonUp="HomeRunnerChip_Click"><TextBlock Text="Original CNF in Larp Based"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChipLink}" Tag="gimzzy" Cursor="Hand" MouseLeftButtonUp="HomeRunnerChip_Click"><TextBlock Text="Gimzzy in Larp Based"/></Border>
                                             <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="MiniXS"/></Border>
                                         </WrapPanel>
                                     </Grid>
@@ -1529,8 +1529,8 @@
                                             <TextBlock Text="AMD" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}"/>
                                         </StackPanel>
                                         <WrapPanel Grid.Column="1">
-                                                                                        <Border Style="{StaticResource HomeRunnerChip}" Tag="community" Cursor="Hand" MouseLeftButtonUp="HomeRunnerChip_Click"><TextBlock Text="Larpcity in Larp Based"/></Border>
-                                            <Border Style="{StaticResource HomeRunnerChip}" Tag="amd" Cursor="Hand" MouseLeftButtonUp="HomeRunnerChip_Click"><TextBlock Text="Larp-AMD in Larp Based"/></Border>
+                                                                                        <Border Style="{StaticResource HomeRunnerChipLink}" Tag="community" Cursor="Hand" MouseLeftButtonUp="HomeRunnerChip_Click"><TextBlock Text="Larpcity in Larp Based"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChipLink}" Tag="amd" Cursor="Hand" MouseLeftButtonUp="HomeRunnerChip_Click"><TextBlock Text="Larp-AMD in Larp Based"/></Border>
                                             <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="MiniXS"/></Border>
                                         </WrapPanel>
                                     </Grid>

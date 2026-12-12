@@ -1312,5 +1312,8 @@ Quick Play is not set up yet. Set it up on Home first. ||| ยังไม่ไ
 {0} is not installed. Install it on the Larp Based page first. ||| {0} ยังไม่ได้ติดตั้ง ติดตั้งที่หน้า Larp Based ก่อน
 {0} is not installed. Install it in the launcher first. ||| {0} ยังไม่ได้ติดตั้ง ติดตั้งในตัวเปิดก่อน
 There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| ไม่มีรันเนอร์ชื่อ '{0}' ใช้ cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay หรือ id ของรันเนอร์ (vodka, sandbar, ...)
+# Discord button
+Discord ||| Discord
+Join our Discord for support ||| เข้าร่วม Discord ของเราเพื่อขอความช่วยเหลือ
 """;
 }

@@ -1237,5 +1237,8 @@ Quick Play is not set up yet. Set it up on Home first. ||| Quick Play ist noch n
 {0} is not installed. Install it on the Larp Based page first. ||| {0} ist nicht installiert. Installiere es zuerst auf der Seite Larp Based.
 {0} is not installed. Install it in the launcher first. ||| {0} ist nicht installiert. Installiere es zuerst im Launcher.
 There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| Es gibt keinen Runner namens '{0}'. Nutze cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay oder die ID eines Runners (vodka, sandbar, ...).
+# Discord button
+Discord ||| Discord
+Join our Discord for support ||| Tritt unserem Discord bei, um Hilfe zu bekommen
 """;
 }

@@ -1311,5 +1311,8 @@ Quick Play is not set up yet. Set it up on Home first. ||| Hızlı Oyna henüz a
 {0} is not installed. Install it on the Larp Based page first. ||| {0} kurulu değil. Önce Larp Based sayfasından kurun.
 {0} is not installed. Install it in the launcher first. ||| {0} kurulu değil. Önce başlatıcıdan kurun.
 There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| '{0}' adında bir çalıştırıcı yok. cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay ya da bir çalıştırıcının id'sini (vodka, sandbar, ...) kullanın.
+# Discord button
+Discord ||| Discord
+Join our Discord for support ||| Destek için Discord sunucumuza katılın
 """;
 }

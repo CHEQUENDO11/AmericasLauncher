@@ -224,6 +224,44 @@
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
         <!-- Sidebar toolbar / toggle: icon-only, a soft tile on hover, a quiet red for Quit -->
+        <!-- Discord: a blurple pill that glows and lifts a little under the pointer -->
+        <Style x:Key="SidebarDiscordButton" TargetType="Button">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="MinWidth" Value="36"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="ToolTipService.InitialShowDelay" Value="300"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource ModernFocusVisual}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root" CornerRadius="16" Padding="9,0" RenderTransformOrigin="0.5,0.5">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#5865F2" Offset="0"/>
+                                    <GradientStop Color="#7A5AF8" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="RenderTransform">
+                                    <Setter.Value><ScaleTransform ScaleX="1.05" ScaleY="1.05"/></Setter.Value>
+                                </Setter>
+                                <Setter TargetName="Root" Property="Effect">
+                                    <Setter.Value><DropShadowEffect Color="#5865F2" BlurRadius="14" ShadowDepth="0" Opacity="0.8"/></Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <Style x:Key="SidebarIconButton" TargetType="Button">
             <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}"/>
             <Setter Property="Width" Value="36"/>
@@ -604,6 +642,16 @@
                             <Button DockPanel.Dock="Left" Style="{StaticResource SidebarIconButton}" Click="Discussions_Click"
                                     ToolTip="Questions &amp; Requests?" AutomationProperties.Name="Questions &amp; Requests?">
                                 <TextBlock Text="&#xE8F2;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"/>
+                            </Button>
+                            <Button x:Name="DiscordButton" DockPanel.Dock="Left" Style="{StaticResource SidebarDiscordButton}"
+                                    Click="Discord_Click" ToolTip="Join our Discord for support" AutomationProperties.Name="Join our Discord for support">
+                                <StackPanel Orientation="Horizontal">
+                                    <Viewbox Width="17" Height="17">
+                                        <Path Fill="White" Data="M20.317,4.3698 A19.7913,19.7913 0 0 0 15.4319,2.8546 A0.0741,0.0741 0 0 0 15.3534,2.8917 C15.1424,3.267 14.9087,3.7565 14.7451,4.1412 C12.9004,3.865 11.0651,3.865 9.2583,4.1412 C9.0947,3.7479 8.8525,3.267 8.6406,2.8917 A0.077,0.077 0 0 0 8.5621,2.8547 A19.7363,19.7363 0 0 0 3.6769,4.3697 A0.0699,0.0699 0 0 0 3.6448,4.3974 C0.5334,9.0458 -0.319,13.5799 0.0992,18.0578 A0.0824,0.0824 0 0 0 0.1304,18.1139 C2.1832,19.6215 4.1717,20.5367 6.1233,21.1433 A0.0777,0.0777 0 0 0 6.2075,21.1157 C6.6691,20.4853 7.0806,19.8205 7.4335,19.1215 A0.076,0.076 0 0 0 7.3919,19.0158 C6.7391,18.7682 6.1176,18.4663 5.5197,18.1235 A0.077,0.077 0 0 1 5.5121,17.9958 C5.6379,17.9015 5.7638,17.8035 5.8839,17.7044 A0.0743,0.0743 0 0 1 5.9615,17.6939 C9.8893,19.4872 14.1415,19.4872 18.0229,17.6939 A0.0739,0.0739 0 0 1 18.1014,17.7034 C18.2216,17.8024 18.3474,17.9015 18.4742,17.9958 A0.077,0.077 0 0 1 18.4676,18.1234 C17.8697,18.4728 17.2483,18.7682 16.5946,19.0148 A0.0766,0.0766 0 0 0 16.5539,19.1215 C16.9143,19.8195 17.3258,20.4843 17.7789,21.1147 A0.076,0.076 0 0 0 17.8631,21.1433 C19.8241,20.5366 21.8126,19.6214 23.8654,18.1139 A0.077,0.077 0 0 0 23.8967,18.0587 C24.3971,12.8817 23.0585,8.3848 20.3482,4.3983 A0.061,0.061 0 0 0 20.317,4.3697 Z M8.02,15.3312 C6.8375,15.3312 5.8631,14.2455 5.8631,12.9122 C5.8631,11.579 6.8186,10.4933 8.0201,10.4933 C9.2309,10.4933 10.1958,11.5885 10.1769,12.9123 C10.1769,14.2455 9.2214,15.3312 8.02,15.3312 Z M15.9948,15.3312 C14.8123,15.3312 13.8379,14.2455 13.8379,12.9122 C13.8379,11.579 14.7933,10.4933 15.9948,10.4933 C17.2056,10.4933 18.1705,11.5885 18.1516,12.9123 C18.1516,14.2455 17.2056,15.3312 15.9948,15.3312 Z"/>
+                                    </Viewbox>
+                                    <TextBlock x:Name="DiscordButtonLabel" Text="Discord" Foreground="White" FontSize="12.5" FontWeight="SemiBold"
+                                               Margin="7,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
                             </Button>
                             <Button x:Name="QuitButton" DockPanel.Dock="Right" Style="{StaticResource SidebarIconButton}" Tag="Danger"
                                     Click="Quit_Click" ToolTip="Quit" AutomationProperties.Name="Quit">

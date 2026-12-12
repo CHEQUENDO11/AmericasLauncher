@@ -158,8 +158,32 @@ public partial class MainWindow
         catch (Exception) { return null; }
     }
 
-    /// <summary>Launch, CNF and the runner pages show the game's own splash (xbs_splash.png in the Game Folder). Without it the
-    /// banners are a plain dark surface.</summary>
+    /// <summary>The cover art the launcher was built with (assets\covers\cover.png or .jpg), or null when there is none.</summary>
+    private static System.Windows.Media.Imaging.BitmapImage? LoadCoverArt() => CoverArt.Value;
+
+    private static readonly Lazy<System.Windows.Media.Imaging.BitmapImage?> CoverArt = new(ReadCoverArt);
+
+    private static System.Windows.Media.Imaging.BitmapImage? ReadCoverArt()
+    {
+        var assembly = typeof(MainWindow).Assembly;
+        var name = assembly.GetManifestResourceNames().FirstOrDefault(n => n.StartsWith("covers/cover.", StringComparison.OrdinalIgnoreCase));
+        if (name == null) return null;
+        try
+        {
+            using var stream = assembly.GetManifestResourceStream(name)!;
+            var bmp = new System.Windows.Media.Imaging.BitmapImage();
+            bmp.BeginInit();
+            bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;   // the stream is closed after this
+            bmp.StreamSource = stream;
+            bmp.EndInit();
+            bmp.Freeze();
+            return bmp;
+        }
+        catch (Exception) { return null; }   // not a picture: the game's splash is used
+    }
+
+    /// <summary>Launch, CNF and the runner pages show the cover art, else the game's own splash (xbs_splash.png in the Game
+    /// Folder). Without either the banners are a plain dark surface.</summary>
     private void UpdateBannerArt()
     {
         if (LaunchBannerArt == null || CnfBannerArt == null) return;
@@ -168,6 +192,13 @@ public partial class MainWindow
         _bannerArtApplied = true;
         _bannerArtFile = file;
 
+        if (LoadCoverArt() is { } cover)
+        {
+            ShowCoverArt(LaunchBanner, LaunchBannerArt, cover);
+            ShowCoverArt(CnfBanner, CnfBannerArt, cover);
+            ShowCoverArt(NvidiaBanner, NvidiaBannerArt, cover);
+            return;
+        }
         var art = LoadGameImage("xbs_splash.png");
         if (art == null)
         {
@@ -184,6 +215,24 @@ public partial class MainWindow
         PinBannerArt(CnfBanner, CnfBannerArt, art, 1400, 0.5, -40, 160);
         NvidiaBanner.Background = NvidiaBannerArt;
         PinBannerArt(NvidiaBanner, NvidiaBannerArt, art, 1400, 0.5, -40);
+    }
+
+    /// <summary>The whole cover picture, never cropped, against the banner's right side (the name and buttons are on the
+    /// left), under a lighter wash than the game's splash gets.</summary>
+    private static void ShowCoverArt(System.Windows.Controls.Border banner, System.Windows.Media.ImageBrush brush,
+                                     System.Windows.Media.ImageSource cover)
+    {
+        brush.ImageSource = cover;
+        brush.Stretch = System.Windows.Media.Stretch.Uniform;
+        brush.AlignmentX = System.Windows.Media.AlignmentX.Right;
+        brush.AlignmentY = System.Windows.Media.AlignmentY.Center;
+        System.Windows.Media.RenderOptions.SetBitmapScalingMode(banner, System.Windows.Media.BitmapScalingMode.HighQuality);
+        banner.Background = brush;
+        var wash = new System.Windows.Media.LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(1, 0) };
+        foreach (var (alpha, offset) in new[] { (0xE6, 0.0), (0x99, 0.2), (0x4D, 0.35), (0x00, 0.55) })
+            wash.GradientStops.Add(new System.Windows.Media.GradientStop(
+                System.Windows.Media.Color.FromArgb((byte)alpha, 0x10, 0x10, 0x14), offset));
+        banner.Resources["Surface.BannerContent"] = wash;
     }
 
     /// <summary>Draws the art at a fixed width (in DIPs), centred in its banner, instead of stretching it to the banner:

@@ -26,6 +26,8 @@
     <EmbeddedResource Include="Data\runners.json" LogicalName="Data/runners.json" />
     <!-- Every release note is shown in Home > Release Notes. -->
     <EmbeddedResource Include="..\..\release-notes\v*.md" LogicalName="relnotes/%(Filename)%(Extension)" />
+    <!-- Optional cover art (assets\covers\README.md): shown behind the runners instead of the game's splash. -->
+    <EmbeddedResource Include="assets\covers\cover.*" LogicalName="covers/%(Filename)%(Extension)" />
     <Resource Include="assets\logo.png" />
     <Resource Include="assets\background.jpg" />
     <Resource Include="assets\americas-logo.ico" />

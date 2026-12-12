@@ -1275,5 +1275,10 @@ UI design by ||| Arayüz tasarımı:
 Open its page: settings, updates and the log. ||| Kendi sayfasını açar: ayarlar, güncellemeler ve günlük.
 Game Settings ||| Oyun ayarları
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| Burada seçtiğiniz konsol sürümü kaydedilecek ve sonraki başlatmalar seçilen konsolu doğrudan açacak. Bu seçeneği daha sonra Quick Play'in sağ üstündeki ayarlardan değiştirebilirsiniz.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| Hızlı Oyna henüz ayarlanmadı. Önce Ana Sayfa'da ayarlayın.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} kurulu değil. Önce Larp Based sayfasından kurun.
+{0} is not installed. Install it in the launcher first. ||| {0} kurulu değil. Önce başlatıcıdan kurun.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| '{0}' adında bir çalıştırıcı yok. cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay ya da bir çalıştırıcının id'sini (vodka, sandbar, ...) kullanın.
 """;
 }

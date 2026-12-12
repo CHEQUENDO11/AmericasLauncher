@@ -1281,5 +1281,10 @@ UI design by ||| 介面設計：
 Open its page: settings, updates and the log. ||| 開啟它的頁面：設定、更新和記錄。
 Game Settings ||| 遊戲設定
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| 您在此選擇的主機版本會被儲存，之後啟動時將直接啟動所選主機。您可以稍後在 Quick Play 右上角的設定中變更此選項。
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| 尚未設定快速遊戲。請先在首頁設定。
+{0} is not installed. Install it on the Larp Based page first. ||| {0} 尚未安裝。請先在 Larp Based 頁面安裝。
+{0} is not installed. Install it in the launcher first. ||| {0} 尚未安裝。請先在啟動器中安裝。
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| 沒有名為 '{0}' 的執行器。請使用 cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay 或執行器 id（vodka、sandbar、...）。
 """;
 }

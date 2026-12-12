@@ -1525,5 +1525,10 @@ Install Stable ||| Встановити стабільну
 Install Experimental ||| Встановити експериментальну
 The commit of the latest GitHub release (recommended). ||| Коміт останнього релізу на GitHub (рекомендовано).
 The latest commit of the development branch. May be unstable. ||| Останній коміт гілки розробки. Може бути нестабільним.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| Швидку гру ще не налаштовано. Спочатку налаштуйте її на головній.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} не встановлено. Спочатку встановіть його на сторінці Larp Based.
+{0} is not installed. Install it in the launcher first. ||| {0} не встановлено. Спочатку встановіть його в лаунчері.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| Ранера з назвою '{0}' немає. Використайте cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay або id ранера (vodka, sandbar, ...).
 """;
 }

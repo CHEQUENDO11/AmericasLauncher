@@ -1524,5 +1524,10 @@ Install Stable ||| تثبيت الإصدار المستقر
 Install Experimental ||| تثبيت الإصدار التجريبي
 The commit of the latest GitHub release (recommended). ||| الالتزام الخاص بأحدث إصدار على GitHub (موصى به).
 The latest commit of the development branch. May be unstable. ||| أحدث التزام في فرع التطوير. قد يكون غير مستقر.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| لم يتم إعداد التشغيل السريع بعد. أعدّه من الصفحة الرئيسية أولًا.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} غير مثبّت. ثبّته من صفحة Larp Based أولًا.
+{0} is not installed. Install it in the launcher first. ||| {0} غير مثبّت. ثبّته من اللانشر أولًا.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| لا يوجد مشغّل باسم '{0}'. استخدم cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay أو معرّف مشغّل (vodka، sandbar، ...).
 """;
 }

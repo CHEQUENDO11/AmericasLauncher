@@ -1279,5 +1279,10 @@ UI design by ||| طراحی رابط کاربری توسط
 Open its page: settings, updates and the log. ||| صفحهٔ آن را باز می‌کند: تنظیمات، به‌روزرسانی‌ها و گزارش.
 Game Settings ||| تنظیمات بازی
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| نسخه کنسولی که اینجا انتخاب می‌کنید ذخیره می‌شود و اجراهای بعدی مستقیماً همان کنسول را راه‌اندازی می‌کنند. بعداً می‌توانید این گزینه را از تنظیمات بالا سمت راست Quick Play تغییر دهید.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| اجرای سریع هنوز تنظیم نشده است. اول آن را در خانه تنظیم کنید.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} نصب نیست. اول آن را در صفحهٔ Larp Based نصب کنید.
+{0} is not installed. Install it in the launcher first. ||| {0} نصب نیست. اول آن را در لانچر نصب کنید.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| رانری به نام '{0}' وجود ندارد. از cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay یا شناسهٔ یک رانر (vodka، sandbar، ...) استفاده کنید.
 """;
 }

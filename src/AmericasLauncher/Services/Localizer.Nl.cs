@@ -1201,5 +1201,10 @@ Settings on its own page ||| Instellingen op eigen pagina
 UI design by ||| UI-ontwerp door
 Open its page: settings, updates and the log. ||| Opent de eigen pagina: instellingen, updates en het logboek.
 Game Settings ||| Spelinstellingen
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| Quick Play is nog niet ingesteld. Stel het eerst in op Home.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} is niet geïnstalleerd. Installeer het eerst op de pagina Larp Based.
+{0} is not installed. Install it in the launcher first. ||| {0} is niet geïnstalleerd. Installeer het eerst in de launcher.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| Er is geen runner met de naam '{0}'. Gebruik cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay of de id van een runner (vodka, sandbar, ...).
 """;
 }

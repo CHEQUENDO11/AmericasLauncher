@@ -1281,5 +1281,10 @@ UI design by ||| Disseny de la interfície per
 Open its page: settings, updates and the log. ||| Obre la seva pàgina: configuració, actualitzacions i el registre.
 Game Settings ||| Ajustos del joc
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| La versió de consola que triïs aquí es desarà i els següents inicis obriran directament la consola seleccionada. Més endavant pots canviar aquesta opció a la configuració de dalt a la dreta de Quick Play.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| El Joc ràpid encara no està configurat. Configura'l primer a Inici.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} no està instal·lat. Instal·la'l primer a la pàgina Larp Based.
+{0} is not installed. Install it in the launcher first. ||| {0} no està instal·lat. Instal·la'l primer al llançador.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| No hi ha cap runner anomenat '{0}'. Fes servir cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay o l'id d'un runner (vodka, sandbar, ...).
 """;
 }

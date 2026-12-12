@@ -1303,6 +1303,7 @@ public partial class MainWindow
             UpdateCnfState();
             DiscordRpcService.ClearBuild();
             LoadCnfSettings();   // the game may have changed settings.ini: show what it holds now
+            CommandLineGameEnded();
         }
     }
 

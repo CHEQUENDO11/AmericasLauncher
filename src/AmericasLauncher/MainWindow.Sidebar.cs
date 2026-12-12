@@ -234,6 +234,10 @@ public partial class MainWindow
         foreach (var item in SidebarNavItems())
             SetNavItemCollapsed(item, collapsed);
 
+        // Discord: in the rail, just the logo.
+        DiscordButtonLabel.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
+        DiscordButton.Margin = collapsed ? new Thickness(0, 4, 0, 4) : new Thickness(6, 0, 0, 0);
+
         // Coffee: in the rail, just the cup centred in its tile.
         if (CoffeeButton.Content is StackPanel coffee && coffee.Children.Count > 1)
         {

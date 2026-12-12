@@ -2167,6 +2167,12 @@ public partial class MainWindow : Window
         catch (Exception ex) { LocBox.Show("Could not open browser: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }
     }
 
+    private void Discord_Click(object sender, RoutedEventArgs e)
+    {
+        try { Process.Start(new ProcessStartInfo("https://discord.gg/NSMRVUbHmJ") { UseShellExecute = true }); }
+        catch (Exception ex) { LocBox.Show("Could not open browser: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }
+    }
+
     private void Discussions_Click(object sender, RoutedEventArgs e)
     {
         try { Process.Start(new ProcessStartInfo("https://github.com/isaac-btw/AmericasLauncher/discussions") { UseShellExecute = true }); }
@@ -2426,6 +2432,10 @@ public partial class MainWindow : Window
             UpdatePageRunnerUi();   // no git: it has its own update check
             return;
         }
+
+        // git takes a moment to answer: the card shown before must not leave its pill and version line on this one.
+        VersionText.Text = "";
+        SetStatus("", ThemeBrushes.Get("Text.StatusNone"));
 
         try
         {

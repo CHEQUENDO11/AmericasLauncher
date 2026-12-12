@@ -1327,5 +1327,8 @@ Quick Play is not set up yet. Set it up on Home first. ||| اجرای سریع �
 {0} is not installed. Install it on the Larp Based page first. ||| {0} نصب نیست. اول آن را در صفحهٔ Larp Based نصب کنید.
 {0} is not installed. Install it in the launcher first. ||| {0} نصب نیست. اول آن را در لانچر نصب کنید.
 There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| رانری به نام '{0}' وجود ندارد. از cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay یا شناسهٔ یک رانر (vodka، sandbar، ...) استفاده کنید.
+# Discord button
+Discord ||| Discord
+Join our Discord for support ||| برای دریافت پشتیبانی به Discord ما بپیوندید
 """;
 }

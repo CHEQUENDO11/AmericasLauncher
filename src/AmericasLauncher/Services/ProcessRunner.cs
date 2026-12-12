@@ -68,8 +68,8 @@ public static class ProcessRunner
         };
         if (!string.IsNullOrEmpty(workingDirectory)) psi.WorkingDirectory = workingDirectory;
         NoGitPrompts(psi.Environment);
-        CleanPath(psi.Environment);
         if (environment != null) LaunchOptionsService.Apply(psi.Environment, environment);
+        CleanPath(psi.Environment);   // last, so a PATH passed in or set by launch options is cleaned too
 
         using var process = new Process { StartInfo = psi };
         process.OutputDataReceived += (_, e) => { if (e.Data != null) log(e.Data); };
@@ -156,8 +156,8 @@ public static class ProcessRunner
         };
         if (!string.IsNullOrEmpty(workingDirectory)) psi.WorkingDirectory = workingDirectory;
         NoGitPrompts(psi.Environment);
-        CleanPath(psi.Environment);
         if (environment != null) LaunchOptionsService.Apply(psi.Environment, environment);
+        CleanPath(psi.Environment);   // last, so a PATH passed in or set by launch options is cleaned too
 
         using var process = new Process { StartInfo = psi };
         process.Start();

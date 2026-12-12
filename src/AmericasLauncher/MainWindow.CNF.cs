@@ -236,7 +236,7 @@ public partial class MainWindow
         var (pill, dot) = _cnfRunning ? ("Running...", "Accent.Light")
             : _cnfBusy ? ("Working...", "Accent.Light")
             : !installed ? ("Not installed", "Text.StatusIdle")
-            : hasUpdate ? ("Installed", "Status.Attention")
+            : hasUpdate ? ("New Update Available", "Status.Attention")
             : ("Installed", "Status.SuccessVivid");
         CnfStatePill.Text = pill;
         CnfStatusDot.Fill = CnfStatusLineDot.Fill = ThemeBrushes.Get(dot);

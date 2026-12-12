@@ -2673,7 +2673,17 @@ public partial class MainWindow : Window
         if (Selected is not { } profile) return;
         if (profile.IsPageRunner) { PageRunnerInstall(profile); return; }   // its page's own Install
         if (!RequireGamePaths()) return;
-        if (RunnerService.IsChannelRunner(profile) && !VodkaBuildPending(profile)) return;   // grey Build button: nothing new to build
+        if (RunnerService.IsChannelRunner(profile))
+        {
+            if (!RunnerService.HasSource(profile))
+            {
+                Log($"Install {profile.Name}'s source first: pick 'Install Stable' in the 'Install Source' menu, then click 'Build'.");
+                VodkaSourceMenu.IsOpen = true;
+                return;
+            }
+            // Grey Build: nothing new to build. A source whose exe is missing (failed or deleted build) can still be built.
+            if (!VodkaBuildPending(profile) && _runners.IsInstalled(profile)) return;
+        }
         SetBusy(true);
         try
         {
@@ -2775,7 +2785,14 @@ public partial class MainWindow : Window
 
         if (!RunnerInstalled(profile))
         {
-            Log(IsVodka(profile) ? "Click 'Install / Update source', then 'Build' first."
+            if (RunnerService.IsChannelRunner(profile) && !RunnerService.HasSource(profile))
+            {
+                // Nothing downloaded yet: open the menu the first step is in, rather than only naming it.
+                Log($"{profile.Name} is not installed yet. Pick 'Install Stable' in the 'Install Source' menu, then click 'Build'.");
+                VodkaSourceMenu.IsOpen = true;
+                return;
+            }
+            Log(RunnerService.IsChannelRunner(profile) ? $"{profile.Name}'s source is downloaded but not built. Click 'Build' first."
                 : _config.ReviewBeforeBuild ? "Click 'Update Source', then 'Build' first." : "Click 'Install / Update' first.");
             return;
         }

@@ -991,9 +991,6 @@
                                                             Visibility="Collapsed" ToolTip="Checks whether the runner has a newer release." Click="PageRunnerCheck_Click"/>
                                                 </StackPanel>
                                             </Border>
-                                            <Button x:Name="RuntimeButton" Style="{StaticResource SecondaryButton}" Content="Runtime" Margin="0,0,10,8"
-                                                    Visibility="Collapsed" ToolTip="Download the runtime files (DLSS, Streamline, FSR, ...) next to vodka.exe."
-                                                    Click="Runtime_Click"/>
                                         </WrapPanel>
                                         <!-- Meta row: the version, then the links (out to the web ↗, or to the runner's own page →) -->
                                         <WrapPanel Margin="0,2,0,0">

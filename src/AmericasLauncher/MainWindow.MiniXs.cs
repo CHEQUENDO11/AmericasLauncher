@@ -52,6 +52,7 @@ public partial class MainWindow
         LaunchActionDock.Visibility = Visibility.Collapsed;
         RuntimeButton.Visibility = Visibility.Collapsed;
         MiniXsCardRows.Visibility = Visibility.Visible;
+        MiniXsNotesCard.Visibility = Visibility.Visible;
         MiniXsLaunchRuntimeDot.Visibility = _mxReady ? Visibility.Collapsed : Visibility.Visible;
         MiniXsInstallButton.IsEnabled = idle;
         MiniXsCheckButton.IsEnabled = installed && idle;

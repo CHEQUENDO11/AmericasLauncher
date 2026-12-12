@@ -1176,6 +1176,21 @@
                                                 </WrapPanel>
                                             </Border>
                                         </StackPanel>
+                                        <!-- MiniXS only: the first-launch and key-help notes, as on the CNF and Vodka pages -->
+                                        <Border x:Name="MiniXsNotesCard" Visibility="Collapsed" Style="{StaticResource SubPageCard}" Padding="16,14" Margin="0,12,0,4">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <TextBlock DockPanel.Dock="Left" Text="&#xE7BA;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16" Foreground="{DynamicResource Status.Attention}" Margin="0,1,12,0" VerticalAlignment="Top"/>
+                                                    <TextBlock FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" LineHeight="19"
+                                                               Text="First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once."/>
+                                                </DockPanel>
+                                                <DockPanel Margin="0,10,0,0">
+                                                    <TextBlock DockPanel.Dock="Left" Text="&#xE946;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16" Foreground="{DynamicResource Text.Secondary}" Margin="0,1,12,0" VerticalAlignment="Top"/>
+                                                    <TextBlock FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" LineHeight="17"
+                                                               Text="F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch."/>
+                                                </DockPanel>
+                                            </StackPanel>
+                                        </Border>
                                         <!-- Meta row: the version, then the links (out to the web ↗, or to the runner's own page →) -->
                                         <WrapPanel Margin="0,2,0,0">
                                         <TextBlock x:Name="VersionText"

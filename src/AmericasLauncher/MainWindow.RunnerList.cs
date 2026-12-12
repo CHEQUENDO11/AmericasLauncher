@@ -389,6 +389,7 @@ public partial class MainWindow
         {
             RuntimeButton.Visibility = Visibility.Collapsed;
             MiniXsCardRows.Visibility = Visibility.Collapsed;
+            MiniXsNotesCard.Visibility = Visibility.Collapsed;
             MiniXsConsoleSwitch.Visibility = Visibility.Collapsed;
         }
         if (running) SetStatus("Running...", ThemeBrushes.Get("Accent.Light"));

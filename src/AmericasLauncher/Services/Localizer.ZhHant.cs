@@ -1300,6 +1300,18 @@ The mods folder inside the Gimzzy folder. The launcher does not create it. The f
 Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy 尚不載入模組。此資料夾中的檔案不會生效。
 Pipeline / shared cache for Vodka ||| Vodka 的管線 / 共用快取
 Interface size ||| 介面大小
+# Play time
+Play time ||| 遊戲時數
+No play time yet. It is counted from Play until the game closes. ||| 還沒有遊戲時數。從按下開始遊戲到遊戲關閉期間計時。
+{n0} h {n1} min ||| {n0} 小時 {n1} 分鐘
+{n0} h ||| {n0} 小時
+{n0} min ||| {n0} 分鐘
+less than a minute ||| 不到一分鐘
+Played: {0} ||| 已玩：{0}
+In all: {0} ||| 總計：{0}
+Running now ||| 正在執行
+Last played {0} ||| 上次遊玩 {0}
+Played {0} this time, {1} in all. ||| 本次遊玩 {0}，總計 {1}。
 # Start from a shortcut (--play)
 Quick Play is not set up yet. Set it up on Home first. ||| 尚未設定快速遊戲。請先在首頁設定。
 {0} is not installed. Install it on the Larp Based page first. ||| {0} 尚未安裝。請先在 Larp Based 頁面安裝。

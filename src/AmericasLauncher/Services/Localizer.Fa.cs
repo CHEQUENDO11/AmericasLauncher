@@ -1310,6 +1310,18 @@ Runtime ||| Runtime
 The commit of the latest GitHub release (recommended). ||| کامیت آخرین نسخهٔ GitHub (پیشنهادی).
 Vodka (Inside of Launch page) ||| Vodka (داخل صفحهٔ اجرا)
 Vodka Save folder ||| پوشهٔ ذخیرهٔ Vodka
+# Play time
+Play time ||| زمان بازی
+No play time yet. It is counted from Play until the game closes. ||| هنوز زمان بازی ثبت نشده است. از زدن اجرا تا بسته شدن بازی شمرده می‌شود.
+{n0} h {n1} min ||| {n0} ساعت {n1} دقیقه
+{n0} h ||| {n0} ساعت
+{n0} min ||| {n0} دقیقه
+less than a minute ||| کمتر از یک دقیقه
+Played: {0} ||| بازی شده: {0}
+In all: {0} ||| در مجموع: {0}
+Running now ||| در حال اجرا
+Last played {0} ||| آخرین بازی {0}
+Played {0} this time, {1} in all. ||| این بار {0} بازی کردید، در مجموع {1}.
 # Start from a shortcut (--play)
 Quick Play is not set up yet. Set it up on Home first. ||| اجرای سریع هنوز تنظیم نشده است. اول آن را در خانه تنظیم کنید.
 {0} is not installed. Install it on the Larp Based page first. ||| {0} نصب نیست. اول آن را در صفحهٔ Larp Based نصب کنید.

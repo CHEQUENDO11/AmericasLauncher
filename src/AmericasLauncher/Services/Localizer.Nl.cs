@@ -1220,6 +1220,18 @@ The mods folder inside the Gimzzy folder. The launcher does not create it. The f
 Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy laadt nog geen mods. Bestanden in deze map hebben geen effect.
 Pipeline / shared cache for Vodka ||| Pipeline- / gedeelde cache voor Vodka
 Interface size ||| Interfacegrootte
+# Play time
+Play time ||| Speeltijd
+No play time yet. It is counted from Play until the game closes. ||| Nog geen speeltijd. Die wordt geteld vanaf Spelen tot het spel sluit.
+{n0} h {n1} min ||| {n0} u {n1} min
+{n0} h ||| {n0} u
+{n0} min ||| {n0} min
+less than a minute ||| minder dan een minuut
+Played: {0} ||| Gespeeld: {0}
+In all: {0} ||| In totaal: {0}
+Running now ||| Draait nu
+Last played {0} ||| Laatst gespeeld {0}
+Played {0} this time, {1} in all. ||| Deze keer {0} gespeeld, {1} in totaal.
 # Start from a shortcut (--play)
 Quick Play is not set up yet. Set it up on Home first. ||| Quick Play is nog niet ingesteld. Stel het eerst in op Home.
 {0} is not installed. Install it on the Larp Based page first. ||| {0} is niet geïnstalleerd. Installeer het eerst op de pagina Larp Based.

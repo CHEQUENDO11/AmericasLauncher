@@ -243,6 +243,7 @@ public partial class MainWindow
         {
             SetBusy(false);
             ApplyActionButtons(profile);
+            UpdateCnfCards();
         }
     }
 

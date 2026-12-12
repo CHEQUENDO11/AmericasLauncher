@@ -2776,6 +2776,7 @@ public partial class MainWindow : Window
         {
             SetBusy(false);
             if (RunnerService.IsChannelRunner(profile)) ApplyActionButtons(profile);   // Build turns grey again once built
+            UpdateCnfCards();   // the green tick on the Vodka card follows the build at once
         }
     }
 

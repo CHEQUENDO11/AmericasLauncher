@@ -1,0 +1,131 @@
+[
+  {
+    "runner": "larpcity",
+    "files": [
+      {
+        "path": "amd_fidelityfx_dx12.dll",
+        "sha256": "E2191D3C0828BE45EB8AFFD4E3EC0378F2293ADC345B772A7170EDCF3B021ECB"
+      },
+      {
+        "path": "amd_fidelityfx_framegeneration_dx12.dll",
+        "sha256": "E6843252F58B0341A0D80F6A20BC0D840643EE95BC48C22CAC08745344577BB6"
+      },
+      {
+        "path": "amd_fidelityfx_framegeneration_vk.dll",
+        "sha256": "D002DABFF8C5E71EAA715FC99438CD4DC81230262A7897B16BC402EFEC3498B4"
+      },
+      {
+        "path": "amd_fidelityfx_upscaler_dx12.dll",
+        "sha256": "AAD4FCCCCB29084A655F9A4F9F613BD22C8C03FB4A0F8840148CC6543B4CCACE"
+      },
+      {
+        "path": "amd_fidelityfx_upscaler_vk.dll",
+        "sha256": "4A7E895AF6E0B615D40A84D59EB8C2B1054AD91CDD0C739567940270D51BDAB7"
+      },
+      {
+        "path": "amd_fidelityfx_vk.dll",
+        "sha256": "38A56A01FB3565C0757D9F5C1E4E69DE4B65E5F2E5769B323B200DC1F142BAB9"
+      },
+      {
+        "path": "libxell.dll",
+        "sha256": "D2030DCD694FDA8F2EC7E044B13E6DB8F0B56D4BA9113A5EFAD334E3F3DED8C7"
+      },
+      {
+        "path": "libxess.dll",
+        "sha256": "251659DD84A3E84DE67C886A4186E01F3ECA49B00641906FE38BB6B807E5D5B7"
+      },
+      {
+        "path": "libxess_dx11.dll",
+        "sha256": "C7CFE86F0C9D94E4FB3696D3CD5035E2BBB6A8B1B0572F8B7395A4CDFD0C625E"
+      },
+      {
+        "path": "libxess_fg.dll",
+        "sha256": "EC5E0C65E075570C6EDE72618BB666D0BE0C2E10B2EA9762C0FE8CB8E375AB27"
+      },
+      {
+        "path": "D3D12\\D3D12Core.dll",
+        "sha256": "70A6D47D335B4A15180544C01A35B84474522A369DC582D85FE057313A3AEAA0"
+      },
+      {
+        "path": "D3D12\\d3d12SDKLayers.dll",
+        "sha256": "3140822F550003D322B0A0681E0C40AF7364C561296A1D7EEB96B3258C9CD32D"
+      },
+      {
+        "path": "dlss\\NvLowLatencyVk.dll",
+        "sha256": "2A77DC3E1C724B7EEA5755BE0AE7423752E79A2459FAE72181A9F00E3507E5D6"
+      },
+      {
+        "path": "dlss\\nvngx_deepdvc.dll",
+        "sha256": "306556A9E64B90E9F94A6645C9425980A74A6EE47AE895BC10E3937EDFA77419"
+      },
+      {
+        "path": "dlss\\nvngx_dlss.dll",
+        "sha256": "D00B5B0AB29C3CA101B70C3A5ECB3A01B7EF33766A3383A28A18623083E6123E"
+      },
+      {
+        "path": "dlss\\nvngx_dlssd.dll",
+        "sha256": "B49435AE346F227FEAFE7BBE937D88277EA0EE7323975EC06488F377FDB46CEE"
+      },
+      {
+        "path": "dlss\\nvngx_dlssg.dll",
+        "sha256": "8D59D49B36410DD6B62FEF2503A5871D347415BD85D943FA0848563A95DD50C7"
+      },
+      {
+        "path": "dlss\\sl.common.dll",
+        "sha256": "38EEA3B4209AFC455636EA372B5933D65FCC13BECEC6C84D101DCFC4D8648F75"
+      },
+      {
+        "path": "dlss\\sl.deepdvc.dll",
+        "sha256": "2D493DCCFEFDC0580DEB85AFC65E70AE36ADF77C6DD3C745C60623D9B8AC54F9"
+      },
+      {
+        "path": "dlss\\sl.directsr.dll",
+        "sha256": "E3BBAF3E5EB906A63B3F00413C2D1C4C585AB3A2EE1946FCFA9EE2D804001C8E"
+      },
+      {
+        "path": "dlss\\sl.dlss.dll",
+        "sha256": "18871EEA87C90345DA97D8109FAA81EA7D5840E8D99B51B55B0E46CFA177F84E"
+      },
+      {
+        "path": "dlss\\sl.dlss_d.dll",
+        "sha256": "8DFF36FD063094EB1F659E8D4DCD52C7423859A9C4A3DF3796084C48412D60AC"
+      },
+      {
+        "path": "dlss\\sl.dlss_g.dll",
+        "sha256": "3ED9538DF724993BEA8A050195A6A78B9C8C8A566D5B05ADE477AAB3C390E90F"
+      },
+      {
+        "path": "dlss\\sl.interposer.dll",
+        "sha256": "B1D7395AEBD7B9722841D64DCF7433680020B6A8E421F851C16D5BA0C2182EDF"
+      },
+      {
+        "path": "dlss\\sl.nis.dll",
+        "sha256": "F9F3873C00E2737B22DF1BF7605D4FDC7978DBF2955DF4E152C5B52AADA13B79"
+      },
+      {
+        "path": "dlss\\sl.nvperf.dll",
+        "sha256": "DC5A820B97943C4D697A9DDEC59B0DCDE86ECADC093B401CF55980F7F89BE43B"
+      },
+      {
+        "path": "dlss\\sl.pcl.dll",
+        "sha256": "5698C38E722318681F215C9FE68E45B9BEDD51378ACC699D8EEE26E961E57770"
+      },
+      {
+        "path": "dlss\\sl.reflex.dll",
+        "sha256": "443577E869352436FF7EC8F4D9C90418D3E95368436CE219261E0F4F07A38122"
+      },
+      {
+        "path": "fsr\\amd_fidelityfx_framegeneration_dx12.dll",
+        "sha256": "E6843252F58B0341A0D80F6A20BC0D840643EE95BC48C22CAC08745344577BB6"
+      },
+      {
+        "path": "fsr\\amd_fidelityfx_loader_dx12.dll",
+        "sha256": "E2191D3C0828BE45EB8AFFD4E3EC0378F2293ADC345B772A7170EDCF3B021ECB"
+      },
+      {
+        "path": "fsr\\amd_fidelityfx_upscaler_dx12.dll",
+        "sha256": "AAD4FCCCCB29084A655F9A4F9F613BD22C8C03FB4A0F8840148CC6543B4CCACE"
+      }
+    ]
+  }
+]

@@ -24,6 +24,8 @@
     </Content>
     <!-- A built-in copy of the runner list: used (and written back to Data) when Data\runners.json is missing or broken. -->
     <EmbeddedResource Include="Data\runners.json" LogicalName="Data/runners.json" />
+    <!-- The runtime file list and SHA-256 of each runner (Runtime page). -->
+    <EmbeddedResource Include="Data\runtimes.json" LogicalName="Data/runtimes.json" />
     <!-- Every release note is shown in Home > Release Notes. -->
     <EmbeddedResource Include="..\..\release-notes\v*.md" LogicalName="relnotes/%(Filename)%(Extension)" />
     <!-- Optional cover art (assets\covers\README.md): shown behind the runners instead of the game's splash. -->

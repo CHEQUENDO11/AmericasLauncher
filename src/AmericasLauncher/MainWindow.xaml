@@ -557,14 +557,14 @@
                                 </Border>
                             </DockPanel>
                         </RadioButton>
-                        <!-- Coming soon: not clickable yet -->
-                        <RadioButton x:Name="RuntimeNavButton" GroupName="Nav" IsEnabled="False" Focusable="False"
-                                     Style="{StaticResource NavRadioStyle}" HorizontalContentAlignment="Stretch" ToolTip="Coming soon">
+                        <RadioButton x:Name="RuntimeNavButton" GroupName="Nav"
+                                     Style="{StaticResource NavRadioStyle}" HorizontalContentAlignment="Stretch"
+                                     Checked="Nav_Checked">
                             <DockPanel>
                                 <TextBlock Style="{StaticResource NavIcon}" Text="&#xE70F;"/>
                                 <TextBlock Text="Runtime" VerticalAlignment="Center"/>
-                                <Border Background="{DynamicResource Surface.Elevated}" CornerRadius="4" Padding="6,1" Margin="8,0,4,0" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                    <TextBlock Text="Soon" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Muted}"/>
+                                <Border Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,4,0" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
                                 </Border>
                             </DockPanel>
                         </RadioButton>
@@ -2692,6 +2692,13 @@
                 </ScrollViewer>
 
 <!-- VIEW: MODS (Darner & Victory Based Runners in one page) -->
+                <ScrollViewer x:Name="RuntimeView" Visibility="Collapsed" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,0,0,16">
+                        <TextBlock Text="Runtime" Style="{StaticResource PageTitle}" Margin="0,0,0,24"/>
+                        <!-- One expander per runner (built in MainWindow.Runtime.cs) -->
+                        <StackPanel x:Name="RuntimePanel"/>
+                    </StackPanel>
+                </ScrollViewer>
                 <ScrollViewer x:Name="FoldersView" Visibility="Collapsed" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="0,0,0,16">
                         <Grid Margin="0,0,0,24">

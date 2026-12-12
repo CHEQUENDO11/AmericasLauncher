@@ -350,7 +350,11 @@ public partial class MainWindow
     private void SetVodkaOnCnf(bool on)
     {
         if (CnfVodkaHost == null || CnfDetailScroll == null || LaunchView == null || LaunchDetailPanel == null) return;
-        if (on == _vodkaOnCnf) return;
+        if (on == _vodkaOnCnf)
+        {
+            if (on && Selected is { } current) RefreshStatus(current);
+            return;
+        }
         _vodkaOnCnf = on;
         if (on)
         {
@@ -373,6 +377,7 @@ public partial class MainWindow
         if (on) _cnfExpanded = false;
         RebuildLaunchList(on ? "vodka" : null);
         UpdateCnfCards();
+        if (on && Selected is { } sel) RefreshStatus(sel);
     }
 
     private void CnfCardCommunity_Click(object sender, RoutedEventArgs e)

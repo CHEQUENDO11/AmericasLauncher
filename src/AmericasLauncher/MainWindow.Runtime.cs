@@ -143,9 +143,20 @@ public partial class MainWindow
                     install.Click += async (_, _) =>
                     {
                         install.IsEnabled = false;
-                        var ok = await InstallRuntimeComponentAsync(runner, component, msg => { status.Text = msg; status.Visibility = Visibility.Visible; });
-                        if (ok) await RefreshRuntimePageAsync();
-                        else install.IsEnabled = true;
+                        try
+                        {
+                            var ok = await InstallRuntimeComponentAsync(runner, component, msg => { status.Text = msg; status.Visibility = Visibility.Visible; });
+                            if (ok) await RefreshRuntimePageAsync();
+                            else install.IsEnabled = true;
+                        }
+                        catch (Exception ex)
+                        {
+                            // Logged and shown here, so a failed install never takes the launcher down silently.
+                            LogRuntimeError(runner.Id, component, ex);
+                            status.Text = "Install failed: " + ex.Message + "  (details in runtime.log)";
+                            status.Visibility = Visibility.Visible;
+                            install.IsEnabled = true;
+                        }
                     };
                     Grid.SetColumn(install, 2);
                     line.Children.Add(install);
@@ -219,6 +230,18 @@ public partial class MainWindow
     }
 
     private string? _runtimeNotice;
+
+    private static void LogRuntimeError(string runnerId, string component, Exception ex)
+    {
+        try
+        {
+            var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AmericasLauncher");
+            Directory.CreateDirectory(dir);
+            File.AppendAllText(Path.Combine(dir, "runtime.log"),
+                $"{DateTime.Now} install {runnerId}/{component}{Environment.NewLine}{ex}{Environment.NewLine}{Environment.NewLine}");
+        }
+        catch { /* logging must never crash the app */ }
+    }
 
     // Vodka sits in _launchProfiles when it is not in the runner list (same fallback as MainWindow.CNF.cs).
     private RunnerProfile? RuntimeVodkaProfile() =>

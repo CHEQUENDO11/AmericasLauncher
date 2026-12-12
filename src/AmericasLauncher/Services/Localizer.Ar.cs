@@ -1524,5 +1524,24 @@ Install Stable ||| تثبيت الإصدار المستقر
 Install Experimental ||| تثبيت الإصدار التجريبي
 The commit of the latest GitHub release (recommended). ||| الالتزام الخاص بأحدث إصدار على GitHub (موصى به).
 The latest commit of the development branch. May be unstable. ||| أحدث التزام في فرع التطوير. قد يكون غير مستقر.
+# Launcher 3.0 (Vodka, Gimzzy, Larp Based, interface size)
+Open Vodka's GitHub page in your browser. ||| افتح صفحة Vodka على GitHub في المتصفح.
+Select Version ||| اختيار الإصدار
+Pick any GitHub release, pre-releases included. Its commit is downloaded and built. ||| اختر أي إصدار على GitHub، بما فيها الإصدارات التجريبية. يُنزَّل الكومِت الخاص به ويُبنى.
+Checks whether a newer release or commit is available. ||| يتحقق مما إذا كان هناك إصدار أو كومِت أحدث.
+New source is downloaded. Build it to get vodka.exe. ||| تم تنزيل كود جديد. ابنِه للحصول على vodka.exe.
+First launch only: Vodka compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| عند التشغيل الأول فقط: يبني Vodka الشيدرات — قد يستغرق ذلك عشرات الدقائق (نحو 30–40 دقيقة على كرت بذاكرة 16 GB)؛ التحميل بطيء، فلا تغلقه. إذا بقيت الشاشة رمادية أو متوقفة بعد البناء، فاضغط Enter مرة واحدة في نافذة اللعبة.
+Larpcity in Larp Based ||| Larpcity في Larp Based
+Original CNF in Larp Based ||| CNF الأصلي في Larp Based
+Larp-AMD in Larp Based ||| Larp-AMD في Larp Based
+Built from source (Stable or Select Version) ||| مبني من الكود (المستقر أو اختيار الإصدار)
+Gimzzy - Based Larp-CNF Runner ||| Gimzzy - مشغّل Larp-CNF مبني على Larp
+Vodka Mods Folder ||| مجلد مودات Vodka
+The mods folder inside the Vodka folder (%LOCALAPPDATA%\larp\mods by default). Vodka loads every .dll and .asi in it at the next start. It also loads the mods in the mods folder beside vodka.exe, which is not shown here. The folder cannot be changed here. ||| مجلد المودات داخل مجلد Vodka (افتراضيًا ‎%LOCALAPPDATA%\larp\mods‎). يحمّل Vodka كل ملفات ‎.dll و‎.asi فيه عند التشغيل التالي. ويحمّل أيضًا المودات في مجلد mods بجانب vodka.exe، وهو غير معروض هنا. لا يمكن تغيير المجلد من هنا.
+Gimzzy Mods Folder ||| مجلد مودات Gimzzy
+The mods folder inside the Gimzzy folder. The launcher does not create it. The folder cannot be changed here. ||| مجلد المودات داخل مجلد Gimzzy. لا ينشئه اللانشر. لا يمكن تغيير المجلد من هنا.
+Gimzzy does not load mods yet. Files in this folder have no effect. ||| لا يحمّل Gimzzy المودات بعد. الملفات في هذا المجلد ليس لها أي تأثير.
+Pipeline / shared cache for Vodka ||| كاش البايبلاين / الكاش المشترك لـ Vodka
+Interface size ||| حجم الواجهة
 """;
 }

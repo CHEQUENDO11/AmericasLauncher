@@ -1195,10 +1195,6 @@ Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID 
 The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| پوشهٔ مادها داخل پوشهٔ CNF-Larp. اگر نباشد لانچر آن را می‌سازد. پوشه را اینجا نمی‌توان تغییر داد.
 Export/Import ▾ ||| برون‌بری / درون‌ریزی ▾
 Export a save from this PC into a local zip, or import one back. ||| یک ذخیرهٔ بازی را از این رایانه به یک فایل ZIP محلی صادر کنید یا دوباره از یک فایل ZIP وارد کنید.
-  by ReTerryDavis |||   توسط ReTerryDavis
-  by TrustNo1-Coder |||   توسط TrustNo1-Coder
-  by readmet3xt-lab |||   توسط readmet3xt-lab
-  by recklessfish |||   توسط recklessfish
 %LocalAppData%\darner\cache ||| %LocalAppData%\darner\cache
 Add local folder ||| افزودن پوشه محلی
 CNF-Larp was copied to  ||| CNF-Larp در این مسیر کپی شد: 
@@ -1225,7 +1221,6 @@ Could not read the World Smith Trainer VI release page:  ||| خواندن صفح
 Could not read the World Smith Trainer VI releases:  ||| خواندن نسخه‌های World Smith Trainer VI ممکن نشد: 
 Could not rename the folder to CNF-Larp:  ||| تغییر نام پوشه به CNF-Larp ممکن نشد: 
 Could not start darner.exe:  ||| اجرای darner.exe ممکن نشد: 
-Data is fetched live from  ||| داده‌ها به‌صورت زنده از این مسیر دریافت می‌شوند: 
 Delete everything in the mods folder of  ||| حذف همه موارد پوشه mods این مسیر: 
 Delete worldsmith.dll from:  ||| حذف worldsmith.dll از: 
 Failed to delete Darner cache:  ||| حذف کش Darner ممکن نشد: 
@@ -1253,7 +1248,6 @@ The folder must be named \ ||| نام پوشه باید \ باشد
 This deletes darner.exe and the whole folder  ||| این کار darner.exe و کل پوشه را حذف می‌کند: 
 This deletes victory.exe and the whole folder  ||| این کار victory.exe و کل پوشه را حذف می‌کند: 
 This folder does not look like CNF-Larp. Pick the folder that contains bin\\larp.exe, series-s.cmd or series-x.cmd. ||| این پوشه شبیه CNF-Larp نیست. پوشه‌ای را انتخاب کنید که bin\\larp.exe، series-s.cmd یا series-x.cmd در آن است.
-Top 10 of The race, from  ||| ۱۰ برتر مسابقه، از 
 Wait until the CNF runner has finished, then delete it. ||| صبر کنید تا ران‌نر CNF کارش تمام شود، سپس آن را حذف کنید.
 Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| ذخیره فعلی شما در پوشه پشتیبانی به نام saves.old، کنار پوشه saves نگه داشته شد، برای: 
 Your own extra arguments and environment variables for each runner. ||| آرگومان‌ها و متغیرهای محیطی اضافی خودتان برای هر ران‌نر.
@@ -1279,5 +1273,42 @@ UI design by ||| طراحی رابط کاربری توسط
 Open its page: settings, updates and the log. ||| صفحهٔ آن را باز می‌کند: تنظیمات، به‌روزرسانی‌ها و گزارش.
 Game Settings ||| تنظیمات بازی
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| نسخه کنسولی که اینجا انتخاب می‌کنید ذخیره می‌شود و اجراهای بعدی مستقیماً همان کنسول را راه‌اندازی می‌کنند. بعداً می‌توانید این گزینه را از تنظیمات بالا سمت راست Quick Play تغییر دهید.
+# Launcher 3.0 (Vodka, Gimzzy, Larp Based, interface size)
+Open Vodka's GitHub page in your browser. ||| صفحهٔ GitHub مربوط به Vodka را در مرورگر باز می‌کند.
+Select Version ||| انتخاب نسخه
+Pick any GitHub release, pre-releases included. Its commit is downloaded and built. ||| هر نسخه‌ای از GitHub، از جمله پیش‌نسخه‌ها، را انتخاب کنید. کامیت آن دریافت و ساخته می‌شود.
+Checks whether a newer release or commit is available. ||| بررسی می‌کند که نسخه یا کامیت جدیدتری هست یا نه.
+New source is downloaded. Build it to get vodka.exe. ||| کد جدید دریافت شد. آن را بسازید تا vodka.exe به دست آید.
+First launch only: Vodka compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| فقط در اجرای اول: Vodka شیدرها را کامپایل می‌کند — این کار ممکن است ده‌ها دقیقه طول بکشد (حدود ۳۰ تا ۴۰ دقیقه روی کارت ۱۶ گیگابایتی)؛ بارگذاری کند است، آن را نبندید. اگر بعد از کامپایل صفحه خاکستری یا بی‌حرکت ماند، یک بار در پنجرهٔ بازی Enter را بزنید.
+Larpcity in Larp Based ||| Larpcity در Larp Based
+Original CNF in Larp Based ||| CNF اصلی در Larp Based
+Larp-AMD in Larp Based ||| Larp-AMD در Larp Based
+Built from source (Stable or Select Version) ||| ساخته‌شده از کد (پایدار یا نسخهٔ انتخابی)
+Gimzzy - Based Larp-CNF Runner ||| Gimzzy - رانر Larp-CNF مبتنی بر Larp
+Vodka Mods Folder ||| پوشهٔ مادهای Vodka
+The mods folder inside the Vodka folder (%LOCALAPPDATA%\larp\mods by default). Vodka loads every .dll and .asi in it at the next start. It also loads the mods in the mods folder beside vodka.exe, which is not shown here. The folder cannot be changed here. ||| پوشهٔ مادها داخل پوشهٔ Vodka (به‌طور پیش‌فرض ‎%LOCALAPPDATA%\larp\mods‎). Vodka در اجرای بعدی همهٔ فایل‌های ‎.dll و ‎.asi داخل آن را بارگذاری می‌کند. مادهای پوشهٔ mods کنار vodka.exe را هم بارگذاری می‌کند که اینجا نشان داده نمی‌شود. پوشه را اینجا نمی‌توان تغییر داد.
+Gimzzy Mods Folder ||| پوشهٔ مادهای Gimzzy
+The mods folder inside the Gimzzy folder. The launcher does not create it. The folder cannot be changed here. ||| پوشهٔ مادها داخل پوشهٔ Gimzzy. لانچر آن را نمی‌سازد. پوشه را اینجا نمی‌توان تغییر داد.
+Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy هنوز مادها را بارگذاری نمی‌کند. فایل‌های این پوشه اثری ندارند.
+Pipeline / shared cache for Vodka ||| کش پایپ‌لاین / مشترک Vodka
+Interface size ||| اندازهٔ رابط کاربری
+# Catch-up for missing text
+Default (the game's saved setting) ||| پیش‌فرض (تنظیم ذخیره‌شدهٔ بازی)
+Game settings: to change the game's settings, press F10 in the game. ||| تنظیمات بازی: برای تغییر تنظیمات بازی، داخل بازی F10 را بزنید.
+Loads all DLLs in Darner's mods folder the next time the game starts. Only keep mods you trust in that folder. ||| در اجرای بعدی بازی همهٔ DLLهای پوشهٔ مادهای Darner را بارگذاری می‌کند. فقط مادهایی را که به آن‌ها اعتماد دارید در آن پوشه نگه دارید.
+Before you start the game, press Runtime and download the required files. ||| پیش از اجرای بازی، Runtime را بزنید و فایل‌های لازم را دریافت کنید.
+Coming soon ||| به‌زودی
+Download the runtime files (DLSS, Streamline, FSR, ...) next to vodka.exe. ||| فایل‌های Runtime (DLSS، Streamline، FSR، ...) را کنار vodka.exe دریافت می‌کند.
+Error fix ||| رفع خطا
+For Darner, enable mods when asked during install. You can also change Load mods under Game Settings → Other settings → Tools. Restart the game, then press F8. ||| برای Darner، هنگام نصب وقتی پرسیده شد مادها را فعال کنید. می‌توانید «بارگذاری مادها» را در تنظیمات بازی ← تنظیمات دیگر ← ابزارها هم تغییر دهید. بازی را دوباره اجرا کنید و سپس F8 را بزنید.
+Found automatically: %LOCALAPPDATA%\larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌طور خودکار پیدا می‌شود: ‎%LOCALAPPDATA%\larp\data\<TITLE_ID>\saves‎. شناسهٔ عنوان در هر رایانه فرق دارد، پس لانچر آن را برایتان پیدا می‌کند. پوشه را اینجا نمی‌توان تغییر داد.
+Install Stable ||| نصب نسخهٔ پایدار
+Larp-dilih and Gimzzy runners will be added. ||| رانرهای Larp-dilih و Gimzzy اضافه خواهند شد.
+Load mods ||| بارگذاری مادها
+Open the LarpCity error guide ||| باز کردن راهنمای خطاهای LarpCity
+Runtime ||| Runtime
+The commit of the latest GitHub release (recommended). ||| کامیت آخرین نسخهٔ GitHub (پیشنهادی).
+Vodka (Inside of Launch page) ||| Vodka (داخل صفحهٔ اجرا)
+Vodka Save folder ||| پوشهٔ ذخیرهٔ Vodka
 """;
 }

@@ -1525,5 +1525,24 @@ Install Stable ||| Встановити стабільну
 Install Experimental ||| Встановити експериментальну
 The commit of the latest GitHub release (recommended). ||| Коміт останнього релізу на GitHub (рекомендовано).
 The latest commit of the development branch. May be unstable. ||| Останній коміт гілки розробки. Може бути нестабільним.
+# Launcher 3.0 (Vodka, Gimzzy, Larp Based, interface size)
+Open Vodka's GitHub page in your browser. ||| Відкриває сторінку Vodka на GitHub у браузері.
+Select Version ||| Вибрати версію
+Pick any GitHub release, pre-releases included. Its commit is downloaded and built. ||| Виберіть будь-який реліз на GitHub, зокрема попередні. Його коміт буде завантажено й зібрано.
+Checks whether a newer release or commit is available. ||| Перевіряє, чи є новіший реліз або коміт.
+New source is downloaded. Build it to get vodka.exe. ||| Завантажено новий код. Зберіть його, щоб отримати vodka.exe.
+First launch only: Vodka compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Лише під час першого запуску: Vodka компілює шейдери — це може тривати десятки хвилин (близько 30–40 хв на карті з 16 ГБ); завантаження повільне, не закривайте. Якщо після компіляції екран залишається сірим або нічого не відбувається, натисніть один раз Enter у вікні гри.
+Larpcity in Larp Based ||| Larpcity у Larp Based
+Original CNF in Larp Based ||| Оригінальний CNF у Larp Based
+Larp-AMD in Larp Based ||| Larp-AMD у Larp Based
+Built from source (Stable or Select Version) ||| Зібрано з коду (стабільна або вибрана версія)
+Gimzzy - Based Larp-CNF Runner ||| Gimzzy - ранер Larp-CNF на основі Larp
+Vodka Mods Folder ||| Папка модів Vodka
+The mods folder inside the Vodka folder (%LOCALAPPDATA%\larp\mods by default). Vodka loads every .dll and .asi in it at the next start. It also loads the mods in the mods folder beside vodka.exe, which is not shown here. The folder cannot be changed here. ||| Папка модів у папці Vodka (типово %LOCALAPPDATA%\larp\mods). Vodka завантажує всі .dll і .asi з неї під час наступного запуску. Також завантажуються моди з папки mods поруч із vodka.exe, яку тут не показано. Папку тут змінити не можна.
+Gimzzy Mods Folder ||| Папка модів Gimzzy
+The mods folder inside the Gimzzy folder. The launcher does not create it. The folder cannot be changed here. ||| Папка модів у папці Gimzzy. Лаунчер її не створює. Папку тут змінити не можна.
+Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy поки не завантажує моди. Файли в цій папці ні на що не впливають.
+Pipeline / shared cache for Vodka ||| Спільний кеш конвеєрів для Vodka
+Interface size ||| Розмір інтерфейсу
 """;
 }

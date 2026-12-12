@@ -820,6 +820,7 @@
                                                        FontWeight="SemiBold"
                                                        Foreground="{DynamicResource Text.Heading}"
                                                        TextTrimming="CharacterEllipsis"
+                                                       ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
                                                        Text=""/>
                                         </DockPanel>
                                     </Border>

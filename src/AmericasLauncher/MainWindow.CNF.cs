@@ -379,8 +379,8 @@ public partial class MainWindow
         RebuildLaunchList(on ? "vodka" : _config.SelectedRunnerId);   // back on Launch: the card that was selected there
         // The rebuild changes the selected runner without the selection handler: the panel still has the buttons of
         // the card that was selected before (ReVIctory's options and console, a page runner's Install ...).
-        // While a game runs the primary button is Stop Game and has to stay that.
-        if (_launchCts == null) UpdateRunnerLegendAndButtons(Selected);
+        // While a game runs the primary button stays Stop Game (UpdatePageRunnerUi sees to that).
+        UpdateRunnerLegendAndButtons(Selected);
         UpdateCnfCards();
         if (on || (_launchCts == null && !Progress.IsIndeterminate)) _ = RefreshVersionAsync();   // version line and pill of the card that is shown now
     }

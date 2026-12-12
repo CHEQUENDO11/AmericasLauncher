@@ -52,14 +52,15 @@ public partial class MainWindow
             {
                 state = "black"; badge = "Not installed";
             }
-            else if (!manifest.TryGetValue(runner.Id, out var set))
+            else if (!TryRuntimeSet(runner.Id, manifest, out var set))
             {
                 state = "gray"; badge = "No list yet";
             }
             else
             {
                 var root = string.IsNullOrEmpty(runner.RootInFolder) ? folder! : Path.Combine(folder!, runner.RootInFolder);
-                result = await RuntimeCheck.VerifyAsync(set, root);
+                // Vodka: every file is checked against its SHA-256. The other runners: only that the file is there.
+                result = runner.Id == "vodka" ? await RuntimeCheck.VerifyAsync(set, root) : PresenceResult(set, root);
                 var complete = result.Components.Count(c => c.Ok == c.Total);
                 (state, badge) = complete == result.Components.Count && complete > 0 ? ("green", $"All {complete} components")
                     : complete == 0 ? ("yellow", "No runtime")
@@ -188,8 +189,7 @@ public partial class MainWindow
         if (runner.Id == "vodka")
             return await DownloadVodkaRuntimesAsync(profile, new[] { component }, show);
 
-        var set = RuntimeCheck.Manifest().GetValueOrDefault(runner.Id);
-        if (set == null) { show("No hash list for this runner."); return false; }
+        if (!TryRuntimeSet(runner.Id, RuntimeCheck.Manifest(), out var set)) { show("No runtime list for this runner."); return false; }
         var root = Path.Combine(folder, runner.RootInFolder);
 
         var stage = Path.Combine(Path.GetTempPath(), "AmericasLauncher-runtime-" + Guid.NewGuid().ToString("N"));
@@ -199,18 +199,16 @@ public partial class MainWindow
             show($"Downloading {component}...");
             if (!await DownloadVodkaRuntimesAsync(profile, new[] { component }, show, stage)) return false;
 
+            // The script verified every file it downloaded against its pinned SHA-256; they are matched here by name.
             var staged = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             foreach (var file in Directory.EnumerateFiles(stage, "*", SearchOption.AllDirectories))
-            {
-                using var fs = File.OpenRead(file);
-                staged.TryAdd(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(fs)), file);
-            }
+                staged.TryAdd(Path.GetFileName(file), file);
 
             int copied = 0;
             var noSource = new List<string>();
             foreach (var f in set.Files.Where(f => f.Component == component))
             {
-                if (!staged.TryGetValue(f.Sha256.ToUpperInvariant(), out var src)) { noSource.Add(f.Path); continue; }
+                if (!staged.TryGetValue(FileName(f.Path), out var src)) { noSource.Add(f.Path); continue; }
                 var target = Path.Combine(root, f.Path);
                 Directory.CreateDirectory(Path.GetDirectoryName(target)!);
                 File.Copy(src, target, true);
@@ -230,6 +228,30 @@ public partial class MainWindow
     }
 
     private string? _runtimeNotice;
+
+    private static string FileName(string path) => path.Replace('/', '\\').Split('\\')[^1];
+
+    /// <summary>
+    /// The runtime list of a runner. Vodka: its own manifest. The other runners share the bin layout of the Larpcity
+    /// list, and only the files Vodka's runtime script downloads (matched by file name) are required.
+    /// </summary>
+    private static bool TryRuntimeSet(string runnerId, Dictionary<string, RuntimeCheck.RuntimeSet> manifest, out RuntimeCheck.RuntimeSet set)
+    {
+        if (runnerId == "vodka") return manifest.TryGetValue("vodka", out set!);
+        set = null!;
+        if (!manifest.TryGetValue("larpcity", out var layout) || !manifest.TryGetValue("vodka", out var vodka)) return false;
+        var scriptNames = new HashSet<string>(vodka.Files.Select(f => FileName(f.Path)), StringComparer.OrdinalIgnoreCase);
+        var files = layout.Files
+            .Where(f => !f.Path.Contains("development", StringComparison.OrdinalIgnoreCase) && scriptNames.Contains(FileName(f.Path)))
+            .ToList();
+        set = new RuntimeCheck.RuntimeSet(runnerId, files);
+        return true;
+    }
+
+    private static RuntimeCheck.RuntimeResult PresenceResult(RuntimeCheck.RuntimeSet set, string root) =>
+        new(set.Files.GroupBy(f => f.Component)
+            .Select(g => new RuntimeCheck.ComponentResult(g.Key, g.Count(f => File.Exists(Path.Combine(root, f.Path))), g.Count()))
+            .ToList());
 
     private static void LogRuntimeError(string runnerId, string component, Exception ex)
     {

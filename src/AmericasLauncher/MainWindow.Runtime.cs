@@ -12,9 +12,9 @@ using AmericasLauncher.Services;
 namespace AmericasLauncher;
 
 /// <summary>
-/// The Runtime page: one expander per runner. The dot says how much of the runner's runtime is downloaded:
-/// black = runner not downloaded, yellow = none of its runtime files, half yellow / half green = some,
-/// green = all of them (each file matched by its SHA-256). Folders come from the Folders page.
+/// The Runtime page, laid out like the Folders page: one row per runner with a status dot, its name, a badge and
+/// the folder. The dot and badge say how much of the runner's runtime is downloaded (each file matched by SHA-256):
+/// black = not installed, yellow = none of the runtime files, half yellow / half green = some, green = all.
 /// </summary>
 public partial class MainWindow
 {
@@ -35,98 +35,109 @@ public partial class MainWindow
         var manifest = RuntimeCheck.Manifest();
         RuntimePanel.Children.Clear();
 
-        foreach (var runner in RuntimeRunners())
+        var runners = RuntimeRunners();
+        for (int i = 0; i < runners.Count; i++)
         {
+            var runner = runners[i];
             var folder = runner.Folder();
             bool installed = folder != null && File.Exists(Path.Combine(folder, runner.InstalledFile));
+            bool exists = !string.IsNullOrWhiteSpace(folder) && Directory.Exists(folder);
 
-            var status = new TextBlock { FontSize = 13, Foreground = Themed("Text.Muted"), Text = "Checking..." };
-            var dotHost = new Grid { Width = 14, Height = 14, Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center };
-            var header = new StackPanel { Orientation = Orientation.Horizontal };
-            header.Children.Add(dotHost);
-            header.Children.Add(new TextBlock { Text = runner.Name, FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = Themed("Text.Heading"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 14, 0) });
-            header.Children.Add(status);
-
-            var body = new StackPanel { Margin = new Thickness(24, 8, 0, 8) };
-            var expander = new Expander { Header = header, Margin = new Thickness(0, 0, 0, 10), Foreground = Themed("Text.Body") };
-            expander.Content = body;
-            RuntimePanel.Children.Add(expander);
-
+            string state, badge;
+            string tip = "";
             if (!installed)
             {
-                SetRuntimeDot(dotHost, "black");
-                status.Text = "Runner not downloaded";
-                body.Children.Add(new TextBlock { Text = "Download the runner first (Folders / Install).", Foreground = Themed("Text.Muted"), TextWrapping = TextWrapping.Wrap });
-                continue;
+                state = "black"; badge = "Not installed";
             }
-
-            if (runner.Id == "vodka")
+            else if (runner.Id == "vodka")
             {
                 // Vodka's files are checked by their markers only; its SHA-256 list is in its own repository script.
-                var present = folder != null ? VodkaRuntimes.Where(r => File.Exists(Path.Combine(folder, r.Marker))).Select(r => r.Label).ToList() : new List<string>();
-                ShowRuntimeResult(dotHost, status, body, present.Count, VodkaRuntimes.Length,
-                    VodkaRuntimes.Where(r => folder == null || !File.Exists(Path.Combine(folder, r.Marker))).Select(r => r.Label).ToList());
-                continue;
+                var missing = VodkaRuntimes.Where(r => folder == null || !File.Exists(Path.Combine(folder, r.Marker))).Select(r => r.Label).ToList();
+                (state, badge) = Summarize(VodkaRuntimes.Length - missing.Count, VodkaRuntimes.Length);
+                tip = string.Join("\n", missing.Select(m => "Missing: " + m));
             }
-
-            if (!manifest.TryGetValue(runner.Id, out var set))
+            else if (!manifest.TryGetValue(runner.Id, out var set))
             {
-                SetRuntimeDot(dotHost, "gray");
-                status.Text = "No runtime list yet";
-                continue;
+                state = "gray"; badge = "No list yet";
+            }
+            else
+            {
+                // The runtime files are in the runner's bin folder; the paths in the manifest are relative to it.
+                var result = await RuntimeCheck.VerifyAsync(set, Path.Combine(folder!, "bin"));
+                (state, badge) = Summarize(result.Ok, result.Total);
+                tip = string.Join("\n", result.Missing.Select(m => "Missing: " + m));
             }
 
-            // The runtime files are in the runner's bin folder; the paths in the manifest are relative to it.
-            var result = await RuntimeCheck.VerifyAsync(set, Path.Combine(folder!, "bin"));
-            ShowRuntimeResult(dotHost, status, body, result.Ok, result.Total, result.Missing);
+            RuntimePanel.Children.Add(RuntimeRow(runner.Name, folder, exists, state, badge, tip));
+            if (i < runners.Count - 1)
+                RuntimePanel.Children.Add(new Border { Height = 1, Background = ThemeBrushes.Get("Surface.Elevated"), Margin = new Thickness(18, 0, 18, 0) });
         }
     }
 
-    private void ShowRuntimeResult(Grid dotHost, TextBlock status, StackPanel body, int ok, int total, List<string> missing)
+    private static (string State, string Badge) Summarize(int ok, int total)
     {
-        if (total > 0 && ok == total)
-        {
-            SetRuntimeDot(dotHost, "green");
-            status.Text = $"All {total} runtime files downloaded";
-        }
-        else if (ok == 0)
-        {
-            SetRuntimeDot(dotHost, "yellow");
-            status.Text = "No runtime file downloaded";
-        }
+        if (total > 0 && ok == total) return ("green", $"All {total} files");
+        if (ok == 0) return ("yellow", "No runtime");
+        return ("half", $"{ok} of {total} files");
+    }
+
+    private UIElement RuntimeRow(string name, string? folder, bool exists, string state, string badge, string tip)
+    {
+        var grid = new Grid { Margin = new Thickness(18, 14, 18, 14), ToolTip = string.IsNullOrEmpty(tip) ? null : tip };
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+        var dotHost = new Grid { Width = 10, Height = 10, Margin = new Thickness(0, 6, 14, 0), VerticalAlignment = VerticalAlignment.Top };
+        SetRuntimeDot(dotHost, state);
+        grid.Children.Add(dotHost);
+
+        var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+        var head = new StackPanel { Orientation = Orientation.Horizontal };
+        head.Children.Add(new TextBlock { Text = name, FontSize = 14, FontWeight = FontWeights.SemiBold, Foreground = ThemeBrushes.Get("Text.Heading") });
+        text.Children.Add(head);
+        if (!exists || folder == null)
+            text.Children.Add(new TextBlock { Text = "Folder not found", FontSize = 12, Foreground = ThemeBrushes.Get("Status.Attention"), Margin = new Thickness(0, 4, 0, 0) });
         else
+            text.Children.Add(new TextBlock { Text = folder, FontSize = 12, FontFamily = new FontFamily("Consolas"), Foreground = ThemeBrushes.Get("Text.Muted"), Margin = new Thickness(0, 4, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis });
+        Grid.SetColumn(text, 1);
+        grid.Children.Add(text);
+
+        var pill = new Border
         {
-            SetRuntimeDot(dotHost, "half");
-            status.Text = $"{ok} of {total} runtime files downloaded";
-        }
-        foreach (var file in missing)
-            body.Children.Add(new TextBlock { Text = "Missing: " + file, Foreground = Themed("Text.Muted"), FontSize = 12.5, TextWrapping = TextWrapping.Wrap });
+            Background = ThemeBrushes.Get("Surface.Elevated"),
+            CornerRadius = new CornerRadius(6),
+            Padding = new Thickness(8, 2, 8, 3),
+            Margin = new Thickness(14, 0, 0, 0),
+            VerticalAlignment = VerticalAlignment.Center,
+            Child = new TextBlock { Text = badge, FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = ThemeBrushes.Get("Text.Secondary") },
+        };
+        Grid.SetColumn(pill, 2);
+        grid.Children.Add(pill);
+        return grid;
     }
 
     private void SetRuntimeDot(Grid host, string state)
     {
         host.Children.Clear();
-        switch (state)
+        if (state == "half")
         {
-            case "half":
-                host.Children.Add(new System.Windows.Shapes.Ellipse { Width = 14, Height = 14, Fill = Themed("Status.Warning"), Clip = new RectangleGeometry(new Rect(0, 0, 7, 14)) });
-                host.Children.Add(new System.Windows.Shapes.Ellipse { Width = 14, Height = 14, Fill = Themed("Status.Success"), Clip = new RectangleGeometry(new Rect(7, 0, 7, 14)) });
-                break;
-            default:
-                host.Children.Add(new System.Windows.Shapes.Ellipse
-                {
-                    Width = 14, Height = 14,
-                    Fill = state switch
-                    {
-                        "black" => Brushes.Black,
-                        "yellow" => Themed("Status.Warning"),
-                        "green" => Themed("Status.Success"),
-                        _ => Themed("Text.Muted"),
-                    },
-                    Stroke = state == "black" ? Themed("Text.Muted") : Brushes.Transparent,
-                    StrokeThickness = 1,
-                });
-                break;
+            host.Children.Add(new System.Windows.Shapes.Ellipse { Width = 10, Height = 10, Fill = ThemeBrushes.Get("Status.Attention"), Clip = new RectangleGeometry(new Rect(0, 0, 5, 10)) });
+            host.Children.Add(new System.Windows.Shapes.Ellipse { Width = 10, Height = 10, Fill = ThemeBrushes.Get("Status.Success"), Clip = new RectangleGeometry(new Rect(5, 0, 5, 10)) });
+            return;
         }
+        host.Children.Add(new System.Windows.Shapes.Ellipse
+        {
+            Width = 10, Height = 10,
+            Fill = state switch
+            {
+                "black" => Brushes.Black,
+                "yellow" => ThemeBrushes.Get("Status.Attention"),
+                "green" => ThemeBrushes.Get("Status.Success"),
+                _ => ThemeBrushes.Get("Text.Muted"),
+            },
+            Stroke = state == "black" ? ThemeBrushes.Get("Text.Muted") : Brushes.Transparent,
+            StrokeThickness = 1,
+        });
     }
 }

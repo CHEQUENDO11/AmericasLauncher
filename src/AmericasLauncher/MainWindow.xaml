@@ -2695,8 +2695,10 @@
                 <ScrollViewer x:Name="RuntimeView" Visibility="Collapsed" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="0,0,0,16">
                         <TextBlock Text="Runtime" Style="{StaticResource PageTitle}" Margin="0,0,0,24"/>
-                        <!-- One expander per runner (built in MainWindow.Runtime.cs) -->
-                        <StackPanel x:Name="RuntimePanel"/>
+                        <!-- One row per runner, like the Folders page (built in MainWindow.Runtime.cs) -->
+                        <Border Style="{StaticResource FolderListCard}">
+                            <StackPanel x:Name="RuntimePanel"/>
+                        </Border>
                     </StackPanel>
                 </ScrollViewer>
                 <ScrollViewer x:Name="FoldersView" Visibility="Collapsed" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto">

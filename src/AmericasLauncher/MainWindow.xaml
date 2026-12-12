@@ -787,14 +787,16 @@
                     <!-- Selected runner -->
                     <Grid x:Name="LaunchDetailPanel" Grid.Column="2">
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="3*" MinHeight="340"/>
+                            <!-- In a short window the banner keeps room for a release runner's two button rows and its
+                                 version line (FoxHound, ReVIctory, Darner); the log gives up that height. -->
+                            <RowDefinition Height="3*" MinHeight="380"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="2*" MinHeight="180"/>
+                            <RowDefinition Height="2*" MinHeight="140"/>
                         </Grid.RowDefinitions>
 
                         <!-- Key-art panel: name, state, actions -->
-                        <Border x:Name="LaunchBanner" Grid.Row="0" CornerRadius="16" MinHeight="340">
+                        <Border x:Name="LaunchBanner" Grid.Row="0" CornerRadius="16" MinHeight="380">
                             <Border.Background>
                                 <ImageBrush x:Name="LaunchBannerArt" Stretch="UniformToFill"/>
                             </Border.Background>
@@ -808,17 +810,18 @@
                                     </Grid.RowDefinitions>
 
                                     <!-- Top: install state -->
-                                    <Border Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                    <Border Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,44,0"
                                             Background="{DynamicResource Surface.Glass}" CornerRadius="8" Padding="12,6">
                                         <!-- The state's colour sits in a small dot; the words stay neutral so the pill reads calm on the art -->
-                                        <StackPanel Orientation="Horizontal">
-                                            <Ellipse x:Name="StatusDot" Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                        <DockPanel>
+                                            <Ellipse x:Name="StatusDot" DockPanel.Dock="Left" Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center" Visibility="Collapsed"/>
                                             <TextBlock x:Name="StatusText"
                                                        FontSize="{StaticResource Type.Small}"
                                                        FontWeight="SemiBold"
                                                        Foreground="{DynamicResource Text.Heading}"
+                                                       TextTrimming="CharacterEllipsis"
                                                        Text=""/>
-                                        </StackPanel>
+                                        </DockPanel>
                                     </Border>
 
                                     <!-- ReVIctory only: its options, as on the Darner banner -->
@@ -843,7 +846,7 @@
                                              translator sets a TextBlock's Text, which would replace bound Runs for good. -->
                                         <DockPanel HorizontalAlignment="Left" LastChildFill="True">
                                             <TextBlock DockPanel.Dock="Right" Text="{Binding SelectedItem.Author, ElementName=RunnerBox}" FontSize="{StaticResource Type.Small}"
-                                                       Foreground="{DynamicResource Text.Secondary}" VerticalAlignment="Bottom" Margin="10,0,0,7"/>
+                                                       Foreground="{DynamicResource Text.Secondary}" VerticalAlignment="Bottom" Margin="2,0,0,7"/>
                                             <TextBlock Text="{Binding SelectedItem.Name, ElementName=RunnerBox}" FontFamily="{DynamicResource Font.Display}" FontSize="{StaticResource Type.Display}"
                                                        FontWeight="Bold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
                                         </DockPanel>
@@ -857,7 +860,8 @@
                                                        Text="Please select a runner"
                                                        FontSize="{StaticResource Type.Body}"
                                                        Foreground="{DynamicResource Text.BodyMuted}"
-                                                       TextWrapping="Wrap"/>
+                                                       TextWrapping="Wrap" LineHeight="19" MaxHeight="38" TextTrimming="CharacterEllipsis"
+                                                       ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                                         </DockPanel>
                                         <!-- Kept to the banner's darker left side (as on CNF) so it never runs over the bright art; the full text is the tooltip -->
                                         <TextBlock Text="{Binding SelectedItem.Notes, ElementName=RunnerBox}"

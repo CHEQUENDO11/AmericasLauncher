@@ -190,12 +190,12 @@ public partial class MainWindow
 
     private readonly RunnerProfile _foxHoundItem = new()
     {
-        Id = "foxhound", Name = "FoxHound", Author = "by readmet3xt-lab",
+        Id = "foxhound", Name = "FoxHound", Author = "  by readmet3xt-lab",
         Notes = "Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings)."
     };
     private readonly RunnerProfile _reVIctoryItem = new()
     {
-        Id = "revictory", Name = "ReVIctory", Author = "by ReTerryDavis",
+        Id = "revictory", Name = "ReVIctory", Author = "  by ReTerryDavis",
         Notes = "Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it."
     };
 
@@ -250,6 +250,18 @@ public partial class MainWindow
     /// its console. Called after every other button update, so it has the last word.
     /// </summary>
     private void UpdatePageRunnerUi()
+    {
+        ApplyPageRunnerUi();
+        // A game that was started from another card is still running (the panel went to Larp Based and back, or a
+        // list rebuild selected another card): whichever card is shown, the primary button stops that game.
+        if (_launchCts != null && LaunchButton != null)
+        {
+            LaunchButton.Content = "■  Stop Game";
+            LaunchButton.IsEnabled = true;
+        }
+    }
+
+    private void ApplyPageRunnerUi()
     {
         if (PageRunnerOpenButton == null) return;
         var review = _config.ReviewBeforeBuild;
@@ -354,7 +366,7 @@ public partial class MainWindow
         var hasVersion = installed && !string.IsNullOrWhiteSpace(tag);
         VersionText.Text = hasVersion ? "Emulator version: " + tag : "";
         VersionText.Visibility = hasVersion ? Visibility.Visible : Visibility.Collapsed;
-        PageRunnerEmptyText.Text = "Tip: once you are inside the game, press F1 to open the game's own settings menu (DLSS, frame generation, frame rate cap and more).";
+        PageRunnerEmptyText.Text = Localizer.T("Tip: once you are inside the game, press F1 to open the game's own settings menu (DLSS, frame generation, frame rate cap and more).");
         PlacePageConsoles();
         SyncActionDock(LaunchActionDock);
         if (running) SetStatus("Running...", ThemeBrushes.Get("Accent.Light"));

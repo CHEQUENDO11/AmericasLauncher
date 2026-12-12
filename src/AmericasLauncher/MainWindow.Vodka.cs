@@ -104,6 +104,7 @@ public partial class MainWindow
 
         // A string, so the dock button shows its icon (Tag) and the word "Build"; a panel as Content would show only the icon.
         InstallButton.Content = "⚙  Build";
+        InstallButton.Tag = "\uE90F";   // the wrench: a page runner selected before leaves its download icon here
         VodkaBuildDot.Visibility = pending ? Visibility.Visible : Visibility.Collapsed;
         InstallButton.ToolTip = !has ? "Install the source first."
             : pending ? "New source is downloaded. Build it to get vodka.exe."

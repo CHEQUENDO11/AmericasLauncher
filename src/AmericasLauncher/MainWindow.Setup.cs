@@ -159,7 +159,7 @@ public partial class MainWindow
     }
 
     /// <summary>The cover art the launcher was built with (assets\covers\cover.png or .jpg), or null when there is none.</summary>
-    private static System.Windows.Media.Imaging.BitmapImage? LoadCoverArt() => CoverArt.Value;
+    internal static System.Windows.Media.Imaging.BitmapImage? LoadCoverArt() => CoverArt.Value;
 
     private static readonly Lazy<System.Windows.Media.Imaging.BitmapImage?> CoverArt = new(ReadCoverArt);
 
@@ -194,9 +194,7 @@ public partial class MainWindow
 
         if (LoadCoverArt() is { } cover)
         {
-            ShowCoverArt(LaunchBanner, LaunchBannerArt, cover);
-            ShowCoverArt(CnfBanner, CnfBannerArt, cover);
-            ShowCoverArt(NvidiaBanner, NvidiaBannerArt, cover);
+            ApplyKeyArt(cover);
             return;
         }
         var art = LoadGameImage("xbs_splash.png");
@@ -215,24 +213,6 @@ public partial class MainWindow
         PinBannerArt(CnfBanner, CnfBannerArt, art, 1400, 0.5, -40, 160);
         NvidiaBanner.Background = NvidiaBannerArt;
         PinBannerArt(NvidiaBanner, NvidiaBannerArt, art, 1400, 0.5, -40);
-    }
-
-    /// <summary>The whole cover picture, never cropped, against the banner's right side (the name and buttons are on the
-    /// left), under a lighter wash than the game's splash gets.</summary>
-    private static void ShowCoverArt(System.Windows.Controls.Border banner, System.Windows.Media.ImageBrush brush,
-                                     System.Windows.Media.ImageSource cover)
-    {
-        brush.ImageSource = cover;
-        brush.Stretch = System.Windows.Media.Stretch.Uniform;
-        brush.AlignmentX = System.Windows.Media.AlignmentX.Right;
-        brush.AlignmentY = System.Windows.Media.AlignmentY.Center;
-        System.Windows.Media.RenderOptions.SetBitmapScalingMode(banner, System.Windows.Media.BitmapScalingMode.HighQuality);
-        banner.Background = brush;
-        var wash = new System.Windows.Media.LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(1, 0) };
-        foreach (var (alpha, offset) in new[] { (0xE6, 0.0), (0x99, 0.2), (0x4D, 0.35), (0x00, 0.55) })
-            wash.GradientStops.Add(new System.Windows.Media.GradientStop(
-                System.Windows.Media.Color.FromArgb((byte)alpha, 0x10, 0x10, 0x14), offset));
-        banner.Resources["Surface.BannerContent"] = wash;
     }
 
     /// <summary>Draws the art at a fixed width (in DIPs), centred in its banner, instead of stretching it to the banner:

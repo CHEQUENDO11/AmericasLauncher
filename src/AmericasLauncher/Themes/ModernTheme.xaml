@@ -1874,6 +1874,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
+                    <Grid>
                     <Border x:Name="CardBorder"
                             Background="Transparent"
                             BorderBrush="Transparent"
@@ -1882,12 +1883,17 @@
                             Padding="10,8">
                         <ContentPresenter/>
                     </Border>
+                    <Border x:Name="Marker" Width="3" Height="28" CornerRadius="2" HorizontalAlignment="Left" VerticalAlignment="Center"
+                            Background="{DynamicResource Accent.Light}" Visibility="Collapsed" IsHitTestVisible="False"/>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="CardBorder" Property="Background" Value="{DynamicResource Surface.Hover}"/>
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="CardBorder" Property="Background" Value="{DynamicResource Surface.Selected}"/>
+                            <Setter TargetName="CardBorder" Property="BorderBrush" Value="{DynamicResource Border.InputHover}"/>
+                            <Setter TargetName="Marker" Property="Visibility" Value="Visible"/>
                             
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">

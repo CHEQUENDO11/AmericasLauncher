@@ -76,7 +76,8 @@ public partial class MainWindow
                 continue;
             }
 
-            var result = await RuntimeCheck.VerifyAsync(set, folder!);
+            // The runtime files are in the runner's bin folder; the paths in the manifest are relative to it.
+            var result = await RuntimeCheck.VerifyAsync(set, Path.Combine(folder!, "bin"));
             ShowRuntimeResult(dotHost, status, body, result.Ok, result.Total, result.Missing);
         }
     }

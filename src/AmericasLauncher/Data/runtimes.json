@@ -83,7 +83,7 @@
         "sha256": "B49435AE346F227FEAFE7BBE937D88277EA0EE7323975EC06488F377FDB46CEE"
       },
       {
-        "component": "DLSS",
+        "component": "Streamline",
         "path": "dlss\\nvngx_dlssg.dll",
         "sha256": "8D59D49B36410DD6B62FEF2503A5871D347415BD85D943FA0848563A95DD50C7"
       },
@@ -158,77 +158,77 @@
         "sha256": "90F2F70D4D48978E0314900E85EF2E74DC79113C0A4E6B9841A1E50A1BF2B940"
       },
       {
-        "component": "DLSS",
+        "component": "DLSSRR",
         "path": "dlss\\development\\nvngx_dlssd.dll",
         "sha256": "C81BBF920C5CC710CA07B304BA1994AB5F8B003892C8F1D07E411850480F2120"
       },
       {
-        "component": "DLSS",
+        "component": "Streamline",
         "path": "dlss\\development\\nvngx_dlssg.dll",
         "sha256": "B49508DE88B4C590A84F56128871D784CB87AAA2D32A0258F7786FFFAF837FDC"
       },
       {
-        "component": "DLSS",
+        "component": "Streamline",
         "path": "dlss\\development\\sl.common.dll",
         "sha256": "0EBD09BD8FE3ED12B08A40D38554EA7A63AE51D5FDECC4A60B9DAF785D9BBA4F"
       },
       {
-        "component": "DLSS",
+        "component": "Streamline",
         "path": "dlss\\development\\sl.deepdvc.dll",
         "sha256": "AED0DD0FD0BC316C958C954A446722015A9671D18449BD525638077B536FAC7E"
       },
       {
-        "component": "DLSS",
+        "component": "Streamline",
         "path": "dlss\\development\\sl.directsr.dll",
         "sha256": "863B11B61F94AD0385E329EB9F57CC852335B9F26BDC900445D0AF13563BF7DA"
       },
       {
-        "component": "DLSS",
+        "component": "Streamline",
         "path": "dlss\\development\\sl.dlss.dll",
         "sha256": "5217B86377B60A805C7ECC6E7FA31870C4458FDB5B499AA36EB93C0AAA75A4C6"
       },
       {
-        "component": "DLSS",
+        "component": "Streamline",
         "path": "dlss\\development\\sl.dlss_d.dll",
         "sha256": "4097D001B6E4CC653D7AD95D82A62700B0CCD82E9FF7C0F4E55EE299A8FC2283"
       },
       {
-        "component": "DLSS",
+        "component": "Streamline",
         "path": "dlss\\development\\sl.dlss_g.dll",
         "sha256": "281D7611A2F319A7F3590CD3E37937231E10A18FBE22B8712477C68D60FCCA49"
       },
       {
-        "component": "DLSS",
+        "component": "Streamline",
         "path": "dlss\\development\\sl.imgui.dll",
         "sha256": "A6881008A8F6DEEB23CD2BBD8B848A2A6BEDF6D9F633B43BD210C8047F338691"
       },
       {
-        "component": "DLSS",
+        "component": "Streamline",
         "path": "dlss\\development\\sl.interposer.dll",
         "sha256": "809FD5A595B52DAA57288F7AC94843B28F06A7E8E99F3F5DEA20CFD5FCEC94D5"
       },
       {
-        "component": "DLSS",
+        "component": "Streamline",
         "path": "dlss\\development\\sl.nis.dll",
         "sha256": "E0C03F661564122F37E96BE00939F561EF444542B1B5607F7944C580FC2CDB34"
       },
       {
-        "component": "DLSS",
+        "component": "Streamline",
         "path": "dlss\\development\\sl.nvperf.dll",
         "sha256": "35FF1CF6FC0E712F4A2778C8EB9A514D5AC739CF989C2CA967BD24CD0FDC3E3A"
       },
       {
-        "component": "DLSS",
+        "component": "Streamline",
         "path": "dlss\\development\\sl.pcl.dll",
         "sha256": "CE7F155B2D9406524D81E6B57DF3672F2101CABA22C5763C6F20448D62DDB873"
       },
       {
-        "component": "DLSS",
+        "component": "Streamline",
         "path": "dlss\\development\\sl.reflex.dll",
         "sha256": "1F80E052CADA9B2608FDD706AD0B2550B516AE3ADE8FCB48569A86810C17EA3D"
       },
       {
-        "component": "DLSS",
+        "component": "Streamline",
         "path": "dlss\\development\\WinPixEventRuntime.dll",
         "sha256": "0B71E83DBE737C51AB7345541A4914790962E9A9466B74C4C076FC4920A66A65"
       },

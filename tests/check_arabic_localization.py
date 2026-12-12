@@ -72,7 +72,7 @@ for filename, fields in (("CnfSettings.cs", (1, 2)), ("NvOtherSettings.cs", (0, 
 unchanged = {
     "%LocalAppData%\\darner\\cache", "AMERICAS LAUNCHER", "Americas Launcher", "CNF", "DLSS", "Darner",
     "Català", "Galego", "English", "Español", "FoxHound", "Français", "Italiano", "Polski", "Português (BR)", "ReVIctory",
-    "Series S", "Series X", "Xbox Series X", "Deutsch", "Nederlands", "Linux", "Windows-AMD", "Windows-Nvidia", "Larp-CNF",
+    "Series S", "Series X", "Xbox Series X", "Deutsch", "Nederlands", "Linux", "Windows-AMD", "Windows-Nvidia", "Larp-CNF", "Larp Based", "Vodka", "Gimzzy", "Windows-Arc", "%LocalAppData%\\larp\\cache",
 }
 for filename in ("MainWindow.xaml", "KeybindsWindow.xaml"):
     for element in ET.parse(ROOT / filename).iter():

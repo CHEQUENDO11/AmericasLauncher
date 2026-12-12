@@ -1275,5 +1275,24 @@ UI design by ||| Arayüz tasarımı:
 Open its page: settings, updates and the log. ||| Kendi sayfasını açar: ayarlar, güncellemeler ve günlük.
 Game Settings ||| Oyun ayarları
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| Burada seçtiğiniz konsol sürümü kaydedilecek ve sonraki başlatmalar seçilen konsolu doğrudan açacak. Bu seçeneği daha sonra Quick Play'in sağ üstündeki ayarlardan değiştirebilirsiniz.
+# Launcher 3.0 (Vodka, Gimzzy, Larp Based, interface size)
+Open Vodka's GitHub page in your browser. ||| Vodka'nın GitHub sayfasını tarayıcıda açar.
+Select Version ||| Sürüm seç
+Pick any GitHub release, pre-releases included. Its commit is downloaded and built. ||| Ön sürümler dahil herhangi bir GitHub sürümünü seçin. Commit'i indirilip derlenir.
+Checks whether a newer release or commit is available. ||| Daha yeni bir sürüm ya da commit olup olmadığını kontrol eder.
+New source is downloaded. Build it to get vodka.exe. ||| Yeni kaynak kod indirildi. vodka.exe'yi almak için derleyin.
+First launch only: Vodka compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Yalnızca ilk açılışta: Vodka shader'ları derler — bu onlarca dakika sürebilir (16 GB'lık bir kartta yaklaşık 30–40 dk bildirildi); yüklemeler yavaştır, kapatmayın. Derlemeden sonra ekran gri ya da hareketsiz kalırsa oyun penceresinde bir kez Enter'a basın.
+Larpcity in Larp Based ||| Larp Based içinde Larpcity
+Original CNF in Larp Based ||| Larp Based içinde orijinal CNF
+Larp-AMD in Larp Based ||| Larp Based içinde Larp-AMD
+Built from source (Stable or Select Version) ||| Kaynaktan derlenir (kararlı ya da seçilen sürüm)
+Gimzzy - Based Larp-CNF Runner ||| Gimzzy - Larp tabanlı Larp-CNF çalıştırıcısı
+Vodka Mods Folder ||| Vodka mod klasörü
+The mods folder inside the Vodka folder (%LOCALAPPDATA%\larp\mods by default). Vodka loads every .dll and .asi in it at the next start. It also loads the mods in the mods folder beside vodka.exe, which is not shown here. The folder cannot be changed here. ||| Vodka klasörünün içindeki mod klasörü (varsayılan %LOCALAPPDATA%\larp\mods). Vodka sonraki açılışta içindeki tüm .dll ve .asi dosyalarını yükler. vodka.exe'nin yanındaki mods klasöründeki modları da yükler; o klasör burada gösterilmez. Klasör burada değiştirilemez.
+Gimzzy Mods Folder ||| Gimzzy mod klasörü
+The mods folder inside the Gimzzy folder. The launcher does not create it. The folder cannot be changed here. ||| Gimzzy klasörünün içindeki mod klasörü. Başlatıcı onu oluşturmaz. Klasör burada değiştirilemez.
+Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy henüz mod yüklemiyor. Bu klasördeki dosyaların etkisi yok.
+Pipeline / shared cache for Vodka ||| Vodka için pipeline / paylaşılan önbellek
+Interface size ||| Arayüz boyutu
 """;
 }

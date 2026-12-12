@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using System.Windows.Shapes;
 using AmericasLauncher.Models;
 using AmericasLauncher.Services;
 
@@ -109,11 +108,11 @@ public partial class MainWindow
         switch (state)
         {
             case "half":
-                host.Children.Add(new Ellipse { Width = 14, Height = 14, Fill = Themed("Status.Warning"), Clip = new System.Windows.Media.RectangleGeometry(new Rect(0, 0, 7, 14)) });
-                host.Children.Add(new Ellipse { Width = 14, Height = 14, Fill = Themed("Status.Success"), Clip = new System.Windows.Media.RectangleGeometry(new Rect(7, 0, 7, 14)) });
+                host.Children.Add(new System.Windows.Shapes.Ellipse { Width = 14, Height = 14, Fill = Themed("Status.Warning"), Clip = new RectangleGeometry(new Rect(0, 0, 7, 14)) });
+                host.Children.Add(new System.Windows.Shapes.Ellipse { Width = 14, Height = 14, Fill = Themed("Status.Success"), Clip = new RectangleGeometry(new Rect(7, 0, 7, 14)) });
                 break;
             default:
-                host.Children.Add(new Ellipse
+                host.Children.Add(new System.Windows.Shapes.Ellipse
                 {
                     Width = 14, Height = 14,
                     Fill = state switch

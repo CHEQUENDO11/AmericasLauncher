@@ -2205,7 +2205,7 @@
 
                     <!-- Selected version -->
                     <!-- Vodka's panel: the Launch detail (same design) is moved in here while Vodka is open on this page -->
-                    <ContentControl x:Name="CnfVodkaHost" Grid.Column="2" Visibility="Collapsed"/>
+                    <ContentControl x:Name="CnfVodkaHost" Grid.Column="2" Visibility="Collapsed" Margin="0,0,24,0"/>
                     <ScrollViewer x:Name="CnfDetailScroll" Grid.Column="2" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <!-- At least as tall as the view, so the log fills whatever space is left -->
                         <DockPanel x:Name="CnfDetailPanel" MinHeight="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}">

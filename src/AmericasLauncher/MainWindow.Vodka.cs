@@ -436,7 +436,10 @@ public partial class MainWindow
         var curlHome = Path.Combine(Path.GetTempPath(), "AmericasLauncher-curl");
         Directory.CreateDirectory(curlHome);
         await File.WriteAllTextAsync(Path.Combine(curlHome, "_curlrc"), "ssl-no-revoke\n", CancellationToken.None);
-        var env = new Dictionary<string, string?> { ["CURL_HOME"] = curlHome };
+        // PSModulePath is removed: one inherited from PowerShell 7 (a pwsh or VS Code terminal) lists PS7's module
+        // folders first, and Windows PowerShell 5.1 then cannot find Get-FileHash, which the script uses to check
+        // every file. Without it, powershell.exe uses its own default module folders.
+        var env = new Dictionary<string, string?> { ["CURL_HOME"] = curlHome, ["PSModulePath"] = null };
 
         var code = await ProcessRunner.RunAsync("powershell.exe", args, source,
             line => { Log(line); log(line); }, CancellationToken.None, env);

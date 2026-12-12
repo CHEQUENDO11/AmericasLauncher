@@ -955,6 +955,9 @@
                                                     </DataTemplate>
                                                 </Button.ContentTemplate>
                                             </Button>
+                                            <Button x:Name="RuntimeButton" Style="{StaticResource SecondaryButton}" Content="Runtime" Margin="0,0,10,8"
+                                                    Visibility="Collapsed" ToolTip="Download the runtime files (DLSS, Streamline, FSR, ...) next to vodka.exe."
+                                                    Click="Runtime_Click"/>
                                             <!-- Secondary actions share one dock; what shows depends on the runner (MainWindow.RunnerList.cs) -->
                                             <Border x:Name="LaunchActionDock" Style="{StaticResource ActionDock}" Margin="0,0,10,8">
                                                 <StackPanel Orientation="Horizontal">

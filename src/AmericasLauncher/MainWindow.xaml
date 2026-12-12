@@ -2741,7 +2741,11 @@
 <!-- VIEW: MODS (Darner & Victory Based Runners in one page) -->
                 <ScrollViewer x:Name="RuntimeView" Visibility="Collapsed" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="0,0,0,16">
-                        <TextBlock Text="Runtime" Style="{StaticResource PageTitle}" Margin="0,0,0,24"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,24">
+                            <TextBlock Text="Runtime" Style="{StaticResource PageTitle}" VerticalAlignment="Center"/>
+                            <TextBlock Text="Not every runtime is required to run the game. You can download only the ones you need."
+                                       Foreground="{DynamicResource Status.Attention}" FontSize="13" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                        </StackPanel>
                         <!-- One row per runner, like the Folders page (built in MainWindow.Runtime.cs) -->
                         <Border Style="{StaticResource FolderListCard}">
                             <StackPanel x:Name="RuntimePanel"/>

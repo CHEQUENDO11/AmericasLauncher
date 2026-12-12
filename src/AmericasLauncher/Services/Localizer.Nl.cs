@@ -1201,6 +1201,25 @@ Settings on its own page ||| Instellingen op eigen pagina
 UI design by ||| UI-ontwerp door
 Open its page: settings, updates and the log. ||| Opent de eigen pagina: instellingen, updates en het logboek.
 Game Settings ||| Spelinstellingen
+# Launcher 3.0 (Vodka, Gimzzy, Larp Based, interface size)
+Open Vodka's GitHub page in your browser. ||| Opent de GitHub-pagina van Vodka in je browser.
+Select Version ||| Versie kiezen
+Pick any GitHub release, pre-releases included. Its commit is downloaded and built. ||| Kies een GitHub-release, ook pre-releases. De commit ervan wordt gedownload en gebouwd.
+Checks whether a newer release or commit is available. ||| Controleert of er een nieuwere release of commit is.
+New source is downloaded. Build it to get vodka.exe. ||| Nieuwe broncode is gedownload. Bouw die om vodka.exe te krijgen.
+First launch only: Vodka compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Alleen bij de eerste start: Vodka compileert shaders — dit kan tientallen minuten duren (ongeveer 30–40 min gemeld op een kaart met 16 GB); laden gaat traag, sluit het niet. Blijft het scherm na het compileren grijs of stil, druk dan één keer op Enter in het spelvenster.
+Larpcity in Larp Based ||| Larpcity in Larp Based
+Original CNF in Larp Based ||| Originele CNF in Larp Based
+Larp-AMD in Larp Based ||| Larp-AMD in Larp Based
+Built from source (Stable or Select Version) ||| Gebouwd vanaf broncode (stabiel of gekozen versie)
+Gimzzy - Based Larp-CNF Runner ||| Gimzzy - Larp-gebaseerde Larp-CNF-runner
+Vodka Mods Folder ||| Vodka-modsmap
+The mods folder inside the Vodka folder (%LOCALAPPDATA%\larp\mods by default). Vodka loads every .dll and .asi in it at the next start. It also loads the mods in the mods folder beside vodka.exe, which is not shown here. The folder cannot be changed here. ||| De modsmap in de Vodka-map (standaard %LOCALAPPDATA%\larp\mods). Vodka laadt bij de volgende start elke .dll en .asi daarin. Het laadt ook de mods in de map mods naast vodka.exe, die hier niet wordt getoond. De map kan hier niet worden gewijzigd.
+Gimzzy Mods Folder ||| Gimzzy-modsmap
+The mods folder inside the Gimzzy folder. The launcher does not create it. The folder cannot be changed here. ||| De modsmap in de Gimzzy-map. De launcher maakt die niet aan. De map kan hier niet worden gewijzigd.
+Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy laadt nog geen mods. Bestanden in deze map hebben geen effect.
+Pipeline / shared cache for Vodka ||| Pipeline- / gedeelde cache voor Vodka
+Interface size ||| Interfacegrootte
 # Play time
 Play time ||| Speeltijd
 No play time yet. It is counted from Play until the game closes. ||| Nog geen speeltijd. Die wordt geteld vanaf Spelen tot het spel sluit.

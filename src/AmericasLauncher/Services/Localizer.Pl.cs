@@ -1285,6 +1285,25 @@ UI design by ||| Projekt interfejsu:
 Open its page: settings, updates and the log. ||| Otwiera jego stronę: ustawienia, aktualizacje i dziennik.
 Game Settings ||| Ustawienia gry
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| Wybrana tutaj wersja konsoli zostanie zapisana, a kolejne uruchomienia będą bezpośrednio uruchamiać wybraną konsolę. Tę opcję możesz później zmienić w ustawieniach w prawym górnym rogu Quick Play.
+# Launcher 3.0 (Vodka, Gimzzy, Larp Based, interface size)
+Open Vodka's GitHub page in your browser. ||| Otwiera stronę GitHub Vodki w przeglądarce.
+Select Version ||| Wybierz wersję
+Pick any GitHub release, pre-releases included. Its commit is downloaded and built. ||| Wybierz dowolne wydanie z GitHuba, także wersje wstępne. Jego commit zostanie pobrany i zbudowany.
+Checks whether a newer release or commit is available. ||| Sprawdza, czy jest nowsze wydanie lub commit.
+New source is downloaded. Build it to get vodka.exe. ||| Pobrano nowy kod źródłowy. Zbuduj go, aby otrzymać vodka.exe.
+First launch only: Vodka compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Tylko przy pierwszym uruchomieniu: Vodka kompiluje shadery — może to potrwać kilkadziesiąt minut (około 30–40 min na karcie 16 GB); wczytywanie jest wolne, nie zamykaj gry. Jeśli po kompilacji ekran pozostaje szary lub bezczynny, naciśnij raz Enter w oknie gry.
+Larpcity in Larp Based ||| Larpcity w Larp Based
+Original CNF in Larp Based ||| Oryginalny CNF w Larp Based
+Larp-AMD in Larp Based ||| Larp-AMD w Larp Based
+Built from source (Stable or Select Version) ||| Zbudowany ze źródeł (stabilna lub wybrana wersja)
+Gimzzy - Based Larp-CNF Runner ||| Gimzzy - runner Larp-CNF oparty na Larp
+Vodka Mods Folder ||| Folder modów Vodka
+The mods folder inside the Vodka folder (%LOCALAPPDATA%\larp\mods by default). Vodka loads every .dll and .asi in it at the next start. It also loads the mods in the mods folder beside vodka.exe, which is not shown here. The folder cannot be changed here. ||| Folder modów w folderze Vodka (domyślnie %LOCALAPPDATA%\larp\mods). Vodka wczytuje przy następnym uruchomieniu każdy plik .dll i .asi z tego folderu. Wczytuje też mody z folderu mods obok vodka.exe, który nie jest tu pokazany. Folderu nie można tu zmienić.
+Gimzzy Mods Folder ||| Folder modów Gimzzy
+The mods folder inside the Gimzzy folder. The launcher does not create it. The folder cannot be changed here. ||| Folder modów w folderze Gimzzy. Launcher go nie tworzy. Folderu nie można tu zmienić.
+Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy nie wczytuje jeszcze modów. Pliki w tym folderze nic nie zmieniają.
+Pipeline / shared cache for Vodka ||| Pipeline / wspólna pamięć podręczna dla Vodka
+Interface size ||| Rozmiar interfejsu
 # Play time
 Play time ||| Czas gry
 No play time yet. It is counted from Play until the game closes. ||| Brak czasu gry. Jest liczony od Graj do zamknięcia gry.

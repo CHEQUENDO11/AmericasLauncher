@@ -27,6 +27,28 @@ public static class ProcessRunner
     }
 
     /// <summary>
+    /// A PATH entry with a stray quote mark (a lone <c>"</c> entry, or <c>C:\Program Files\NVIDIA Corporation\NVIDIA
+    /// NvDLISR"</c> as some installers write it) breaks every batch file that reads PATH: vcvars64.bat then stops with
+    /// exit code 255 before it prints anything, so a build failed at its first line with no reason given (issue #693).
+    /// A quote is never part of a folder name, so the quotes are taken out of PATH for the processes the launcher
+    /// starts. The user's own PATH in Windows is not changed.
+    /// </summary>
+    public static void CleanPath(IDictionary<string, string?> env)
+    {
+        var key = env.Keys.FirstOrDefault(k => string.Equals(k, "PATH", StringComparison.OrdinalIgnoreCase));
+        if (key == null || env[key] is not { } path || !path.Contains('"')) return;
+        env[key] = CleanPathValue(path);
+    }
+
+    /// <summary>PATH without quote marks and without the entries that are left empty.</summary>
+    public static string CleanPathValue(string path) =>
+        string.Join(';', path.Split(';').Select(entry => entry.Replace("\"", "").Trim()).Where(entry => entry.Length > 0));
+
+    /// <summary>How many PATH entries of this process have a quote mark (0 when PATH is fine).</summary>
+    public static int QuotedPathEntries() =>
+        (Environment.GetEnvironmentVariable("PATH") ?? "").Split(';').Count(entry => entry.Contains('"'));
+
+    /// <summary>
     /// Runs a console process hidden and forwards every output line to <paramref name="log"/>.
     /// <paramref name="log"/> may be called from background threads.
     /// </summary>
@@ -47,6 +69,7 @@ public static class ProcessRunner
         if (!string.IsNullOrEmpty(workingDirectory)) psi.WorkingDirectory = workingDirectory;
         NoGitPrompts(psi.Environment);
         if (environment != null) LaunchOptionsService.Apply(psi.Environment, environment);
+        CleanPath(psi.Environment);   // last, so a PATH passed in or set by launch options is cleaned too
 
         using var process = new Process { StartInfo = psi };
         process.OutputDataReceived += (_, e) => { if (e.Data != null) log(e.Data); };
@@ -86,6 +109,7 @@ public static class ProcessRunner
         };
         if (!string.IsNullOrEmpty(workingDirectory)) psi.WorkingDirectory = workingDirectory;
         NoGitPrompts(psi.Environment);
+        CleanPath(psi.Environment);
 
         try
         {
@@ -133,6 +157,7 @@ public static class ProcessRunner
         if (!string.IsNullOrEmpty(workingDirectory)) psi.WorkingDirectory = workingDirectory;
         NoGitPrompts(psi.Environment);
         if (environment != null) LaunchOptionsService.Apply(psi.Environment, environment);
+        CleanPath(psi.Environment);   // last, so a PATH passed in or set by launch options is cleaned too
 
         using var process = new Process { StartInfo = psi };
         process.Start();

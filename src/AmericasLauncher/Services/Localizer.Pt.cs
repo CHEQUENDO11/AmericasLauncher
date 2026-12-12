@@ -1283,6 +1283,25 @@ UI design by ||| Design da interface por
 Open its page: settings, updates and the log. ||| Abre a sua página: definições, atualizações e o registo.
 Game Settings ||| Configurações do jogo
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| A versão do console selecionada aqui será salva, e os próximos inícios iniciarão diretamente o console escolhido. Você pode alterar esta opção depois nas configurações no canto superior direito do Quick Play.
+# Launcher 3.0 (Vodka, Gimzzy, Larp Based, interface size)
+Open Vodka's GitHub page in your browser. ||| Abre a página do Vodka no GitHub no navegador.
+Select Version ||| Escolher versão
+Pick any GitHub release, pre-releases included. Its commit is downloaded and built. ||| Escolha qualquer versão do GitHub, incluindo pré-lançamentos. O commit dela é baixado e compilado.
+Checks whether a newer release or commit is available. ||| Verifica se há uma versão ou commit mais recente.
+New source is downloaded. Build it to get vodka.exe. ||| Um código novo foi baixado. Compile-o para obter o vodka.exe.
+First launch only: Vodka compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Só na primeira vez: o Vodka compila os shaders — isso pode levar dezenas de minutos (cerca de 30–40 min relatados numa placa de 16 GB); o carregamento é lento, não feche. Se a tela ficar cinza ou parada depois de compilar, pressione Enter uma vez na janela do jogo.
+Larpcity in Larp Based ||| Larpcity no Larp Based
+Original CNF in Larp Based ||| CNF original no Larp Based
+Larp-AMD in Larp Based ||| Larp-AMD no Larp Based
+Built from source (Stable or Select Version) ||| Compilado do código (estável ou versão escolhida)
+Gimzzy - Based Larp-CNF Runner ||| Gimzzy - Runner Larp-CNF baseado em Larp
+Vodka Mods Folder ||| Pasta de mods do Vodka
+The mods folder inside the Vodka folder (%LOCALAPPDATA%\larp\mods by default). Vodka loads every .dll and .asi in it at the next start. It also loads the mods in the mods folder beside vodka.exe, which is not shown here. The folder cannot be changed here. ||| A pasta de mods dentro da pasta do Vodka (%LOCALAPPDATA%\larp\mods por padrão). O Vodka carrega todos os .dll e .asi dela na próxima inicialização. Também carrega os mods da pasta mods ao lado do vodka.exe, que não aparece aqui. A pasta não pode ser alterada aqui.
+Gimzzy Mods Folder ||| Pasta de mods do Gimzzy
+The mods folder inside the Gimzzy folder. The launcher does not create it. The folder cannot be changed here. ||| A pasta de mods dentro da pasta do Gimzzy. O launcher não a cria. A pasta não pode ser alterada aqui.
+Gimzzy does not load mods yet. Files in this folder have no effect. ||| O Gimzzy ainda não carrega mods. Os arquivos desta pasta não têm efeito.
+Pipeline / shared cache for Vodka ||| Cache de pipeline / compartilhado do Vodka
+Interface size ||| Tamanho da interface
 # Play time
 Play time ||| Tempo de jogo
 No play time yet. It is counted from Play until the game closes. ||| Ainda não há tempo de jogo. É contado desde Jogar até o jogo fechar.

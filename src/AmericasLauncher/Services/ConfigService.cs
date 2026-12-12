@@ -17,26 +17,56 @@ public sealed class ConfigService
 {
     private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
 
+    /// <summary>config.json as it was before the last save: read when config.json itself cannot be.</summary>
+    private static string BackupFile => Paths.ConfigFile + ".bak";
+
+    /// <summary>
+    /// Reads config.json. A file that cannot be read (cut off by a crash or a full disk, or edited by hand) is kept as
+    /// config.json.corrupt and the copy from before the last save is used; only without one do the defaults apply.
+    /// </summary>
     public AppConfig Load()
     {
+        if (TryRead(Paths.ConfigFile) is { } config) return config;
         try
         {
             if (File.Exists(Paths.ConfigFile))
-                return JsonSerializer.Deserialize<AppConfig>(File.ReadAllText(Paths.ConfigFile)) ?? new AppConfig();
+            {
+                File.Copy(Paths.ConfigFile, Paths.ConfigFile + ".corrupt", overwrite: true);
+                File.Delete(Paths.ConfigFile);   // else the next save would keep the unreadable file as the .bak
+            }
         }
-        catch (JsonException) { /* corrupt file: fall back to defaults */ }
-        return new AppConfig();
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { /* the copy is only a help */ }
+        return TryRead(BackupFile) ?? new AppConfig();
+    }
+
+    private static AppConfig? TryRead(string path)
+    {
+        try
+        {
+            return File.Exists(path) ? JsonSerializer.Deserialize<AppConfig>(File.ReadAllText(path)) : null;
+        }
+        catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
 
     /// <summary>Raised when config.json cannot be written. The settings stay in memory for this session.</summary>
     public event Action<Exception>? SaveFailed;
 
+    /// <summary>
+    /// Writes config.json through a temporary file, so a crash while saving never leaves half a file, and keeps the
+    /// file it replaces as config.json.bak.
+    /// </summary>
     public void Save(AppConfig config)
     {
         try
         {
             Directory.CreateDirectory(Paths.Root);
-            File.WriteAllText(Paths.ConfigFile, JsonSerializer.Serialize(config, Options));
+            var temp = Paths.ConfigFile + ".tmp";
+            File.WriteAllText(temp, JsonSerializer.Serialize(config, Options));
+            if (File.Exists(Paths.ConfigFile)) File.Replace(temp, Paths.ConfigFile, BackupFile, ignoreMetadataErrors: true);
+            else File.Move(temp, Paths.ConfigFile);
         }
         catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
         {

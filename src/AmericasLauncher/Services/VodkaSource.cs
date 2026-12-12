@@ -24,7 +24,8 @@ public static class VodkaSource
 
     private static HttpClient CreateClient()
     {
-        var client = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
+        // The handler turns a rate-limit answer of the GitHub API into an error that says so.
+        var client = new HttpClient(new GitHubRateLimitHandler()) { Timeout = TimeSpan.FromSeconds(15) };
         client.DefaultRequestHeaders.UserAgent.ParseAdd("AmericasLauncher");
         client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
         return client;

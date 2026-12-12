@@ -528,7 +528,8 @@ public partial class MainWindow : Window
 
     private static System.Net.Http.HttpClient CreateHttp(TimeSpan timeout)
     {
-        var client = new System.Net.Http.HttpClient { Timeout = timeout };
+        // The handler turns a rate-limit answer of the GitHub API into an error that says so.
+        var client = new System.Net.Http.HttpClient(new GitHubRateLimitHandler()) { Timeout = timeout };
         client.DefaultRequestHeaders.UserAgent.ParseAdd("AmericasLauncher");
         return client;
     }
@@ -1381,8 +1382,10 @@ public partial class MainWindow : Window
                 wanted.Add(("DARNER_MENU_S_OUT", NvSelectedTag(NvSOutBox), ""));
             }
             else
+            {
                 wanted.Add(("DARNER_MENU_RES", NvSelectedTag(NvXResBox), "1440"));
                 wanted.Add(("DARNER_ASPECT", NvSelectedTag(NvAspectBox), ""));
+            }
 
             wanted.AddRange(NvOtherWanted());
 

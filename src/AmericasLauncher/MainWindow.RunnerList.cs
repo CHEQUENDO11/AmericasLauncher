@@ -199,6 +199,13 @@ public partial class MainWindow
         Notes = "Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it."
     };
 
+    private readonly RunnerProfile _miniXsItem = new()
+    {
+        Id = "minixs", Name = "MiniXS", Author = "  by Androtim",
+        Notes = "Runs MiniXS.exe from %LocalAppData%\\minixs. Install downloads a MiniXS release; Play starts the Game Executable from Settings in Series S or Series X mode. Runtime downloads the files it needs."
+    };
+
+    private static bool IsMiniXs(RunnerProfile? p) => SameId(p?.Id, "minixs");
     private static bool IsFoxHound(RunnerProfile? p) => SameId(p?.Id, "foxhound");
     private static bool IsReVIctory(RunnerProfile? p) => SameId(p?.Id, "revictory");
 
@@ -212,6 +219,7 @@ public partial class MainWindow
         }
         yield return _foxHoundItem;
         yield return _reVIctoryItem;
+        yield return _miniXsItem;
     }
 
     /// <summary>Installed: Darner / FoxHound / ReVIctory by their own check (the file is there), every other runner by the git check.</summary>
@@ -219,19 +227,20 @@ public partial class MainWindow
         p.IsPageRunner ? PageRunnerInstalled(p) : _runners.IsInstalled(p);
 
     private bool PageRunnerInstalled(RunnerProfile p) =>
-        IsNvidiaProfile(p) ? NvidiaInstalled : IsFoxHound(p) ? FoxHoundInstalled : ReVIctoryInstalled;
+        IsNvidiaProfile(p) ? NvidiaInstalled : IsFoxHound(p) ? FoxHoundInstalled : IsMiniXs(p) ? MiniXsService.IsInstalled : ReVIctoryInstalled;
 
     /// <summary>Downloading, checking or unpacking.</summary>
     private bool PageRunnerBusy(RunnerProfile p) =>
-        IsNvidiaProfile(p) ? _nvidiaBusy : IsFoxHound(p) ? _foxBusy : _reviBusy;
+        IsNvidiaProfile(p) ? _nvidiaBusy : IsFoxHound(p) ? _foxBusy : IsMiniXs(p) ? (_mxBusy || _mxRunning) : _reviBusy;
 
     /// <summary>Darner and ReVIctory run inside the launcher (with a log and an input line); FoxHound runs in its own window.</summary>
     private bool PageRunnerRunning(RunnerProfile p) =>
-        IsNvidiaProfile(p) ? _nvidiaRunning : !IsFoxHound(p) && _reviRunning;
+        IsNvidiaProfile(p) ? _nvidiaRunning : IsMiniXs(p) ? false : !IsFoxHound(p) && _reviRunning;   // MiniXS has no Stop
 
     private (string Exe, string Tag) PageRunnerFiles(RunnerProfile p) =>
         IsNvidiaProfile(p) ? (NvidiaExe, _config.NvidiaTag)
         : IsFoxHound(p) ? (FoxHoundExe, _config.FoxHoundTag)
+        : IsMiniXs(p) ? (MiniXsService.Exe, MiniXsService.LoadState().Tag ?? "")
         : (ReVIctoryExe, _config.ReVIctoryTag);
 
     /// <summary>
@@ -242,6 +251,7 @@ public partial class MainWindow
     private void SyncPageRunnerStates()
     {
         if (_config == null || _profiles == null) return;   // a page updated its state before the list exists
+        _ = RefreshMiniXsPageAsync();   // MiniXS: its runtime check (the card's Play and yellow dot) is read again
         foreach (var p in PageRunners())
             p.HealthState = PageRunnerInstalled(p) ? RunnerHealthState.UpToDate : RunnerHealthState.NotInstalled;
         if (Selected is { IsPageRunner: true }) UpdatePageRunnerUi();
@@ -334,7 +344,7 @@ public partial class MainWindow
 
         UpdateSourceButton.Visibility = Visibility.Collapsed;
         RunnerGithubButton.Visibility = Visibility.Collapsed;
-        PageRunnerOpenButton.Visibility = darner ? Visibility.Visible : Visibility.Collapsed;   // only Darner has a page
+        PageRunnerOpenButton.Visibility = darner || IsMiniXs(page) ? Visibility.Visible : Visibility.Collapsed;   // Darner and MiniXS have a page
         PageRunnerCheckButton.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;
         PageRunnerCheckButton.IsEnabled = idle;
         PageRunnerReleasesButton.Visibility = Visibility.Visible;
@@ -374,6 +384,12 @@ public partial class MainWindow
         PageRunnerEmptyText.Text = Localizer.T("Tip: once you are inside the game, press F1 to open the game's own settings menu (DLSS, frame generation, frame rate cap and more).");
         PlacePageConsoles();
         SyncActionDock(LaunchActionDock);
+        if (IsMiniXs(page)) MiniXsApplyLaunchUi(installed, idle);
+        else
+        {
+            RuntimeButton.Visibility = Visibility.Collapsed;
+            MiniXsLaunchRuntimeDot.Visibility = Visibility.Collapsed;
+        }
         if (running) SetStatus("Running...", ThemeBrushes.Get("Accent.Light"));
         else if (busy) SetStatus("Working...", ThemeBrushes.Get("Accent.Light"));
         else if (installed) SetStatus("Installed", ThemeBrushes.Get("Status.SuccessVivid"));
@@ -395,6 +411,7 @@ public partial class MainWindow
             return;
         }
         if (IsNvidiaProfile(p)) NvidiaFramegen_Click(this, new RoutedEventArgs());
+        else if (IsMiniXs(p)) MiniXsPlay_Click(this, new RoutedEventArgs());
         else ReVIctoryPlay_Click(this, new RoutedEventArgs());
     }
 
@@ -412,7 +429,7 @@ public partial class MainWindow
         {
             if (IsNvidiaProfile(p)) { NvidiaInstall_Click(this, new RoutedEventArgs()); return; }
             if (!ReferenceEquals(Selected, p)) return;   // another card was picked meanwhile: its buttons are not this runner's
-            var menu = IsFoxHound(p) ? FoxHoundInstallMenu : ReVIctoryInstallMenu;
+            var menu = IsFoxHound(p) ? FoxHoundInstallMenu : IsMiniXs(p) ? MiniXsInstallMenu : ReVIctoryInstallMenu;
             menu.PlacementTarget = InstallButton.IsVisible ? InstallButton : LaunchButton;
             menu.IsOpen = true;
         });
@@ -425,6 +442,7 @@ public partial class MainWindow
     private void OpenPageRunnerSettings(RunnerProfile p)
     {
         if (IsNvidiaProfile(p)) { NvidiaNavButton.IsChecked = true; return; }
+        if (IsMiniXs(p)) { MiniXsNavButton.IsChecked = true; return; }
         if (IsFoxHound(p)) { FoxHoundSettings_Click(this, new RoutedEventArgs()); return; }
         RunnerBox.SelectedItem = p;   // shows its banner, and the gear the menu opens beside
         Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
@@ -551,6 +569,7 @@ public partial class MainWindow
         if (Selected is not { IsPageRunner: true } p) return;
         if (IsNvidiaProfile(p)) NvidiaCheck_Click(sender, e);
         else if (IsFoxHound(p)) FoxHoundCheck_Click(sender, e);
+        else if (IsMiniXs(p)) MiniXsCheck_Click(sender, e);
         else ReVIctoryCheck_Click(sender, e);
     }
 
@@ -608,7 +627,9 @@ public partial class MainWindow
     /// <summary>Open page on Launch: Darner's own page.</summary>
     private void PageRunnerOpen_Click(object sender, RoutedEventArgs e)
     {
-        if (Selected is { } p && IsNvidiaProfile(p)) NvidiaNavButton.IsChecked = true;
+        if (Selected is not { } p) return;
+        if (IsNvidiaProfile(p)) NvidiaNavButton.IsChecked = true;
+        else if (IsMiniXs(p)) MiniXsNavButton.IsChecked = true;
     }
 
     // ---- Favourites ----------------------------------------------------------------------------------------------

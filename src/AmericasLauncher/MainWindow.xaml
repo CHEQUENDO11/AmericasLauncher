@@ -1074,6 +1074,10 @@
                                             <Button x:Name="RuntimeButton" Style="{StaticResource SecondaryButton}" Content="Runtime" Margin="0,0,10,8"
                                                     Visibility="Collapsed" ToolTip="Download the runtime files (DLSS, Streamline, FSR, ...) next to vodka.exe."
                                                     Click="Runtime_Click"/>
+                                            <!-- MiniXS only: yellow while the Direct3D Agility SDK is missing (Play waits for it) -->
+                                            <Ellipse x:Name="MiniXsLaunchRuntimeDot" Width="8" Height="8" Fill="{DynamicResource Status.Attention}"
+                                                     Margin="-4,0,10,8" VerticalAlignment="Center" Visibility="Collapsed"
+                                                     ToolTip="Direct3D Agility SDK is missing. Download it in Runtime to enable Play."/>
                                             <!-- Secondary actions share one dock; what shows depends on the runner (MainWindow.RunnerList.cs) -->
                                             <Border x:Name="LaunchActionDock" Style="{StaticResource ActionDock}" Margin="0,0,10,8">
                                                 <!-- Wraps: in a narrow window (or a long language) the last buttons go to a second line instead of being cut off -->
@@ -1679,10 +1683,10 @@
                                          ToolTip="Direct3D Agility SDK is missing. Download it in Runtime to enable Play."/>
                             </WrapPanel>
                         </Border>
-                        <TextBlock Text="Game executable" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" Margin="0,8,0,6"/>
+                        <TextBlock Text="Game executable (from Settings)" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" Margin="0,8,0,6"/>
                         <WrapPanel>
-                            <TextBox x:Name="MiniXsGamePathText" IsReadOnly="True" MinWidth="360" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                            <Button Style="{StaticResource SecondaryButton}" Content="Browse" Padding="14,6,14,7" Click="MiniXsBrowse_Click"/>
+                            <TextBox x:Name="MiniXsGamePathText" IsReadOnly="True" MinWidth="360" Margin="0,0,10,0" VerticalAlignment="Center"
+                                     ToolTip="Set in Settings: Game Executable."/>
                         </WrapPanel>
                     </StackPanel>
                 </ScrollViewer>

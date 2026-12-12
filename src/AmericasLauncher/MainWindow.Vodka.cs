@@ -290,6 +290,7 @@ public partial class MainWindow
 
     private void Runtime_Click(object sender, RoutedEventArgs e)
     {
+        if (Selected is { } mini && IsMiniXs(mini)) { ShowMiniXsRuntimeDialog(); return; }
         if (Selected is not { } profile || !IsVodka(profile)) return;
         ShowVodkaRuntimeDialog(profile);
     }

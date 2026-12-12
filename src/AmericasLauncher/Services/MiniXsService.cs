@@ -167,8 +167,8 @@ public static class MiniXsService
     }
 
     /// <summary>The arguments of Play: Series S adds --series-s; Series X leaves it out.</summary>
-    public static string PlayArguments(State state) =>
-        $"play \"{state.GameExe}\"{(state.SeriesS ? " --series-s" : "")} --dlss quality --fps 60";
+    public static string PlayArguments(string gameExe, bool seriesS) =>
+        $"play \"{gameExe}\"{(seriesS ? " --series-s" : "")} --dlss quality --fps 60";
 
     /// <summary>Creates the NVIDIA shader heap profile, in its own elevated console window (the shader heap is 2048 or 1024 MiB).</summary>
     public static void NvProfile(int megabytes)

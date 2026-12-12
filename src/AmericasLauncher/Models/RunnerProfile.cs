@@ -118,7 +118,8 @@ public sealed class RunnerProfile : INotifyPropertyChanged
     /// </summary>
     [JsonIgnore] public bool IsPageRunner => Id.Equals("nvidia", StringComparison.OrdinalIgnoreCase)
         || Id.Equals("foxhound", StringComparison.OrdinalIgnoreCase)
-        || Id.Equals("revictory", StringComparison.OrdinalIgnoreCase);
+        || Id.Equals("revictory", StringComparison.OrdinalIgnoreCase)
+        || Id.Equals("minixs", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>Who made it, shown after the name on the Launch page ("  by ..."). Empty for most runners.</summary>
     [JsonIgnore] public string Author { get; set; } = "";

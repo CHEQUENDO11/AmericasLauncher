@@ -9,7 +9,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using AmericasLauncher.Models;
 using AmericasLauncher.Services;
-using Microsoft.Win32;
+using System.Windows.Input;
 
 namespace AmericasLauncher;
 
@@ -20,6 +20,12 @@ public partial class MainWindow
     private bool _mxRunning;
     private bool _mxBusy;
 
+    /// <summary>Whether the Direct3D Agility SDK is there (MiniXS cannot start without it). Set by RefreshMiniXsPageAsync.</summary>
+    private bool _mxReady;
+
+    /// <summary>The game exe is the Game Executable of Settings: MiniXS plays that one.</summary>
+    private string MiniXsGameExe => _config?.GameExe ?? "";
+
     private async Task RefreshMiniXsPageAsync()
     {
         if (MiniXsView == null) return;
@@ -27,20 +33,39 @@ public partial class MainWindow
         _mxLoading = true;
         MiniXsSeriesSButton.IsChecked = state.SeriesS;
         MiniXsSeriesXButton.IsChecked = !state.SeriesS;
-        MiniXsGamePathText.Text = state.GameExe;
         _mxLoading = false;
+        MiniXsGamePathText.Text = MiniXsGameExe;
 
         bool installed = MiniXsService.IsInstalled;
         bool ready = await MiniXsRuntimeReadyAsync();
+        _mxReady = ready;
+        bool hasGame = File.Exists(MiniXsGameExe);
         if (!installed) MiniXsStatusText.Text = "Not installed. Click Install.";
         else if (!ready) MiniXsStatusText.Text = $"Installed: {state.Tag ?? "unknown"}. Download the Direct3D Agility SDK in Runtime first, Play stays off until then.";
-        else if (string.IsNullOrEmpty(state.GameExe)) MiniXsStatusText.Text = $"Installed: {state.Tag ?? "unknown"}. Choose the game exe.";
+        else if (!hasGame) MiniXsStatusText.Text = $"Installed: {state.Tag ?? "unknown"}. Set the Game Executable in Settings.";
         else MiniXsStatusText.Text = $"Installed: {state.Tag ?? "unknown"} ({(state.Channel == "stable" ? "Stable" : "Selected version")})";
 
-        MiniXsPlayButton.IsEnabled = installed && ready && !_mxRunning && !_mxBusy && File.Exists(state.GameExe);
+        MiniXsPlayButton.IsEnabled = installed && ready && hasGame && !_mxRunning && !_mxBusy;
         MiniXsRuntimeDot.Visibility = ready ? Visibility.Collapsed : Visibility.Visible;
         MiniXsCheckButton.IsEnabled = installed && !_mxBusy;
         MiniXsInstallButton.IsEnabled = !_mxRunning && !_mxBusy;
+
+        // The Launch card of MiniXS shows the same state, so it follows the page.
+        if (Selected is { } shown && IsMiniXs(shown)) UpdatePageRunnerUi();
+    }
+
+    /// <summary>The Launch panel's buttons for MiniXS: Play (or Install), Check, Runtime with its yellow dot, and its status.</summary>
+    private void MiniXsApplyLaunchUi(bool installed, bool idle)
+    {
+        bool playable = installed && _mxReady && File.Exists(MiniXsGameExe);
+        LaunchButton.Content = installed ? "▶  Play" : "Install";
+        LaunchButton.IsEnabled = installed ? idle && playable : idle;
+        PageRunnerReleasesButton.Visibility = Visibility.Collapsed;   // MiniXS releases are on its page
+        RuntimeButton.Content = "Runtime";
+        RuntimeButton.ToolTip = "Download the runtime files MiniXS uses, into its folder.";
+        RuntimeButton.Visibility = Visibility.Visible;
+        MiniXsLaunchRuntimeDot.Visibility = _mxReady ? Visibility.Collapsed : Visibility.Visible;
+        RunnerColorLegendText.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding(nameof(TextBlock.Text)) { Source = MiniXsStatusText });
     }
 
     /// <summary>The Direct3D Agility SDK is what MiniXS cannot run without: Play waits for it.</summary>
@@ -61,13 +86,14 @@ public partial class MainWindow
 
     private async void MiniXsPlay_Click(object sender, RoutedEventArgs e)
     {
+        if (!MiniXsService.IsInstalled || !_mxReady || !File.Exists(MiniXsGameExe)) return;
         var state = MiniXsService.LoadState();
         _mxRunning = true;
         await RefreshMiniXsPageAsync();
-        Log($"MiniXS: play {state.GameExe} ({(state.SeriesS ? "Series S" : "Series X")})");
+        Log($"MiniXS: play {MiniXsGameExe} ({(state.SeriesS ? "Series S" : "Series X")})");
         try
         {
-            await ProcessRunner.RunAsync(MiniXsService.Exe, MiniXsService.PlayArguments(state), MiniXsService.Dir,
+            await ProcessRunner.RunAsync(MiniXsService.Exe, MiniXsService.PlayArguments(MiniXsGameExe, state.SeriesS), MiniXsService.Dir,
                 line => Log(line), CancellationToken.None);
         }
         catch (Exception ex)
@@ -86,16 +112,6 @@ public partial class MainWindow
         if (_mxLoading) return;
         var state = MiniXsService.LoadState();
         state.SeriesS = MiniXsSeriesSButton.IsChecked == true;
-        MiniXsService.SaveState(state);
-        _ = RefreshMiniXsPageAsync();
-    }
-
-    private void MiniXsBrowse_Click(object sender, RoutedEventArgs e)
-    {
-        var dialog = new OpenFileDialog { Title = "Choose the game executable", Filter = "Executable (*.exe)|*.exe|All files (*.*)|*.*" };
-        if (dialog.ShowDialog(this) != true) return;
-        var state = MiniXsService.LoadState();
-        state.GameExe = dialog.FileName;
         MiniXsService.SaveState(state);
         _ = RefreshMiniXsPageAsync();
     }
@@ -144,6 +160,7 @@ public partial class MainWindow
             state.Channel = channel;
             MiniXsService.SaveState(state);
             Log($"MiniXS: installed {tag} ({(channel == "stable" ? "Install Stable" : "Select Version")}).");
+            SyncPageRunnerStates();   // the card turns green
         }
         catch (Exception ex)
         {

@@ -145,7 +145,7 @@ public partial class MainWindow
                         install.IsEnabled = false;
                         try
                         {
-                            var ok = await InstallRuntimeComponentAsync(runner, component, msg => { status.Text = msg; status.Visibility = Visibility.Visible; });
+                            var ok = await InstallRuntimeComponentAsync(runner, component, msg => Dispatcher.BeginInvoke(() => { status.Text = msg; status.Visibility = Visibility.Visible; }));
                             if (ok) await RefreshRuntimePageAsync();
                             else install.IsEnabled = true;
                         }

@@ -1300,5 +1300,17 @@ The mods folder inside the Gimzzy folder. The launcher does not create it. The f
 Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy aínda non carga mods. Os ficheiros deste cartafol non teñen efecto.
 Pipeline / shared cache for Vodka ||| Caché de pipeline / compartida para Vodka
 Interface size ||| Tamaño da interface
+# Play time
+Play time ||| Tempo de xogo
+No play time yet. It is counted from Play until the game closes. ||| Aínda non hai tempo de xogo. Cóntase desde Xogar ata que se pecha o xogo.
+{n0} h {n1} min ||| {n0} h {n1} min
+{n0} h ||| {n0} h
+{n0} min ||| {n0} min
+less than a minute ||| menos dun minuto
+Played: {0} ||| Xogado: {0}
+In all: {0} ||| En total: {0}
+Running now ||| En execución agora
+Last played {0} ||| Última partida {0}
+Played {0} this time, {1} in all. ||| Xogaches {0} esta vez, {1} en total.
 """;
 }

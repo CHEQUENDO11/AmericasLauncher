@@ -111,4 +111,15 @@ public sealed class AppConfig
     /// <summary>World Smith Trainer VI: runner key ("Darner" or "VIctory") -> installed release tag.</summary>
     public Dictionary<string, string> WorldSmithInstalled { get; set; } = new();
     public Dictionary<string, string> MfgUnlockerInstalled { get; set; } = new();
+
+    /// <summary>Play time: runner key (a runner id, or "cnf:community" ...) -> the time it has run (MainWindow.PlayTime.cs).</summary>
+    public Dictionary<string, PlayTimeEntry> PlayTime { get; set; } = new();
+}
+
+public sealed class PlayTimeEntry
+{
+    /// <summary>The runner's name when it last ran, shown on Home.</summary>
+    public string Name { get; set; } = "";
+    public long Seconds { get; set; }
+    public DateTime? LastPlayed { get; set; }
 }

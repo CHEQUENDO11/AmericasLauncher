@@ -1544,5 +1544,17 @@ The mods folder inside the Gimzzy folder. The launcher does not create it. The f
 Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy nu încarcă încă moduri. Fișierele din acest folder nu au niciun efect.
 Pipeline / shared cache for Vodka ||| Cache comun de pipeline pentru Vodka
 Interface size ||| Dimensiunea interfeței
+# Play time
+Play time ||| Timp de joc
+No play time yet. It is counted from Play until the game closes. ||| Încă nu există timp de joc. Se numără de la Joacă până se închide jocul.
+{n0} h {n1} min ||| {n0} h {n1} min
+{n0} h ||| {n0} h
+{n0} min ||| {n0} min
+less than a minute ||| mai puțin de un minut
+Played: {0} ||| Jucat: {0}
+In all: {0} ||| În total: {0}
+Running now ||| Rulează acum
+Last played {0} ||| Ultima dată jucat {0}
+Played {0} this time, {1} in all. ||| Ați jucat {0} de data aceasta, {1} în total.
 """;
 }

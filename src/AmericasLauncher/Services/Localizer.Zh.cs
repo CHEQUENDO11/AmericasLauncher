@@ -1295,5 +1295,17 @@ The mods folder inside the Gimzzy folder. The launcher does not create it. The f
 Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy 尚不加载模组。此文件夹中的文件不会生效。
 Pipeline / shared cache for Vodka ||| Vodka 的管线 / 共享缓存
 Interface size ||| 界面大小
+# Play time
+Play time ||| 游戏时长
+No play time yet. It is counted from Play until the game closes. ||| 还没有游戏时长。从点击开始游戏到游戏关闭期间计时。
+{n0} h {n1} min ||| {n0} 小时 {n1} 分钟
+{n0} h ||| {n0} 小时
+{n0} min ||| {n0} 分钟
+less than a minute ||| 不到一分钟
+Played: {0} ||| 已玩：{0}
+In all: {0} ||| 总计：{0}
+Running now ||| 正在运行
+Last played {0} ||| 上次游玩 {0}
+Played {0} this time, {1} in all. ||| 本次游玩 {0}，总计 {1}。
 """;
 }

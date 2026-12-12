@@ -1304,5 +1304,17 @@ The mods folder inside the Gimzzy folder. The launcher does not create it. The f
 Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy пока не загружает моды. Файлы в этой папке ни на что не влияют.
 Pipeline / shared cache for Vodka ||| Конвейер / общий кэш для Vodka
 Interface size ||| Размер интерфейса
+# Play time
+Play time ||| Время в игре
+No play time yet. It is counted from Play until the game closes. ||| Времени в игре пока нет. Оно считается от нажатия «Играть» до закрытия игры.
+{n0} h {n1} min ||| {n0} ч {n1} мин
+{n0} h ||| {n0} ч
+{n0} min ||| {n0} мин
+less than a minute ||| меньше минуты
+Played: {0} ||| Сыграно: {0}
+In all: {0} ||| Всего: {0}
+Running now ||| Запущено сейчас
+Last played {0} ||| Последний запуск {0}
+Played {0} this time, {1} in all. ||| В этот раз сыграно {0}, всего {1}.
 """;
 }

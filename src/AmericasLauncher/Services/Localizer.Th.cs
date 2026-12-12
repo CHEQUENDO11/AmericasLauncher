@@ -1295,5 +1295,17 @@ The mods folder inside the Gimzzy folder. The launcher does not create it. The f
 Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy ยังไม่โหลดม็อด ไฟล์ในโฟลเดอร์นี้จะไม่มีผล
 Pipeline / shared cache for Vodka ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Vodka
 Interface size ||| ขนาดอินเทอร์เฟซ
+# Play time
+Play time ||| เวลาเล่น
+No play time yet. It is counted from Play until the game closes. ||| ยังไม่มีเวลาเล่น นับตั้งแต่กดเล่นจนเกมปิด
+{n0} h {n1} min ||| {n0} ชม. {n1} นาที
+{n0} h ||| {n0} ชม.
+{n0} min ||| {n0} นาที
+less than a minute ||| น้อยกว่าหนึ่งนาที
+Played: {0} ||| เล่นไปแล้ว: {0}
+In all: {0} ||| รวมทั้งหมด: {0}
+Running now ||| กำลังทำงาน
+Last played {0} ||| เล่นล่าสุด {0}
+Played {0} this time, {1} in all. ||| ครั้งนี้เล่น {0} รวมทั้งหมด {1}
 """;
 }

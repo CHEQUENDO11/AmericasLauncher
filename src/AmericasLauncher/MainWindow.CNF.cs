@@ -1259,6 +1259,8 @@ public partial class MainWindow
         _cnfNote = null;
         UpdateCnfState();
         DiscordRpcService.SetBuild(DiscordBuildName(CnfActive));
+        var playKey = PlayKey(CnfActive);
+        PlayTimeStart(playKey, CnfDisplayName(CnfActive));
         CnfLog($"> {script}");
         try
         {
@@ -1308,6 +1310,7 @@ public partial class MainWindow
             _cnfRunning = false;
             UpdateCnfState();
             DiscordRpcService.ClearBuild();
+            if (PlayTimeStop(playKey) is { } played) CnfLog(played);
             LoadCnfSettings();   // the game may have changed settings.ini: show what it holds now
         }
     }

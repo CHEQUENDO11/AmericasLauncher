@@ -1294,5 +1294,17 @@ The mods folder inside the Gimzzy folder. The launcher does not create it. The f
 Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy henüz mod yüklemiyor. Bu klasördeki dosyaların etkisi yok.
 Pipeline / shared cache for Vodka ||| Vodka için pipeline / paylaşılan önbellek
 Interface size ||| Arayüz boyutu
+# Play time
+Play time ||| Oynama süresi
+No play time yet. It is counted from Play until the game closes. ||| Henüz oynama süresi yok. Oyna'dan oyun kapanana kadar sayılır.
+{n0} h {n1} min ||| {n0} sa {n1} dk
+{n0} h ||| {n0} sa
+{n0} min ||| {n0} dk
+less than a minute ||| bir dakikadan az
+Played: {0} ||| Oynandı: {0}
+In all: {0} ||| Toplam: {0}
+Running now ||| Şu an çalışıyor
+Last played {0} ||| Son oynama {0}
+Played {0} this time, {1} in all. ||| Bu sefer {0} oynandı, toplam {1}.
 """;
 }

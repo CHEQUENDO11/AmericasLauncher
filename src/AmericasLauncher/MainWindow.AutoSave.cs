@@ -27,6 +27,8 @@ public partial class MainWindow
     private const string AutoSaveAmd = "Larp-AMD";
     private static readonly string[] AutoSaveAllLabels = { AutoSaveDarner, AutoSaveVictory, AutoSaveVodka, AutoSaveCnf, AutoSaveCommunity, AutoSaveAmd };
     private const string AutoSaveBackupName = "saves.old";
+    /// <summary>Install and Re-Save move the saves folder they replace to saves.replaced, so nothing is deleted at once.</summary>
+    private const string AutoSaveReplacedSuffix = ".replaced";
 
     /// <summary>One row of the list: the save, and the runners it is installed in.</summary>
     public sealed record AutoSaveItem(string Name, string Url, string InstalledOn);
@@ -316,7 +318,11 @@ public partial class MainWindow
             backups = backups.Where(b => picked.Contains(b.Label)).ToList();
         }
         var names = string.Join(", ", backups.Select(b => b.Label));
-        if (LocBox.Show("Re-Save brings back the saves from before Install for: " + names + ". The current saves folder is deleted. Continue?",
+        // The backup is made once, at the first Install: say how old it is, so newer saves are not replaced by surprise.
+        var oldest = backups.Min(b => Directory.GetLastWriteTime(b.Backup));
+        if (LocBox.Show(Localizer.T("Re-Save brings back the saves from before Install for: " + names + ". The current saves folder is deleted. Continue?")
+                + "\n\n" + Localizer.T("The backup is from") + " " + oldest.ToString("g") + ". "
+                + Localizer.T("The current saves are kept as saves.replaced until the next Install or Re-Save."),
                 "Re-Save", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
             return;
 
@@ -328,8 +334,7 @@ public partial class MainWindow
             {
                 foreach (var b in backups)
                 {
-                    if (Directory.Exists(b.Saves)) Directory.Delete(b.Saves, true);
-                    Directory.Move(b.Backup, b.Saves);
+                    FolderSwap.Replace(b.Backup, b.Saves, AutoSaveReplacedSuffix, keepAside: true);
                 }
             });
             foreach (var b in backups) _config.AutoSaveInstalled.Remove(b.Label);
@@ -402,7 +407,7 @@ public partial class MainWindow
             if (Directory.Exists(staging)) Directory.Delete(staging, true);
             throw;
         }
-        if (Directory.Exists(saves)) Directory.Delete(saves, true);
-        Directory.Move(staging, saves);
+        // The saves that were there are kept as saves.replaced until the next Install or Re-Save.
+        FolderSwap.Replace(staging, saves, AutoSaveReplacedSuffix, keepAside: true);
     }
 }

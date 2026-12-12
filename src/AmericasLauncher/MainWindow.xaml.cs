@@ -367,10 +367,36 @@ public partial class MainWindow : Window
         RefreshStorage_Click(this, new RoutedEventArgs());
     }
 
+    /// <summary>
+    /// Cool Start: deletes a runner folder except its "data" (saves and settings) and "mods" folders, which cannot be
+    /// downloaded again. A folder that has neither is deleted as a whole.
+    /// </summary>
+    private static void DeleteKeepingSavesAndMods(string dir)
+    {
+        static bool Kept(string path) =>
+            Path.GetFileName(path) is { } name
+            && (name.Equals("data", StringComparison.OrdinalIgnoreCase) || name.Equals("mods", StringComparison.OrdinalIgnoreCase));
+
+        var keeps = Directory.EnumerateDirectories(dir).Where(Kept).ToList();
+        if (keeps.Count == 0)
+        {
+            RunnerService.DeleteDirectorySafe(dir);
+            return;
+        }
+        foreach (var sub in Directory.EnumerateDirectories(dir).Where(d => !Kept(d)).ToList())
+            RunnerService.DeleteDirectorySafe(sub);
+        foreach (var file in Directory.EnumerateFiles(dir).ToList())
+        {
+            File.SetAttributes(file, FileAttributes.Normal);
+            File.Delete(file);
+        }
+    }
+
     private void CoolStart_Click(object sender, RoutedEventArgs e)
     {
         var confirm = LocBox.Show(
-            "Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files.\n\nAre you sure you want to start fresh?",
+            Localizer.T("Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files.\n\nAre you sure you want to start fresh?")
+            + "\n\n" + Localizer.T("Saves (the data folders) and mods are kept."),
             "Cool Start (Clean Reset)",
             MessageBoxButton.YesNo,
             MessageBoxImage.Warning);
@@ -379,10 +405,13 @@ public partial class MainWindow : Window
         try
         {
             var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            // A runners folder the user chose can hold other things: only the launcher's own "sources" in it is deleted.
             string[] dirsToDelete =
             [
                 Paths.Root,
-                RunnerService.EffectiveRunnersRoot,
+                string.IsNullOrWhiteSpace(RunnerService.CustomRunnersRoot)
+                    ? Paths.Root
+                    : Path.Combine(RunnerService.CustomRunnersRoot, "sources"),
                 RunnerService.PipelineCacheDir,
                 Path.Combine(localAppData, "darner"),
                 Path.Combine(localAppData, "victory"),   // the folder before the rename, if still there
@@ -400,7 +429,7 @@ public partial class MainWindow : Window
             foreach (var dir in dirsToDelete.Distinct(StringComparer.OrdinalIgnoreCase))
             {
                 if (Directory.Exists(dir))
-                    RunnerService.DeleteDirectorySafe(dir);
+                    DeleteKeepingSavesAndMods(dir);
             }
 
             _config.InstalledVersions.Clear();

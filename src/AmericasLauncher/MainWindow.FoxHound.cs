@@ -177,20 +177,34 @@ public partial class MainWindow
             }
 
             // The old copy is replaced. Its settings are not in this folder (they are in %LOCALAPPDATA%\foxhound).
+            // The zip is unpacked beside it first: the old copy is only replaced by one that has Foxhound.exe.
             FoxHoundStatusText.Text = "Unpacking...";
-            if (Directory.Exists(FoxHoundRoot)) Directory.Delete(FoxHoundRoot, recursive: true);
-            Directory.CreateDirectory(FoxHoundRoot);
-            ZipFile.ExtractToDirectory(part, FoxHoundRoot, overwriteFiles: true);
-
-            // A zip that wraps everything in one folder is unpacked one level down instead.
-            if (!File.Exists(FoxHoundExe))
+            var staging = FoxHoundRoot + ".new";
+            await Task.Run(() =>
             {
-                var inner = Directory.GetDirectories(FoxHoundRoot).FirstOrDefault(d => File.Exists(Path.Combine(d, "Foxhound.exe")));
-                if (inner == null) throw new InvalidOperationException("Foxhound.exe was not found in the zip.");
-                foreach (var entry in Directory.GetFileSystemEntries(inner))
-                    Directory.Move(entry, Path.Combine(FoxHoundRoot, Path.GetFileName(entry)));
-                Directory.Delete(inner);
-            }
+                if (Directory.Exists(staging)) RunnerService.DeleteDirectorySafe(staging);
+                Directory.CreateDirectory(staging);
+                try
+                {
+                    ZipFile.ExtractToDirectory(part, staging, overwriteFiles: true);
+
+                    // A zip that wraps everything in one folder is unpacked one level down instead.
+                    if (!File.Exists(Path.Combine(staging, "Foxhound.exe")))
+                    {
+                        var inner = Directory.GetDirectories(staging).FirstOrDefault(d => File.Exists(Path.Combine(d, "Foxhound.exe")));
+                        if (inner == null) throw new InvalidOperationException("Foxhound.exe was not found in the zip.");
+                        foreach (var entry in Directory.GetFileSystemEntries(inner))
+                            Directory.Move(entry, Path.Combine(staging, Path.GetFileName(entry)));
+                        Directory.Delete(inner);
+                    }
+                    FolderSwap.Replace(staging, FoxHoundRoot, ".old", keepAside: false);
+                }
+                catch
+                {
+                    try { if (Directory.Exists(staging)) RunnerService.DeleteDirectorySafe(staging); } catch (IOException) { }
+                    throw;
+                }
+            });
 
             _config.FoxHoundTag = tag;
             _configService.Save(_config);

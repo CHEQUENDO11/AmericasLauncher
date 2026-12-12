@@ -77,36 +77,50 @@ public sealed class ConfigService
     /// <summary>
     /// The runner list. It is read from Data\runners.json next to the exe; if that file is missing, unreadable or
     /// broken, the copy built into the exe is used and written back, so the launcher still starts (and repairs itself).
+    /// Hand edits are kept until a build ships a different list; they are then saved as runners.json.bak.
     /// </summary>
     public static List<RunnerProfile> LoadProfiles()
     {
         var dataDir = Path.Combine(AppContext.BaseDirectory, "Data");
         var path = Path.Combine(dataDir, "runners.json");
+        var shippedPath = path + ".shipped";   // the built-in list the file was last written from
         // The copy built into this exe is the one that matches it: a Data\runners.json left from an older build
         // (its notes, names and links) is replaced by it, so the list always shows this version's text.
         var embedded = ReadEmbeddedRunners();
-        try
-        {
-            var onDisk = File.ReadAllText(path);
-            if (onDisk == embedded)
-            {
-                var list = JsonSerializer.Deserialize<List<RunnerProfile>>(onDisk);
-                if (list is { Count: > 0 }) return list;
-            }
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { }
+        var onDisk = TryReadText(path);
+        var shipped = TryReadText(shippedPath);
 
-        try
+        // Unchanged since this build's list was written: any difference is the user's own edit.
+        if (onDisk != null && (onDisk == embedded || shipped == embedded) && ParseRunners(onDisk) is { Count: > 0 } kept)
         {
-            Directory.CreateDirectory(dataDir);
-            File.WriteAllText(path, embedded);
+            if (shipped != embedded) TryWrite(shippedPath, embedded);
+            return kept;
         }
+
+        // Keep what is about to be replaced, unless it is just an older build's untouched list.
+        if (onDisk != null && onDisk != embedded && onDisk != shipped) TryWrite(path + ".bak", onDisk);
+        try { Directory.CreateDirectory(dataDir); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
-        try
-        {
-            return JsonSerializer.Deserialize<List<RunnerProfile>>(embedded) ?? new();
-        }
-        catch (JsonException) { return new(); }
+        if (TryWrite(path, embedded)) TryWrite(shippedPath, embedded);
+        return ParseRunners(embedded) ?? new();
+    }
+
+    private static List<RunnerProfile>? ParseRunners(string json)
+    {
+        try { return JsonSerializer.Deserialize<List<RunnerProfile>>(json); }
+        catch (JsonException) { return null; }
+    }
+
+    private static string? TryReadText(string path)
+    {
+        try { return File.ReadAllText(path); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
+    }
+
+    private static bool TryWrite(string path, string text)
+    {
+        try { File.WriteAllText(path, text); return true; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; }
     }
 
     private static string ReadEmbeddedRunners()

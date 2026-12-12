@@ -1498,7 +1498,8 @@
                             <TextBlock Grid.Row="0" Grid.Column="2" Style="{StaticResource HomeSectionLabel}" Text="Planned / Future Updates"/>
 
                             <!-- One row per graphics card; the runners are chips in recommended order -->
-                            <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource HomeTile}" VerticalAlignment="Top">
+                        <StackPanel Grid.Row="1" Grid.Column="0" VerticalAlignment="Top">
+                            <Border Style="{StaticResource HomeTile}" VerticalAlignment="Top">
                                 <StackPanel>
                                     <Grid Margin="0,0,0,0">
                                         <Grid.ColumnDefinitions>
@@ -1510,9 +1511,10 @@
                                             <TextBlock Text="NVIDIA" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}"/>
                                         </StackPanel>
                                         <WrapPanel Grid.Column="1">
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Vodka (Inside of Launch page)"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Vodka (Inside of Larp Based)"/></Border>
                                             <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larpcity in Larp Based"/></Border>
                                             <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Original CNF in Larp Based"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Gimzzy in Larp Based"/></Border>
                                         </WrapPanel>
                                     </Grid>
                                     <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="0,16,0,0"/>
@@ -1533,6 +1535,27 @@
                                     </Grid>
                                 </StackPanel>
                             </Border>
+
+                        <!-- Play time: how long each runner has run, most first (MainWindow.PlayTime.cs) -->
+                        <Grid Margin="0,24,0,0">
+                            <TextBlock Style="{StaticResource HomeSectionLabel}" Text="Play time" HorizontalAlignment="Left"/>
+                            <TextBlock x:Name="PlayTimeTotalText" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,4,4,0"
+                                       FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.BodyMuted}"/>
+                        </Grid>
+                        <Border Style="{StaticResource HomeTile}" Padding="20,10,20,20">
+                            <StackPanel>
+                                <TextBlock x:Name="PlayTimeEmptyText" Margin="0,10,0,0" TextWrapping="Wrap"
+                                           FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.BodyMuted}"
+                                           Text="No play time yet. It is counted from Play until the game closes."/>
+                                <StackPanel x:Name="PlayTimeList"/>
+                            </StackPanel>
+                        </Border>
+
+                            <!-- The free-forever note sits under the runners, on the same baseline as the bottom of the roadmap card -->
+                            <TextBlock Margin="0,16,0,0"
+                                       Text="Install a runner, choose your settings and launch your own copy of the game. The Launcher is free and will always remain free."
+                                       FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Muted}" TextWrapping="Wrap"/>
+                        </StackPanel>
 
                             <!-- Roadmap: one icon per item -->
                             <!-- Capped at six items' height: more items scroll inside the card, not the page -->
@@ -1604,27 +1627,9 @@
                                 </StackPanel>
                                 </ScrollViewer>
                             </Border>
-
-                            <!-- The free-forever note sits under the runners, on the same baseline as the bottom of the roadmap card -->
-                            <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Bottom" Margin="0,16,0,0"
-                                       Text="Install a runner, choose your settings and launch your own copy of the game. The Launcher is free and will always remain free."
-                                       FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Muted}" TextWrapping="Wrap"/>
                         </Grid>
 
-                        <!-- Play time: how long each runner has run, most first (MainWindow.PlayTime.cs) -->
-                        <Grid Margin="0,32,0,0">
-                            <TextBlock Style="{StaticResource HomeSectionLabel}" Text="Play time" HorizontalAlignment="Left"/>
-                            <TextBlock x:Name="PlayTimeTotalText" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,4,4,0"
-                                       FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.BodyMuted}"/>
-                        </Grid>
-                        <Border Style="{StaticResource HomeTile}" Padding="20,10,20,20">
-                            <StackPanel>
-                                <TextBlock x:Name="PlayTimeEmptyText" Margin="0,10,0,0" TextWrapping="Wrap"
-                                           FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.BodyMuted}"
-                                           Text="No play time yet. It is counted from Play until the game closes."/>
-                                <StackPanel x:Name="PlayTimeList"/>
-                            </StackPanel>
-                        </Border>
+
                     </StackPanel>
                 </ScrollViewer>
 

@@ -24,6 +24,7 @@ public partial class MainWindow
     /// <summary>The text for a failed CNF page request. A network failure (site blocked or down) gets a plain explanation; other errors keep their message.</summary>
     private static string CnfReadError(string what, Exception ex, string? site = null)
     {
+        if (ex is GitHubRateLimitException) return ex.Message;   // not a network fault: the message says what it is
         if (!IsNetworkError(ex)) return what + ": " + ex.Message;
         if (string.IsNullOrEmpty(site) || string.Equals(site, CnfSite, StringComparison.OrdinalIgnoreCase))
             return CnfUnreachableText;
@@ -574,6 +575,9 @@ public partial class MainWindow
         win.Closed += (_, _) =>
         {
             scroller.Content = null;   // the controls go back where they were
+            // Gimzzy's pop-up puts them in a panel of its own (under its resolution box). They have to leave it,
+            // or they cannot go back and Game Settings never opens again, for any version.
+            if (content is FrameworkElement { Parent: Panel wrap }) wrap.Children.Remove(content);
             CnfSettingsExpander.Content = content;
         };
         win.ShowDialog();
@@ -1086,8 +1090,10 @@ public partial class MainWindow
     private static bool CnfIsKeptFile(string relative)
     {
         var r = relative.Replace('\\', '/').TrimStart('/');
+        // options.ini holds the frame rate and stream budget the user set: an update zip does not carry it either.
         return r.StartsWith("data/", StringComparison.OrdinalIgnoreCase)
-            || r.StartsWith("mods/", StringComparison.OrdinalIgnoreCase);
+            || r.StartsWith("mods/", StringComparison.OrdinalIgnoreCase)
+            || r.Equals("options.ini", StringComparison.OrdinalIgnoreCase);
     }
 
     private void CnfErrorFix_Click(object sender, RoutedEventArgs e) =>

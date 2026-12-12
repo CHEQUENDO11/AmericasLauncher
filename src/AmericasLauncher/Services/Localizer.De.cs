@@ -1201,6 +1201,25 @@ Settings on its own page ||| Einstellungen auf eigener Seite
 UI design by ||| UI-Design von
 Open its page: settings, updates and the log. ||| Öffnet die eigene Seite: Einstellungen, Updates und das Log.
 Game Settings ||| Spieleinstellungen
+# Launcher 3.0 (Vodka, Gimzzy, Larp Based, interface size)
+Open Vodka's GitHub page in your browser. ||| Öffnet die GitHub-Seite von Vodka im Browser.
+Select Version ||| Version wählen
+Pick any GitHub release, pre-releases included. Its commit is downloaded and built. ||| Wähle eine beliebige GitHub-Version, auch Vorabversionen. Ihr Commit wird heruntergeladen und gebaut.
+Checks whether a newer release or commit is available. ||| Prüft, ob eine neuere Version oder ein neuerer Commit verfügbar ist.
+New source is downloaded. Build it to get vodka.exe. ||| Neuer Quellcode wurde heruntergeladen. Baue ihn, um vodka.exe zu erhalten.
+First launch only: Vodka compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Nur beim ersten Start: Vodka kompiliert Shader — das kann mehrere zehn Minuten dauern (etwa 30–40 Min. auf einer 16-GB-Karte); Ladezeiten sind lang, nicht schließen. Bleibt der Bildschirm nach dem Kompilieren grau oder untätig, drücke einmal Enter im Spielfenster.
+Larpcity in Larp Based ||| Larpcity in Larp Based
+Original CNF in Larp Based ||| Original-CNF in Larp Based
+Larp-AMD in Larp Based ||| Larp-AMD in Larp Based
+Built from source (Stable or Select Version) ||| Aus dem Quellcode gebaut (Stable oder gewählte Version)
+Gimzzy - Based Larp-CNF Runner ||| Gimzzy - Larp-basierter Larp-CNF-Runner
+Vodka Mods Folder ||| Vodka-Mods-Ordner
+The mods folder inside the Vodka folder (%LOCALAPPDATA%\larp\mods by default). Vodka loads every .dll and .asi in it at the next start. It also loads the mods in the mods folder beside vodka.exe, which is not shown here. The folder cannot be changed here. ||| Der Mods-Ordner im Vodka-Ordner (standardmäßig %LOCALAPPDATA%\larp\mods). Vodka lädt beim nächsten Start jede .dll und .asi darin. Es lädt auch die Mods im Ordner mods neben vodka.exe, der hier nicht angezeigt wird. Der Ordner kann hier nicht geändert werden.
+Gimzzy Mods Folder ||| Gimzzy-Mods-Ordner
+The mods folder inside the Gimzzy folder. The launcher does not create it. The folder cannot be changed here. ||| Der Mods-Ordner im Gimzzy-Ordner. Der Launcher erstellt ihn nicht. Der Ordner kann hier nicht geändert werden.
+Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy lädt noch keine Mods. Dateien in diesem Ordner haben keine Wirkung.
+Pipeline / shared cache for Vodka ||| Pipeline-/Shared-Cache für Vodka
+Interface size ||| Oberflächengröße
 # Start from a shortcut (--play)
 Quick Play is not set up yet. Set it up on Home first. ||| Quick Play ist noch nicht eingerichtet. Richte es zuerst auf der Startseite ein.
 {0} is not installed. Install it on the Larp Based page first. ||| {0} ist nicht installiert. Installiere es zuerst auf der Seite Larp Based.

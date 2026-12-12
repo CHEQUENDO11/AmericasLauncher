@@ -86,7 +86,8 @@ public partial class MainWindow
         var dir = RunnerService.SourceDir(profile);
         var has = RunnerService.HasSource(profile);
         var state = VodkaSource.ReadState(dir);
-        var pending = VodkaBuildPending(profile);
+        // Also pending when the source is there but the exe is not (failed or deleted build): Install_Click builds then too.
+        var pending = VodkaBuildPending(profile) || (has && !_runners.IsInstalled(profile));
 
         UpdateSourceButton.Visibility = Visibility.Visible;
         UpdateSourceButton.Content = has ? "Update Source ▾" : "Install Source ▾";
@@ -411,14 +412,14 @@ public partial class MainWindow
         var script = Path.Combine(source, "scripts", "get-runtimes.ps1");
         if (!File.Exists(script))
         {
-            log("[!!] Vodka's source is not downloaded. Click 'Install / Update source' first.");
+            log("[!!] Vodka's source is not downloaded. Pick 'Install Stable' in the 'Install Source' menu first.");
             return false;
         }
 
         var dir = VodkaOutputDir(profile);
         if (dir == null)
         {
-            log("[!!] Vodka's source is not downloaded. Click 'Install / Update source' first.");
+            log("[!!] Vodka's source is not downloaded. Pick 'Install Stable' in the 'Install Source' menu first.");
             return false;
         }
 
@@ -435,7 +436,10 @@ public partial class MainWindow
         var curlHome = Path.Combine(Path.GetTempPath(), "AmericasLauncher-curl");
         Directory.CreateDirectory(curlHome);
         await File.WriteAllTextAsync(Path.Combine(curlHome, "_curlrc"), "ssl-no-revoke\n", CancellationToken.None);
-        var env = new Dictionary<string, string?> { ["CURL_HOME"] = curlHome };
+        // PSModulePath is removed: one inherited from PowerShell 7 (a pwsh or VS Code terminal) lists PS7's module
+        // folders first, and Windows PowerShell 5.1 then cannot find Get-FileHash, which the script uses to check
+        // every file. Without it, powershell.exe uses its own default module folders.
+        var env = new Dictionary<string, string?> { ["CURL_HOME"] = curlHome, ["PSModulePath"] = null };
 
         var code = await ProcessRunner.RunAsync("powershell.exe", args, source,
             line => { Log(line); log(line); }, CancellationToken.None, env);

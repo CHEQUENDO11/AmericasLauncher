@@ -1281,6 +1281,25 @@ UI design by ||| 介面設計：
 Open its page: settings, updates and the log. ||| 開啟它的頁面：設定、更新和記錄。
 Game Settings ||| 遊戲設定
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| 您在此選擇的主機版本會被儲存，之後啟動時將直接啟動所選主機。您可以稍後在 Quick Play 右上角的設定中變更此選項。
+# Launcher 3.0 (Vodka, Gimzzy, Larp Based, interface size)
+Open Vodka's GitHub page in your browser. ||| 在瀏覽器中開啟 Vodka 的 GitHub 頁面。
+Select Version ||| 選擇版本
+Pick any GitHub release, pre-releases included. Its commit is downloaded and built. ||| 選擇任意 GitHub 版本，包括預先發行版。會下載並建置其提交。
+Checks whether a newer release or commit is available. ||| 檢查是否有更新的版本或提交。
+New source is downloaded. Build it to get vodka.exe. ||| 已下載新的原始碼。建置它以取得 vodka.exe。
+First launch only: Vodka compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| 僅限首次啟動：Vodka 會編譯著色器——可能需要數十分鐘（16 GB 顯示卡上約 30–40 分鐘）；載入較慢，請勿關閉。若編譯後畫面一直灰屏或無回應，請在遊戲視窗中按一次 Enter。
+Larpcity in Larp Based ||| Larp Based 中的 Larpcity
+Original CNF in Larp Based ||| Larp Based 中的原版 CNF
+Larp-AMD in Larp Based ||| Larp Based 中的 Larp-AMD
+Built from source (Stable or Select Version) ||| 從原始碼建置（穩定版或所選版本）
+Gimzzy - Based Larp-CNF Runner ||| Gimzzy - 基於 Larp 的 Larp-CNF 執行器
+Vodka Mods Folder ||| Vodka 模組資料夾
+The mods folder inside the Vodka folder (%LOCALAPPDATA%\larp\mods by default). Vodka loads every .dll and .asi in it at the next start. It also loads the mods in the mods folder beside vodka.exe, which is not shown here. The folder cannot be changed here. ||| Vodka 資料夾內的模組資料夾（預設 %LOCALAPPDATA%\larp\mods）。Vodka 會在下次啟動時載入其中所有 .dll 和 .asi。它也會載入 vodka.exe 旁邊 mods 資料夾中的模組，該資料夾不在此處顯示。此處無法變更該資料夾。
+Gimzzy Mods Folder ||| Gimzzy 模組資料夾
+The mods folder inside the Gimzzy folder. The launcher does not create it. The folder cannot be changed here. ||| Gimzzy 資料夾內的模組資料夾。啟動器不會建立它。此處無法變更該資料夾。
+Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy 尚不載入模組。此資料夾中的檔案不會生效。
+Pipeline / shared cache for Vodka ||| Vodka 的管線 / 共用快取
+Interface size ||| 介面大小
 # Start from a shortcut (--play)
 Quick Play is not set up yet. Set it up on Home first. ||| 尚未設定快速遊戲。請先在首頁設定。
 {0} is not installed. Install it on the Larp Based page first. ||| {0} 尚未安裝。請先在 Larp Based 頁面安裝。

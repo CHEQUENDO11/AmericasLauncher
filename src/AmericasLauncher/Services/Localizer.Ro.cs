@@ -1525,6 +1525,25 @@ Install Stable ||| Instalează Stable
 Install Experimental ||| Instalează Experimental
 The commit of the latest GitHub release (recommended). ||| Commit-ul ultimei versiuni de pe GitHub (recomandat).
 The latest commit of the development branch. May be unstable. ||| Ultimul commit al ramurii de dezvoltare. Poate fi instabil.
+# Launcher 3.0 (Vodka, Gimzzy, Larp Based, interface size)
+Open Vodka's GitHub page in your browser. ||| Deschide pagina GitHub a Vodka în browser.
+Select Version ||| Alegeți versiunea
+Pick any GitHub release, pre-releases included. Its commit is downloaded and built. ||| Alegeți orice versiune GitHub, inclusiv pre-lansări. Commit-ul ei este descărcat și compilat.
+Checks whether a newer release or commit is available. ||| Verifică dacă există o versiune sau un commit mai nou.
+New source is downloaded. Build it to get vodka.exe. ||| S-a descărcat cod nou. Compilați-l pentru a obține vodka.exe.
+First launch only: Vodka compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Doar la prima pornire: Vodka compilează shaderele — poate dura zeci de minute (circa 30–40 min raportate pe o placă de 16 GB); încărcările sunt lente, nu-l închideți. Dacă ecranul rămâne gri sau inactiv după compilare, apăsați o dată Enter în fereastra jocului.
+Larpcity in Larp Based ||| Larpcity în Larp Based
+Original CNF in Larp Based ||| CNF original în Larp Based
+Larp-AMD in Larp Based ||| Larp-AMD în Larp Based
+Built from source (Stable or Select Version) ||| Compilat din sursă (stabilă sau versiunea aleasă)
+Gimzzy - Based Larp-CNF Runner ||| Gimzzy - Runner Larp-CNF bazat pe Larp
+Vodka Mods Folder ||| Folderul de moduri Vodka
+The mods folder inside the Vodka folder (%LOCALAPPDATA%\larp\mods by default). Vodka loads every .dll and .asi in it at the next start. It also loads the mods in the mods folder beside vodka.exe, which is not shown here. The folder cannot be changed here. ||| Folderul de moduri din folderul Vodka (%LOCALAPPDATA%\larp\mods implicit). Vodka încarcă fiecare .dll și .asi din el la următoarea pornire. Încarcă și modurile din folderul mods de lângă vodka.exe, care nu este afișat aici. Folderul nu poate fi schimbat aici.
+Gimzzy Mods Folder ||| Folderul de moduri Gimzzy
+The mods folder inside the Gimzzy folder. The launcher does not create it. The folder cannot be changed here. ||| Folderul de moduri din folderul Gimzzy. Lansatorul nu îl creează. Folderul nu poate fi schimbat aici.
+Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy nu încarcă încă moduri. Fișierele din acest folder nu au niciun efect.
+Pipeline / shared cache for Vodka ||| Cache comun de pipeline pentru Vodka
+Interface size ||| Dimensiunea interfeței
 # Start from a shortcut (--play)
 Quick Play is not set up yet. Set it up on Home first. ||| Joc rapid nu este încă configurat. Configurați-l mai întâi pe pagina principală.
 {0} is not installed. Install it on the Larp Based page first. ||| {0} nu este instalat. Instalați-l mai întâi pe pagina Larp Based.

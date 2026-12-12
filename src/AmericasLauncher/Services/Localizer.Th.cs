@@ -1276,6 +1276,25 @@ UI design by ||| ออกแบบ UI โดย
 Open its page: settings, updates and the log. ||| เปิดหน้าของมัน: การตั้งค่า การอัปเดต และบันทึก
 Game Settings ||| ตั้งค่าเกม
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| เวอร์ชันคอนโซลที่คุณเลือกที่นี่จะถูกบันทึก และการเปิดครั้งต่อไปจะเปิดคอนโซลที่เลือกโดยตรง คุณเปลี่ยนตัวเลือกนี้ทีหลังได้จากการตั้งค่ามุมขวาบนของ Quick Play
+# Launcher 3.0 (Vodka, Gimzzy, Larp Based, interface size)
+Open Vodka's GitHub page in your browser. ||| เปิดหน้า GitHub ของ Vodka ในเบราว์เซอร์
+Select Version ||| เลือกเวอร์ชัน
+Pick any GitHub release, pre-releases included. Its commit is downloaded and built. ||| เลือกเวอร์ชันใดก็ได้บน GitHub รวมถึงรุ่นก่อนเผยแพร่ ระบบจะดาวน์โหลดคอมมิตนั้นแล้วบิลด์
+Checks whether a newer release or commit is available. ||| ตรวจสอบว่ามีเวอร์ชันหรือคอมมิตที่ใหม่กว่าหรือไม่
+New source is downloaded. Build it to get vodka.exe. ||| ดาวน์โหลดซอร์สใหม่แล้ว บิลด์เพื่อให้ได้ vodka.exe
+First launch only: Vodka compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| เฉพาะการเปิดครั้งแรก: Vodka จะคอมไพล์เชเดอร์ — อาจใช้เวลาหลายสิบนาที (มีรายงานประมาณ 30–40 นาทีบนการ์ด 16 GB) การโหลดจะช้า อย่าปิด หากหน้าจอยังเป็นสีเทาหรือนิ่งหลังคอมไพล์ ให้กด Enter หนึ่งครั้งในหน้าต่างเกม
+Larpcity in Larp Based ||| Larpcity ใน Larp Based
+Original CNF in Larp Based ||| CNF ต้นฉบับใน Larp Based
+Larp-AMD in Larp Based ||| Larp-AMD ใน Larp Based
+Built from source (Stable or Select Version) ||| บิลด์จากซอร์ส (เสถียรหรือเวอร์ชันที่เลือก)
+Gimzzy - Based Larp-CNF Runner ||| Gimzzy - รันเนอร์ Larp-CNF ที่อิง Larp
+Vodka Mods Folder ||| โฟลเดอร์ม็อด Vodka
+The mods folder inside the Vodka folder (%LOCALAPPDATA%\larp\mods by default). Vodka loads every .dll and .asi in it at the next start. It also loads the mods in the mods folder beside vodka.exe, which is not shown here. The folder cannot be changed here. ||| โฟลเดอร์ม็อดในโฟลเดอร์ Vodka (ค่าเริ่มต้น %LOCALAPPDATA%\larp\mods) Vodka จะโหลดไฟล์ .dll และ .asi ทั้งหมดในโฟลเดอร์นี้เมื่อเริ่มครั้งถัดไป และยังโหลดม็อดในโฟลเดอร์ mods ข้าง vodka.exe ซึ่งไม่แสดงที่นี่ เปลี่ยนโฟลเดอร์ที่นี่ไม่ได้
+Gimzzy Mods Folder ||| โฟลเดอร์ม็อด Gimzzy
+The mods folder inside the Gimzzy folder. The launcher does not create it. The folder cannot be changed here. ||| โฟลเดอร์ม็อดในโฟลเดอร์ Gimzzy ตัวเปิดจะไม่สร้างให้ เปลี่ยนโฟลเดอร์ที่นี่ไม่ได้
+Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy ยังไม่โหลดม็อด ไฟล์ในโฟลเดอร์นี้จะไม่มีผล
+Pipeline / shared cache for Vodka ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Vodka
+Interface size ||| ขนาดอินเทอร์เฟซ
 # Start from a shortcut (--play)
 Quick Play is not set up yet. Set it up on Home first. ||| ยังไม่ได้ตั้งค่าเล่นด่วน ตั้งค่าที่หน้าหลักก่อน
 {0} is not installed. Install it on the Larp Based page first. ||| {0} ยังไม่ได้ติดตั้ง ติดตั้งที่หน้า Larp Based ก่อน

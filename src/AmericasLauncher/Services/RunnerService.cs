@@ -252,7 +252,14 @@ public sealed class RunnerService
                 s => { lock (lines) lines.Add(s); }, cts.Token);
 
             if (code != 0)
-                return RunnerHealthState.Broken;
+            {
+                // Only an answer that says the repository is gone makes it Broken. No internet, a blocked site or a
+                // server that is down says nothing about the repository: the runner keeps the state its files give.
+                bool gone;
+                lock (lines) gone = lines.Any(IsRepositoryGoneLine);
+                if (gone) return RunnerHealthState.Broken;
+                return IsInstalled(p) ? RunnerHealthState.UpToDate : RunnerHealthState.NotInstalled;
+            }
 
             if (!IsInstalled(p))
                 return RunnerHealthState.NotInstalled;
@@ -410,6 +417,16 @@ public sealed class RunnerService
     /// <summary>Runners that use the Stable / Experimental source channels (Vodka and VIctory-Bogdy).</summary>
     public static bool IsChannelRunner(RunnerProfile? p) => p?.Id is "vodka" or "victory-bogdy";
 
+    /// <summary>
+    /// True for the lines git prints when the server answered that the repository does not exist (or, for a deleted or
+    /// private one, asked for a sign-in that the launcher never gives).
+    /// </summary>
+    private static bool IsRepositoryGoneLine(string line) =>
+        line.Contains("not found", StringComparison.OrdinalIgnoreCase)
+        || line.Contains("Authentication failed", StringComparison.OrdinalIgnoreCase)
+        || line.Contains("could not read Username", StringComparison.OrdinalIgnoreCase)
+        || line.Contains("does not appear to be a git repository", StringComparison.OrdinalIgnoreCase);
+
     public static bool HasSource(RunnerProfile p) => Directory.Exists(Path.Combine(SourceDir(p), ".git"));
 
     /// <summary>Short git revision of the downloaded source, or "" if there is none.</summary>
@@ -562,6 +579,8 @@ public sealed class RunnerService
             log("[!!] vcvars64.bat was not found and the MSVC / Windows SDK folders could not be used: the build may fail to find link.exe or msvcrt.lib.");
         else if (manualEnv != null)
             log("[..] vcvars64.bat was not found: using the MSVC and Windows SDK folders directly.");
+        if (ProcessRunner.QuotedPathEntries() is var quoted and > 0)
+            log($"[..] {quoted} entries of your PATH have stray quote marks (an installer wrote them wrong). They break vcvars64.bat, so they are left out for this build. Windows' own PATH is not changed.");
         var buildScript = Path.Combine(Path.GetTempPath(), "AmericasLauncher-build.cmd");
         // Vodka and VIctory-Bogdy both compile the same replacement HLSL shaders, which name a variable 'matrix'
         // (a reserved word in HLSL) and need a dxc that accepts -HV 2021.

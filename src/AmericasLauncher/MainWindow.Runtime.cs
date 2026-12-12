@@ -27,7 +27,7 @@ public partial class MainWindow
         new("larpcity", "Larpcity (Community)", () => CnfCommunityFolder, @"bin\larp.exe", "bin"),
         new("amd", "Larp-AMD", () => CnfAmdFolder, @"bin\larp.exe", "bin"),
         new("gimzzy", "Gimzzy", () => CnfGimzzyFolder, @"bin\launch.ps1", "bin"),
-        new("vodka", "Vodka", () => { var p = _profiles.FirstOrDefault(IsVodka); return p == null ? null : VodkaOutputDir(p); }, "vodka.exe", ""),
+        new("vodka", "Vodka", () => { var p = RuntimeVodkaProfile(); return p == null ? null : VodkaOutputDir(p); }, "vodka.exe", ""),
     ];
 
     private async Task RefreshRuntimePageAsync()
@@ -74,9 +74,10 @@ public partial class MainWindow
     {
         var column = new StackPanel();
 
-        var grid = new Grid { Margin = new Thickness(18, 14, 18, 10) };
+        var grid = new Grid { Margin = new Thickness(18, 14, 18, 10), Background = Brushes.Transparent, Cursor = System.Windows.Input.Cursors.Hand };
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
         var dotHost = new Grid { Width = 10, Height = 10, Margin = new Thickness(0, 6, 14, 0), VerticalAlignment = VerticalAlignment.Top };
@@ -103,11 +104,23 @@ public partial class MainWindow
         };
         Grid.SetColumn(pill, 2);
         grid.Children.Add(pill);
+
+        var chevron = new TextBlock { Text = "\u25B8", FontSize = 13, Foreground = ThemeBrushes.Get("Text.Muted"), Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+        Grid.SetColumn(chevron, 3);
+        grid.Children.Add(chevron);
         column.Children.Add(grid);
+
+        var list = new StackPanel { Margin = new Thickness(42, 0, 18, 14), Visibility = Visibility.Collapsed };
+        var status = new TextBlock { FontSize = 12, Foreground = ThemeBrushes.Get("Text.Muted"), Margin = new Thickness(0, 6, 0, 0), TextWrapping = TextWrapping.Wrap, Visibility = Visibility.Collapsed };
+        grid.MouseLeftButtonUp += (_, _) =>
+        {
+            bool open = list.Visibility != Visibility.Visible;
+            list.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+            chevron.Text = open ? "\u25BE" : "\u25B8";
+        };
 
         if (result != null)
         {
-            var list = new StackPanel { Margin = new Thickness(42, 0, 18, 14) };
             foreach (var c in result.Components)
             {
                 var line = new Grid { Margin = new Thickness(0, 3, 0, 3) };
@@ -130,27 +143,38 @@ public partial class MainWindow
                     install.Click += async (_, _) =>
                     {
                         install.IsEnabled = false;
-                        await InstallRuntimeComponentAsync(runner.Id, component);
-                        await RefreshRuntimePageAsync();
+                        var ok = await InstallRuntimeComponentAsync(runner.Id, component, msg => { status.Text = msg; status.Visibility = Visibility.Visible; });
+                        if (ok) await RefreshRuntimePageAsync();
+                        else install.IsEnabled = true;
                     };
                     Grid.SetColumn(install, 2);
                     line.Children.Add(install);
                 }
                 list.Children.Add(line);
             }
+            list.Children.Add(status);
+            column.Children.Add(list);
+        }
+        else
+        {
             column.Children.Add(list);
         }
         return column;
     }
 
     /// <summary>Install of one missing component. Vodka uses its own runtime download; other runners have no source yet.</summary>
-    private async Task InstallRuntimeComponentAsync(string runnerId, string component)
+    private async Task<bool> InstallRuntimeComponentAsync(string runnerId, string component, Action<string> show)
     {
-        if (runnerId != "vodka") return;
-        var profile = _profiles.FirstOrDefault(IsVodka);
-        if (profile == null) return;
-        await DownloadVodkaRuntimesAsync(profile, new[] { component }, _ => { });
+        if (runnerId != "vodka") return false;
+        var profile = RuntimeVodkaProfile();
+        if (profile == null) { show("Vodka profile not found."); return false; }
+        show($"Downloading {component}...");
+        return await DownloadVodkaRuntimesAsync(profile, new[] { component }, show);
     }
+
+    // Vodka sits in _launchProfiles when it is not in the runner list (same fallback as MainWindow.CNF.cs).
+    private RunnerProfile? RuntimeVodkaProfile() =>
+        _profiles.FirstOrDefault(IsVodka) ?? _launchProfiles.FirstOrDefault(IsVodka);
 
     private static string RuntimeSummary(int ok, int total) => $"{ok} of {total}";
 

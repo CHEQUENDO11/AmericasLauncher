@@ -1488,8 +1488,10 @@ public partial class MainWindow : Window
         var installed = _launchProfiles.Where(p => !p.IsPageRunner && RunnerInstalled(p)).ToList();   // page runners have their own settings, not launch options
         var requested = _launchOptionsTarget;
         _launchOptionsTarget = null;
-        // Quick Play sets a runner up before it is installed: it is listed anyway.
-        if (requested != null && installed.All(p => p.Id != requested.Id) && _launchProfiles.Any(p => p.Id == requested.Id))
+        // Quick Play sets a runner up before it is installed: it is listed anyway. So is a runner whose gear was
+        // clicked while it is not in the Launch list (Vodka, shown on Larp Based).
+        if (requested != null && installed.All(p => p.Id != requested.Id)
+            && (_launchProfiles.Any(p => p.Id == requested.Id) || (!requested.IsPageRunner && RunnerInstalled(requested))))
             installed.Add(requested);
         var target = installed.FirstOrDefault(p => p.Id == requested?.Id)
                      ?? installed.FirstOrDefault(p => p.Id == _launchOptionsRunner?.Id)
@@ -2503,6 +2505,14 @@ public partial class MainWindow : Window
         LaunchButton.IsEnabled = !busy && !missingCustom;
         RunnerBox.IsEnabled = !busy;
         Progress.IsIndeterminate = busy;
+        SyncGitCheckButton();
+    }
+
+    /// <summary>Check for updates on a git runner's card: off while a job or a game runs, on again when it ends.</summary>
+    private void SyncGitCheckButton()
+    {
+        if (PageRunnerCheckButton != null && Selected is { IsPageRunner: false } p && !RunnerService.IsChannelRunner(p))
+            PageRunnerCheckButton.IsEnabled = !Progress.IsIndeterminate && _launchCts == null;
     }
 
     /// <summary>Switches the Launch button between "Launch Game" and "Stop Game" and locks the rest of the UI.</summary>
@@ -2516,6 +2526,7 @@ public partial class MainWindow : Window
         InstallButton.IsEnabled = !active && !isBroken && !missingCustom;
         RunnerBox.IsEnabled = !active;
         Progress.IsIndeterminate = active;
+        SyncGitCheckButton();
     }
 
     private void EndLaunch(CancellationTokenSource cts)

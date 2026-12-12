@@ -842,14 +842,26 @@
                                         </Border>
                                     </Popup>
 
-                                    <StackPanel Grid.Row="2" HorizontalAlignment="Left" MaxWidth="680">
+                                    <!-- Bottom of the banner. The description sits in the row that gives way: when the banner is too short
+                                         for everything (a small window, a long language, a wrapped button row), the description loses lines
+                                         (its tooltip has the full text) and the buttons, the version and the links stay visible.
+                                         Docked to the bottom: if even that is not enough, the name stays and the last line is cut. -->
+                                    <DockPanel Grid.Row="1" LastChildFill="False">
+                                    <Grid DockPanel.Dock="Bottom" HorizontalAlignment="Left" MaxWidth="680">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                    <StackPanel Grid.Row="0">
                                         <!-- The name, then who made it (FoxHound and ReVIctory; empty for the others). Two TextBlocks, not Runs: the
                                              translator sets a TextBlock's Text, which would replace bound Runs for good. -->
                                         <DockPanel HorizontalAlignment="Left" LastChildFill="True">
                                             <TextBlock DockPanel.Dock="Right" Text="{Binding SelectedItem.Author, ElementName=RunnerBox}" FontSize="{StaticResource Type.Small}"
                                                        Foreground="{DynamicResource Text.Secondary}" VerticalAlignment="Bottom" Margin="2,0,0,7"/>
                                             <TextBlock Text="{Binding SelectedItem.Name, ElementName=RunnerBox}" FontFamily="{DynamicResource Font.Display}" FontSize="{StaticResource Type.Display}"
-                                                       FontWeight="Bold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
+                                                       FontWeight="Bold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"
+                                                       ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                                         </DockPanel>
                                         <DockPanel Margin="0,6,0,0">
                                             <Ellipse DockPanel.Dock="Left" Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center"
@@ -862,8 +874,9 @@
                                                        TextWrapping="Wrap" LineHeight="19" MaxHeight="38" TextTrimming="CharacterEllipsis"
                                                        ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                                         </DockPanel>
+                                    </StackPanel>
                                         <!-- Kept to the banner's darker left side (as on CNF) so it never runs over the bright art; the full text is the tooltip -->
-                                        <TextBlock Text="{Binding SelectedItem.Notes, ElementName=RunnerBox}"
+                                        <TextBlock Grid.Row="1" Text="{Binding SelectedItem.Notes, ElementName=RunnerBox}"
                                                    ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
                                                    FontSize="{StaticResource Type.Small}"
                                                    Foreground="{DynamicResource Text.BodyMuted}"
@@ -874,6 +887,7 @@
                                                    TextTrimming="CharacterEllipsis"
                                                    HorizontalAlignment="Left"
                                                    Margin="0,4,0,0"/>
+                                    <StackPanel Grid.Row="2">
                                         <!-- Page runners: their page's status line (update checks, downloads), mirrored here -->
                                         <TextBlock x:Name="PageRunnerNoteText" Visibility="Collapsed"
                                                    FontSize="{StaticResource Type.Small}" FontWeight="SemiBold"
@@ -964,7 +978,8 @@
                                                     Click="Runtime_Click"/>
                                             <!-- Secondary actions share one dock; what shows depends on the runner (MainWindow.RunnerList.cs) -->
                                             <Border x:Name="LaunchActionDock" Style="{StaticResource ActionDock}" Margin="0,0,10,8">
-                                                <StackPanel Orientation="Horizontal">
+                                                <!-- Wraps: in a narrow window (or a long language) the last buttons go to a second line instead of being cut off -->
+                                                <WrapPanel>
                                                     <!-- Shown only with "Review Before Build" on (Settings) -->
                                                     <Button x:Name="UpdateSourceButton" Style="{StaticResource DockButton}" Tag="&#xE72C;"
                                                             Content="↻  Update Source" Visibility="Collapsed"
@@ -1017,7 +1032,7 @@
                                                     <!-- Every runner but Vodka and VIctory-bogdy (they have their own): checks for a newer version -->
                                                     <Button x:Name="PageRunnerCheckButton" Style="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates"
                                                             Visibility="Collapsed" ToolTip="Checks whether the runner has a newer release." Click="PageRunnerCheck_Click"/>
-                                                </StackPanel>
+                                                </WrapPanel>
                                             </Border>
                                         </WrapPanel>
                                         <!-- Meta row: the version, then the links (out to the web ↗, or to the runner's own page →) -->
@@ -1041,6 +1056,8 @@
                                             </StackPanel>
                                         </WrapPanel>
                                     </StackPanel>
+                                    </Grid>
+                                    </DockPanel>
                                 </Grid>
                             </Border>
                             </Border>

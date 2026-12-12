@@ -354,6 +354,8 @@ public partial class MainWindow
         _vodkaOnCnf = on;
         if (on)
         {
+            VodkaFirstLaunchCard.Visibility = Visibility.Visible;
+            VodkaNoteBorder.Visibility = Visibility.Collapsed;
             LaunchView.Children.Remove(LaunchDetailPanel);
             CnfVodkaHost.Content = LaunchDetailPanel;
             CnfVodkaHost.Visibility = Visibility.Visible;

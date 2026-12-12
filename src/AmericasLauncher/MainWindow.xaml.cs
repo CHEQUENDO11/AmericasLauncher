@@ -2157,6 +2157,14 @@ public partial class MainWindow : Window
         }
     }
 
+    /// <summary>Game opens its download page in the browser; it never becomes a page, so it stays unchecked.</summary>
+    private void DownloadGameNav_Click(object sender, RoutedEventArgs e)
+    {
+        DownloadGameNavButton.IsChecked = false;
+        try { Process.Start(new ProcessStartInfo("https://gtahub.st/a/ddls") { UseShellExecute = true }); }
+        catch (Exception ex) { LocBox.Show(ex.Message, "Game", MessageBoxButton.OK, MessageBoxImage.Error); }
+    }
+
     private void Quit_Click(object sender, RoutedEventArgs e)
     {
         if (LocBox.Show("Quit Americas Launcher?", "Quit", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;

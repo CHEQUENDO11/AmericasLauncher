@@ -569,14 +569,14 @@
                                 </Border>
                             </DockPanel>
                         </RadioButton>
-                        <!-- Coming soon: not clickable yet -->
-                        <RadioButton x:Name="DownloadGameNavButton" GroupName="Nav" IsEnabled="False" Focusable="False"
-                                     Style="{StaticResource NavRadioStyle}" HorizontalContentAlignment="Stretch" ToolTip="Coming soon">
+                        <!-- Opens the download page in the browser (no page, so it is not in the Nav group) -->
+                        <RadioButton x:Name="DownloadGameNavButton" Click="DownloadGameNav_Click"
+                                     Style="{StaticResource NavRadioStyle}" HorizontalContentAlignment="Stretch">
                             <DockPanel>
                                 <TextBlock Style="{StaticResource NavIcon}" Text="&#xE896;"/>
                                 <TextBlock Text="Game" VerticalAlignment="Center"/>
-                                <Border Background="{DynamicResource Surface.Elevated}" CornerRadius="4" Padding="6,1" Margin="8,0,4,0" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                    <TextBlock Text="Soon" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Muted}"/>
+                                <Border Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,4,0" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
                                 </Border>
                             </DockPanel>
                         </RadioButton>
@@ -1511,10 +1511,11 @@
                                             <TextBlock Text="NVIDIA" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}"/>
                                         </StackPanel>
                                         <WrapPanel Grid.Column="1">
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Vodka (Inside of Larp Based)"/></Border>
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larpcity in Larp Based"/></Border>
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Original CNF in Larp Based"/></Border>
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Gimzzy in Larp Based"/></Border>
+                                                                                        <Border Style="{StaticResource HomeRunnerChip}" Tag="vodka" Cursor="Hand" MouseLeftButtonUp="HomeRunnerChip_Click"><TextBlock Text="Vodka in Larp Based"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}" Tag="community" Cursor="Hand" MouseLeftButtonUp="HomeRunnerChip_Click"><TextBlock Text="Larpcity in Larp Based"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}" Tag="original" Cursor="Hand" MouseLeftButtonUp="HomeRunnerChip_Click"><TextBlock Text="Original CNF in Larp Based"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}" Tag="gimzzy" Cursor="Hand" MouseLeftButtonUp="HomeRunnerChip_Click"><TextBlock Text="Gimzzy in Larp Based"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="MiniXS"/></Border>
                                         </WrapPanel>
                                     </Grid>
                                     <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="0,16,0,0"/>
@@ -1528,9 +1529,9 @@
                                             <TextBlock Text="AMD" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}"/>
                                         </StackPanel>
                                         <WrapPanel Grid.Column="1">
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larpcity in Larp Based"/></Border>
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larp-AMD in Larp Based"/></Border>
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="ReVIctory"/></Border>
+                                                                                        <Border Style="{StaticResource HomeRunnerChip}" Tag="community" Cursor="Hand" MouseLeftButtonUp="HomeRunnerChip_Click"><TextBlock Text="Larpcity in Larp Based"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}" Tag="amd" Cursor="Hand" MouseLeftButtonUp="HomeRunnerChip_Click"><TextBlock Text="Larp-AMD in Larp Based"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="MiniXS"/></Border>
                                         </WrapPanel>
                                     </Grid>
                                 </StackPanel>
@@ -2243,7 +2244,12 @@
                                                    Foreground="{DynamicResource Text.Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Grid>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <TextBlock Text="Vodka" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="Vodka" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
+                                            <Border Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
+                                            </Border>
+                                        </StackPanel>
                                         <TextBlock Text="Vodka - Nvidia Only" TextWrapping="Wrap" FontSize="{StaticResource Type.Caption}" Foreground="{DynamicResource Text.Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
                                     </StackPanel>
                                 </Grid>
@@ -2297,7 +2303,12 @@
                                                    Foreground="{DynamicResource Text.Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Grid>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <TextBlock Text="Gimzzy" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="Gimzzy" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
+                                            <Border Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
+                                            </Border>
+                                        </StackPanel>
                                         <TextBlock Text="Gimzzy - Based Larp-CNF Runner" FontSize="{StaticResource Type.Caption}" Foreground="{DynamicResource Text.Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
                                     </StackPanel>
                                 </Grid>

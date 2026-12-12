@@ -425,6 +425,21 @@ public partial class MainWindow
 
     private void CnfCardGimzzy_Click(object sender, RoutedEventArgs e) => CnfSelectRunner(CnfRunner.Gimzzy);
 
+    /// <summary>A runner chip on the Home page: opens the Larp Based page with that runner's card open.</summary>
+    private void HomeRunnerChip_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        if (sender is not System.Windows.Controls.Border { Tag: string runner }) return;
+        CnfNavButton.IsChecked = true;
+        switch (runner)
+        {
+            case "vodka": CnfCardVodka_Click(sender, e); break;
+            case "community": CnfSelectRunner(CnfRunner.Community); break;
+            case "original": CnfSelectRunner(CnfRunner.Original); break;
+            case "amd": CnfSelectRunner(CnfRunner.Amd); break;
+            case "gimzzy": CnfSelectRunner(CnfRunner.Gimzzy); break;
+        }
+    }
+
     /// <summary>
     /// The version list on the left, styled like the Launch runner list: the shown version is the selected row, and each
     /// row's status tile says whether that version is installed (a check), has a newer release (the shown one, after a check)

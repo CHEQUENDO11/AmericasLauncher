@@ -86,7 +86,8 @@ public partial class MainWindow
         var dir = RunnerService.SourceDir(profile);
         var has = RunnerService.HasSource(profile);
         var state = VodkaSource.ReadState(dir);
-        var pending = VodkaBuildPending(profile);
+        // Also pending when the source is there but the exe is not (failed or deleted build): Install_Click builds then too.
+        var pending = VodkaBuildPending(profile) || (has && !_runners.IsInstalled(profile));
 
         UpdateSourceButton.Visibility = Visibility.Visible;
         UpdateSourceButton.Content = has ? "Update Source ▾" : "Install Source ▾";
@@ -411,14 +412,14 @@ public partial class MainWindow
         var script = Path.Combine(source, "scripts", "get-runtimes.ps1");
         if (!File.Exists(script))
         {
-            log("[!!] Vodka's source is not downloaded. Click 'Install / Update source' first.");
+            log("[!!] Vodka's source is not downloaded. Pick 'Install Stable' in the 'Install Source' menu first.");
             return false;
         }
 
         var dir = VodkaOutputDir(profile);
         if (dir == null)
         {
-            log("[!!] Vodka's source is not downloaded. Click 'Install / Update source' first.");
+            log("[!!] Vodka's source is not downloaded. Pick 'Install Stable' in the 'Install Source' menu first.");
             return false;
         }
 

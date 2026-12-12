@@ -562,6 +562,8 @@ public sealed class RunnerService
             log("[!!] vcvars64.bat was not found and the MSVC / Windows SDK folders could not be used: the build may fail to find link.exe or msvcrt.lib.");
         else if (manualEnv != null)
             log("[..] vcvars64.bat was not found: using the MSVC and Windows SDK folders directly.");
+        if (ProcessRunner.QuotedPathEntries() is var quoted and > 0)
+            log($"[..] {quoted} entries of your PATH have stray quote marks (an installer wrote them wrong). They break vcvars64.bat, so they are left out for this build. Windows' own PATH is not changed.");
         var buildScript = Path.Combine(Path.GetTempPath(), "AmericasLauncher-build.cmd");
         // Vodka and VIctory-Bogdy both compile the same replacement HLSL shaders, which name a variable 'matrix'
         // (a reserved word in HLSL) and need a dxc that accepts -HV 2021.

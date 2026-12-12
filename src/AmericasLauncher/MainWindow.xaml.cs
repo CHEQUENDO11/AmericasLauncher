@@ -1545,7 +1545,17 @@ public partial class MainWindow : Window
     {
         if (sender is not System.Windows.Controls.Button { Tag: RunnerProfile profile }) return;
         e.Handled = true;
+        OpenRunnerSettings(profile);
+    }
 
+    /// <summary>The gear on the Launch banner: the same as the gear on the selected runner's card.</summary>
+    private void RunnerGear_Click(object sender, RoutedEventArgs e)
+    {
+        if (Selected is { } profile) OpenRunnerSettings(profile);
+    }
+
+    private void OpenRunnerSettings(RunnerProfile profile)
+    {
         if (IsCustomId(profile.Id))
         {
             ShowRunnerSettingsPopup(profile, finishSetup: false);   // name, GitHub URL and Remove

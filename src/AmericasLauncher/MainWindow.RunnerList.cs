@@ -205,7 +205,11 @@ public partial class MainWindow
     /// <summary>Darner (its entry in Data\runners.json), FoxHound and ReVIctory.</summary>
     private IEnumerable<RunnerProfile> PageRunners()
     {
-        if (_profiles?.FirstOrDefault(IsNvidiaProfile) is { } darner) yield return darner;
+        if (_profiles?.FirstOrDefault(IsNvidiaProfile) is { } darner)
+        {
+            darner.Author = "  by TrustNo1-Coder";   // as on its page
+            yield return darner;
+        }
         yield return _foxHoundItem;
         yield return _reVIctoryItem;
     }
@@ -265,10 +269,13 @@ public partial class MainWindow
     {
         if (PageRunnerOpenButton == null) return;
         var review = _config.ReviewBeforeBuild;
-        // What only FoxHound and ReVIctory have shows with their card and goes away with any other.
         var fox = IsFoxHound(Selected);
-        FoxHoundSettingsButton.Visibility = fox ? Visibility.Visible : Visibility.Collapsed;
-        ReVIctoryGearButton.Visibility = IsReVIctory(Selected) ? Visibility.Visible : Visibility.Collapsed;
+        // The gear on the banner is the gear on the card: the runner's settings or options.
+        RunnerGearButton.Visibility = Selected != null ? Visibility.Visible : Visibility.Collapsed;
+        RunnerGearButton.ToolTip = fox ? "Settings"
+            : IsReVIctory(Selected) ? "More options"
+            : Selected is { IsPageRunner: true } ? "Open its page: settings, updates and the log."
+            : "Launch options for this runner";
         LaunchButton.ToolTip = fox && FoxHoundInstalled
             ? "Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window." : null;
         // Vodka and VIctory-Bogdy turn the primary button grey until they are built: every other runner gets it back.
@@ -288,8 +295,7 @@ public partial class MainWindow
                 PageRunnerCheckButton.Visibility = Visibility.Collapsed;
                 PageRunnerReleasesButton.Visibility = Visibility.Collapsed;
                 PageRunnerNoteText.Visibility = Visibility.Collapsed;
-                RunnerGithubButton.Visibility = Visibility.Collapsed;
-                VodkaGithubButton.Visibility = Visibility.Visible;
+                RunnerGithubButton.Visibility = Visibility.Visible;
                 VodkaCheckButton.Visibility = Visibility.Visible;
                 VodkaCheckButton.IsEnabled = true;
                 // Launch needs a built vodka.exe; until then it is the dark dock style, like Update Source.
@@ -307,9 +313,9 @@ public partial class MainWindow
             InstallButton.Tag = review ? "\uE90F" : "\uE896";   // wrench for Build, download for Install / Update
             InstallButton.ToolTip = review ? "Build the source that is already downloaded. The source is not updated." : null;
             RunnerGithubButton.Visibility = Visibility.Visible;
-            VodkaGithubButton.Visibility = Visibility.Collapsed;
             PageRunnerOpenButton.Visibility = Visibility.Collapsed;
-            PageRunnerCheckButton.Visibility = Visibility.Collapsed;
+            PageRunnerCheckButton.Visibility = Visibility.Visible;   // every card has it; here it runs the git check again
+            PageRunnerCheckButton.IsEnabled = !Progress.IsIndeterminate && _launchCts == null;
             PageRunnerReleasesButton.Visibility = Visibility.Collapsed;
             PageRunnerNoteText.Visibility = Visibility.Collapsed;
             System.Windows.Data.BindingOperations.ClearBinding(RunnerColorLegendText, TextBlock.TextProperty);
@@ -328,7 +334,6 @@ public partial class MainWindow
 
         UpdateSourceButton.Visibility = Visibility.Collapsed;
         RunnerGithubButton.Visibility = Visibility.Collapsed;
-        VodkaGithubButton.Visibility = Visibility.Collapsed;
         PageRunnerOpenButton.Visibility = darner ? Visibility.Visible : Visibility.Collapsed;   // only Darner has a page
         PageRunnerCheckButton.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;
         PageRunnerCheckButton.IsEnabled = idle;
@@ -424,7 +429,7 @@ public partial class MainWindow
         RunnerBox.SelectedItem = p;   // shows its banner, and the gear the menu opens beside
         Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
         {
-            if (IsReVIctory(Selected) && ReVIctoryGearButton.IsVisible) ReVIctoryGearMenu.IsOpen = true;
+            if (IsReVIctory(Selected) && RunnerGearButton.IsVisible) ReVIctoryGearMenu.IsOpen = true;
         });
     }
 
@@ -537,6 +542,12 @@ public partial class MainWindow
     /// <summary>Check for updates on Launch: the runner's own check (the answer shows in the status line under the name).</summary>
     private void PageRunnerCheck_Click(object sender, RoutedEventArgs e)
     {
+        if (Selected is { IsPageRunner: false })
+        {
+            // A git runner: the same check as when its card is selected; the answer shows in the pill.
+            if (!Progress.IsIndeterminate && _launchCts == null) _ = RefreshVersionAsync();
+            return;
+        }
         if (Selected is not { IsPageRunner: true } p) return;
         if (IsNvidiaProfile(p)) NvidiaCheck_Click(sender, e);
         else if (IsFoxHound(p)) FoxHoundCheck_Click(sender, e);

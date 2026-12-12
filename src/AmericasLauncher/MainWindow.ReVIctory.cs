@@ -272,8 +272,6 @@ public partial class MainWindow
 
     private static string ReVIctoryLocalFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "revictory");
 
-    private void ReVIctoryGear_Click(object sender, RoutedEventArgs e) => ReVIctoryGearMenu.IsOpen = true;
-
     /// <summary>Gear > Check manually added exe: a victory.exe put in place by hand. Its release is found by SHA-256.</summary>
     private async void ReVIctoryCheckManual_Click(object sender, RoutedEventArgs e)
     {

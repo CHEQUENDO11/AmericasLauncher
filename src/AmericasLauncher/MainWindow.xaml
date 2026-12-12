@@ -825,12 +825,12 @@
                                         </DockPanel>
                                     </Border>
 
-                                    <!-- ReVIctory only: its options, as on the Darner banner -->
-                                    <Button x:Name="ReVIctoryGearButton" Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Top" Style="{StaticResource GlassIconButton}"
-                                            Visibility="Collapsed" ToolTip="More options" AutomationProperties.Name="ReVIctory options" Click="ReVIctoryGear_Click">
+                                    <!-- Every runner: its settings or options, the same as the gear on its card (MainWindow.RunnerList.cs) -->
+                                    <Button x:Name="RunnerGearButton" Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Top" Style="{StaticResource GlassIconButton}"
+                                            Visibility="Collapsed" ToolTip="More options" AutomationProperties.Name="Runner options" Click="RunnerGear_Click">
                                         <TextBlock Text="&#xE713;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"/>
                                     </Button>
-                                    <Popup x:Name="ReVIctoryGearMenu" PlacementTarget="{Binding ElementName=ReVIctoryGearButton}" Placement="Left"
+                                    <Popup x:Name="ReVIctoryGearMenu" PlacementTarget="{Binding ElementName=RunnerGearButton}" Placement="Left"
                                            HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
                                         <Border Style="{StaticResource MenuSurface}" Margin="0">
                                             <StackPanel MinWidth="200">
@@ -855,8 +855,6 @@
                                             <Ellipse DockPanel.Dock="Left" Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center"
                                                      Fill="{Binding SelectedItem.StatusColor, ElementName=RunnerBox}"
                                                      Stroke="{DynamicResource Border.InputHover}" StrokeThickness="1"/>
-                                            <Button x:Name="VodkaGithubButton" DockPanel.Dock="Right" Style="{StaticResource LinkAction}" Height="28" Padding="8,0" FontSize="{StaticResource Type.Small}" Content="GitHub" Visibility="Collapsed"
-                                                    ToolTip="Open Vodka's GitHub page in your browser." Click="RunnerGithub_Click" VerticalAlignment="Top"/>
                                             <TextBlock x:Name="RunnerColorLegendText"
                                                        Text="Please select a runner"
                                                        FontSize="{StaticResource Type.Body}"
@@ -1016,12 +1014,9 @@
                                                             </StackPanel>
                                                         </Border>
                                                     </Popup>
-                                                    <!-- Darner, FoxHound and ReVIctory: checks their release -->
+                                                    <!-- Every runner but Vodka and VIctory-bogdy (they have their own): checks for a newer version -->
                                                     <Button x:Name="PageRunnerCheckButton" Style="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates"
                                                             Visibility="Collapsed" ToolTip="Checks whether the runner has a newer release." Click="PageRunnerCheck_Click"/>
-                                                    <!-- FoxHound only: its settings (launcher.ini), in a pop-up -->
-                                                    <Button x:Name="FoxHoundSettingsButton" Style="{StaticResource DockButton}" Tag="&#xE713;" Content="Settings"
-                                                            Visibility="Collapsed" Click="FoxHoundSettings_Click"/>
                                                 </StackPanel>
                                             </Border>
                                         </WrapPanel>

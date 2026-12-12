@@ -1,3 +1,7 @@
+<h3 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher">BUY ME A COFFEE</a></h3>
+<p align="center"><b>You can buy me a coffee to support and develop Americas Launcher. Remember, the Launcher is free and will always remain free!</b></p>
+<p align="center"><b><a href="docs/bnb-wallet.txt">BNB Smart Chain wallet (BEP-20)</a></b> (Only for AI membership purchases.)</p>
+
 <p align="center">
   <img src="docs/images/banner.svg" alt="Americas Launcher: the modern launcher for Windows" width="100%">
 </p>
@@ -50,9 +54,6 @@
   </tr>
 </table>
 
-<h3 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher">BUY ME A COFFEE</a></h3>
-<p align="center"><b>You can buy me a coffee to support and develop Americas Launcher. Remember, the Launcher is free and will always remain free!</b></p>
-<p align="center"><b><a href="docs/bnb-wallet.txt">BNB Smart Chain wallet (BEP-20)</a></b> (Only for AI membership purchases.)</p>
 
 <p align="center">
   <b>English</b> | <a href="readme/README.tr.md">Türkçe</a> | <a href="readme/README.ru.md">Русский</a> | <a href="readme/README.zh.md">中文</a> | <a href="readme/README.es.md">Español</a> | <a href="readme/README.it.md">Italiano</a> | <a href="readme/README.pl.md">Polski</a> | <a href="readme/README.pt-BR.md">Português (BR)</a> | <a href="readme/README.hi.md">हिन्दी</a> | <a href="readme/README.uk.md">Українська</a> | <a href="readme/README.fr.md">Français</a> | <a href="readme/README.th.md">ไทย</a> | <a href="readme/README.ar.md">العربية</a>

@@ -1555,5 +1555,10 @@ In all: {0} ||| المجموع: {0}
 Running now ||| قيد التشغيل الآن
 Last played {0} ||| آخر لعب {0}
 Played {0} this time, {1} in all. ||| لعبت {0} هذه المرة، و{1} في المجموع.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| لم يتم إعداد التشغيل السريع بعد. أعدّه من الصفحة الرئيسية أولًا.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} غير مثبّت. ثبّته من صفحة Larp Based أولًا.
+{0} is not installed. Install it in the launcher first. ||| {0} غير مثبّت. ثبّته من اللانشر أولًا.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| لا يوجد مشغّل باسم '{0}'. استخدم cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay أو معرّف مشغّل (vodka، sandbar، ...).
 """;
 }

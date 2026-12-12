@@ -242,6 +242,22 @@ Settings has four tabs: **Launcher updates**, **Game**, **Runners & Storage** an
 | **Storage & Cache** | Shows the disk space used by installed runners and the shader cache. **Cool Start (Reset)** removes all installed runners, the pipeline cache, the CNF runner folders and the ReVIctory folder, and clears the saved install state. Your Game Folder and Game Executable settings are kept, and so are the saves (`data`) and `mods` folders of every runner. In a runners folder you chose yourself, only the launcher's `sources` folder is removed. |
 | **Review Before Build** | Splits Install / Update into two steps: **Update Source** downloads the runner's code without building it, and **Build** builds the downloaded code. This lets you check the code before it is built. |
 
+### Start a runner from a shortcut
+
+The launcher can start a runner directly, for example from a desktop shortcut or a non-Steam game in Steam (for Steam Remote Play). It does the same as the Play button: the Series S/X choice, HDR and monitor placement. A shortcut keeps working after you move the CNF folder.
+
+```
+AmericasLauncher.exe --play cnf-community --console x --exit-on-close
+```
+
+| Option | What it does |
+|---|---|
+| `--play <runner>` | `cnf-original`, `cnf-community`, `cnf-amd`, `cnf-gimzzy`, `quickplay` (the runner set up in Quick Play on Home), or a runner id from the Launch list: `vodka`, `sandbar`, `victory-bogdy`, `custom`, `custom2`, `custom3`, `nvidia` (Darner), `foxhound`, `revictory`. |
+| `--console s` / `--console x` | Series S or Series X, for CNF and Vodka. It applies to this start only; your saved choice stays as it is. |
+| `--exit-on-close` | Closes the launcher when the game exits, so Steam sees the session end. Works with CNF and the runners on the Launch list. |
+
+In Steam: **Add a Game → Add a Non-Steam Game**, pick `AmericasLauncher.exe`, then in its **Properties** put the options in **Launch Options**. When the launcher is started this way, Auto Update waits until the next normal start.
+
 ## Building from source
 
 You need the [.NET 8 SDK](https://dotnet.microsoft.com/download).

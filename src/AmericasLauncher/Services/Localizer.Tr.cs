@@ -1306,5 +1306,10 @@ In all: {0} ||| Toplam: {0}
 Running now ||| Şu an çalışıyor
 Last played {0} ||| Son oynama {0}
 Played {0} this time, {1} in all. ||| Bu sefer {0} oynandı, toplam {1}.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| Hızlı Oyna henüz ayarlanmadı. Önce Ana Sayfa'da ayarlayın.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} kurulu değil. Önce Larp Based sayfasından kurun.
+{0} is not installed. Install it in the launcher first. ||| {0} kurulu değil. Önce başlatıcıdan kurun.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| '{0}' adında bir çalıştırıcı yok. cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay ya da bir çalıştırıcının id'sini (vodka, sandbar, ...) kullanın.
 """;
 }

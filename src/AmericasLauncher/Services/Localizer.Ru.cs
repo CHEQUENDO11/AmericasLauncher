@@ -1316,5 +1316,10 @@ In all: {0} ||| Всего: {0}
 Running now ||| Запущено сейчас
 Last played {0} ||| Последний запуск {0}
 Played {0} this time, {1} in all. ||| В этот раз сыграно {0}, всего {1}.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| Быстрая игра ещё не настроена. Сначала настройте её на главной.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} не установлен. Сначала установите его на странице Larp Based.
+{0} is not installed. Install it in the launcher first. ||| {0} не установлен. Сначала установите его в лаунчере.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| Раннера с именем '{0}' нет. Используйте cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay или id раннера (vodka, sandbar, ...).
 """;
 }

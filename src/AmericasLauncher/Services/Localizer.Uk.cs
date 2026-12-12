@@ -1556,5 +1556,10 @@ In all: {0} ||| Усього: {0}
 Running now ||| Запущено зараз
 Last played {0} ||| Остання гра {0}
 Played {0} this time, {1} in all. ||| Цього разу зіграно {0}, усього {1}.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| Швидку гру ще не налаштовано. Спочатку налаштуйте її на головній.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} не встановлено. Спочатку встановіть його на сторінці Larp Based.
+{0} is not installed. Install it in the launcher first. ||| {0} не встановлено. Спочатку встановіть його в лаунчері.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| Ранера з назвою '{0}' немає. Використайте cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay або id ранера (vodka, sandbar, ...).
 """;
 }

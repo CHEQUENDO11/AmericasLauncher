@@ -1556,5 +1556,10 @@ In all: {0} ||| În total: {0}
 Running now ||| Rulează acum
 Last played {0} ||| Ultima dată jucat {0}
 Played {0} this time, {1} in all. ||| Ați jucat {0} de data aceasta, {1} în total.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| Joc rapid nu este încă configurat. Configurați-l mai întâi pe pagina principală.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} nu este instalat. Instalați-l mai întâi pe pagina Larp Based.
+{0} is not installed. Install it in the launcher first. ||| {0} nu este instalat. Instalați-l mai întâi în lansator.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| Nu există niciun runner numit '{0}'. Folosiți cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay sau id-ul unui runner (vodka, sandbar, ...).
 """;
 }

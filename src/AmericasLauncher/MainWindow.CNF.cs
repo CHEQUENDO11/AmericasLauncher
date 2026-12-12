@@ -1321,6 +1321,7 @@ public partial class MainWindow
             DiscordRpcService.ClearBuild();
             if (PlayTimeStop(playKey) is { } played) CnfLog(played);
             LoadCnfSettings();   // the game may have changed settings.ini: show what it holds now
+            CommandLineGameEnded();
         }
     }
 

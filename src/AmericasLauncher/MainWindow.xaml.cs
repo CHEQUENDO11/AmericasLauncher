@@ -118,6 +118,7 @@ public partial class MainWindow : Window
 
 
         Loaded += (_, _) => { LoadReleaseNotes(); UpdateOneClickState(); Localizer.ApplyAll(); };   // the launcher opens on Home
+        ReadCommandLine();   // --play <runner> from a shortcut (MainWindow.CommandLine.cs)
         Loaded += async (_, _) => await AutoCheckUpdateAsync();
 
         Loaded += async (_, _) => await CheckAllRunnersHealthAsync();
@@ -468,7 +469,7 @@ public partial class MainWindow : Window
 
     /// <summary>The console a launch uses: Vodka's own choice (Series S by default), other runners keep none.</summary>
     private string ConsoleModeFor(RunnerProfile profile) =>
-        IsVodka(profile) ? (_config.ConsoleMode.GetValueOrDefault("vodka") == "x" ? "x" : "s") : "off";
+        IsVodka(profile) ? CommandLineConsoleFor(profile) ?? (_config.ConsoleMode.GetValueOrDefault("vodka") == "x" ? "x" : "s") : "off";
 
     /// <summary>Shows the current page after the title, e.g. "Americas Launcher - CNF".</summary>
     private RadioButton? _titleNav;
@@ -2116,7 +2117,8 @@ public partial class MainWindow : Window
                 SetUpdateIndicator(res.IsUpdateAvailable);
                 if (res.IsUpdateAvailable) { _latestReleaseUrl = res.ReleaseUrl; _latestUpdate = res; }
                 // A development build (run from the source tree) never installs over its own build output.
-                if (_config.AutoUpdate && res.IsUpdateAvailable && LauncherUpdateService.CanSelfUpdate)
+                // Started from a shortcut with --play: the game starts now, the update waits for the next normal start.
+                if (_config.AutoUpdate && res.IsUpdateAvailable && LauncherUpdateService.CanSelfUpdate && !StartedToPlay)
                 {
                     if (string.IsNullOrWhiteSpace(res.DownloadUrl))
                     {
@@ -2547,6 +2549,7 @@ public partial class MainWindow : Window
         SetLaunchUi(false);
         UpdateRunnerLegendAndButtons(Selected);   // the card that is shown may be another one than the game's by now
         DiscordRpcService.ClearBuild();
+        CommandLineGameEnded();
     }
 
     private static string DiscordBuildName(CnfRunner runner) => CnfDisplayName(runner);

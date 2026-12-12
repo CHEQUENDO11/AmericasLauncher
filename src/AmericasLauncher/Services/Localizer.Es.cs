@@ -1316,5 +1316,10 @@ In all: {0} ||| En total: {0}
 Running now ||| En ejecución ahora
 Last played {0} ||| Última partida {0}
 Played {0} this time, {1} in all. ||| Jugaste {0} esta vez, {1} en total.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| Quick Play aún no está configurado. Configúralo primero en Inicio.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} no está instalado. Instálalo primero en la página Larp Based.
+{0} is not installed. Install it in the launcher first. ||| {0} no está instalado. Instálalo primero en el launcher.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| No hay ningún runner llamado '{0}'. Usa cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay o el id de un runner (vodka, sandbar, ...).
 """;
 }

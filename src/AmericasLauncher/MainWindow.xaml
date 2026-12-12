@@ -2144,11 +2144,10 @@
                                     </Grid>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="Vodka" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
-                                        <TextBlock Text="Download the source and press Build, then you can play the game. First-time downloaders need to download the required files through Runtime after building." TextWrapping="Wrap" FontSize="{StaticResource Type.Caption}" Foreground="{DynamicResource Text.Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                        <TextBlock Text="Vodka - Nvidia Only" TextWrapping="Wrap" FontSize="{StaticResource Type.Caption}" Foreground="{DynamicResource Text.Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
                                     </StackPanel>
                                 </Grid>
                             </Button>
-                            <TextBlock Text="Vodka - Nvidia Only" FontSize="{StaticResource Type.Caption}" Foreground="{DynamicResource Text.Muted}" Margin="14,2,0,12"/>
                                                                 <Button x:Name="CnfCardCommunity" Style="{StaticResource CnfVariantCard}" Click="CnfCardCommunity_Click" AutomationProperties.Name="Larpcity (Community)">
                                 <Grid>
                                     <Grid.ColumnDefinitions>

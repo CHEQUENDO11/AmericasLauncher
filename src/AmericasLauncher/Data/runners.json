@@ -199,7 +199,7 @@
     ],
     "exe": "target\\release\\vodka.exe",
     "launchArgs": "run \"{gameExe}\" --execute",
-    "notes": "Built from source (skuza-oss/vodka). NVIDIA RTX only. Before the first launch, press Runtime and download the required files.",
+    "notes": "Download the source and press Build, then you can play the game. First-time downloaders need to download the required files through Runtime after building.",
     "recommended": {
       "both": {
         "summary": "Start environment for Vodka",

@@ -133,7 +133,8 @@ public partial class MainWindow
                 bool done = c.Ok == c.Total;
                 var mark = new TextBlock { Text = done ? "✓" : "✗", FontSize = 13, FontWeight = FontWeights.Bold, Foreground = ThemeBrushes.Get(done ? "Status.Success" : "Status.Attention") };
                 line.Children.Add(mark);
-                var name = new TextBlock { Text = $"{c.Name}  ({c.Ok}/{c.Total} files)", FontSize = 13, Foreground = ThemeBrushes.Get("Text.Body"), VerticalAlignment = VerticalAlignment.Center };
+                var label = runner.Id == "vodka" || !RuntimeLabels.TryGetValue(c.Name, out var l) ? c.Name : l;
+                var name = new TextBlock { Text = $"{label}  ({c.Ok}/{c.Total} files)", FontSize = 13, Foreground = ThemeBrushes.Get("Text.Body"), VerticalAlignment = VerticalAlignment.Center };
                 Grid.SetColumn(name, 1);
                 line.Children.Add(name);
                 if (!done)
@@ -244,17 +245,34 @@ public partial class MainWindow
         var files = layout.Files
             .Where(f => !f.Path.Contains("development", StringComparison.OrdinalIgnoreCase) && scriptNames.Contains(FileName(f.Path)))
             .ToList();
-        // MFG Unlocker is not in the runner's own hash list, so it is added from Vodka's list at Vodka's path.
+        // MFG Unlocker and DLSS INT8 are not in the runner's own hash list, so they are added from Vodka's list at Vodka's paths.
         var layoutNames = new HashSet<string>(layout.Files.Select(f => FileName(f.Path)), StringComparer.OrdinalIgnoreCase);
-        files.AddRange(vodka.Files.Where(f => f.Component == "MFG" && !layoutNames.Contains(FileName(f.Path))));
+        files.AddRange(vodka.Files.Where(f => f.Component == "DLSSINT8" || (f.Component == "MFG" && !layoutNames.Contains(FileName(f.Path)))));
         set = new RuntimeCheck.RuntimeSet(runnerId, files);
         return true;
     }
 
-    private static RuntimeCheck.RuntimeResult PresenceResult(RuntimeCheck.RuntimeSet set, string root) =>
-        new(set.Files.GroupBy(f => f.Component)
-            .Select(g => new RuntimeCheck.ComponentResult(g.Key, g.Count(f => Present(root, f)), g.Count()))
+    // The components of the other runners, in the order and with the names of the user's list.
+    private static readonly string[] RuntimeOrder = { "D3D12", "DLSS", "DLSSRR", "DLSSINT8", "Streamline", "MFG", "FSR", "XeSS" };
+    private static readonly Dictionary<string, string> RuntimeLabels = new()
+    {
+        ["D3D12"] = "Direct3D 12 Agility SDK",
+        ["DLSS"] = "NVIDIA DLSS",
+        ["DLSSRR"] = "NVIDIA DLSS Ray Reconstruction (optional)",
+        ["DLSSINT8"] = "DLSS INT8 Accelerator",
+        ["Streamline"] = "NVIDIA Streamline",
+        ["MFG"] = "Universal MFG Unlocker",
+        ["FSR"] = "AMD Fidelity SDK",
+        ["XeSS"] = "Intel XeSS SDK",
+    };
+
+    private static RuntimeCheck.RuntimeResult PresenceResult(RuntimeCheck.RuntimeSet set, string root)
+    {
+        var groups = set.Files.GroupBy(f => f.Component).ToDictionary(g => g.Key, g => g.ToList());
+        return new(RuntimeOrder.Where(groups.ContainsKey)
+            .Select(k => new RuntimeCheck.ComponentResult(k, groups[k].Count(f => Present(root, f)), groups[k].Count))
             .ToList());
+    }
 
     /// <summary>A file counts as there at its expected path, or anywhere under the bin folder with the same name.</summary>
     private static bool Present(string root, RuntimeCheck.RuntimeFile f)

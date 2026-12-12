@@ -82,14 +82,20 @@ public sealed class ConfigService
     {
         var dataDir = Path.Combine(AppContext.BaseDirectory, "Data");
         var path = Path.Combine(dataDir, "runners.json");
+        // The copy built into this exe is the one that matches it: a Data\runners.json left from an older build
+        // (its notes, names and links) is replaced by it, so the list always shows this version's text.
+        var embedded = ReadEmbeddedRunners();
         try
         {
-            var list = JsonSerializer.Deserialize<List<RunnerProfile>>(File.ReadAllText(path));
-            if (list is { Count: > 0 }) return list;
+            var onDisk = File.ReadAllText(path);
+            if (onDisk == embedded)
+            {
+                var list = JsonSerializer.Deserialize<List<RunnerProfile>>(onDisk);
+                if (list is { Count: > 0 }) return list;
+            }
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { }
 
-        var embedded = ReadEmbeddedRunners();
         try
         {
             Directory.CreateDirectory(dataDir);

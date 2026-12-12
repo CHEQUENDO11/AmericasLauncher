@@ -12,21 +12,22 @@ using AmericasLauncher.Services;
 namespace AmericasLauncher;
 
 /// <summary>
-/// The Runtime page, laid out like the Folders page: one row per runner with a status dot, its name, a badge and
-/// the folder. The dot and badge say how much of the runner's runtime is downloaded (each file matched by SHA-256):
-/// black = not installed, yellow = none of the runtime files, half yellow / half green = some, green = all.
+/// The Runtime page, laid out like the Folders page: one row per runner. Under each runner, its runtime components
+/// (DLSS, Streamline, FSR, XeSS, ...) with a check mark when every file matches its SHA-256, and an Install button for
+/// a missing one. The dot and the badge sum the components up: black = not installed, yellow = none complete,
+/// half yellow / half green = some, green = all.
 /// </summary>
 public partial class MainWindow
 {
-    private sealed record RuntimeRunner(string Id, string Name, Func<string?> Folder, string InstalledFile);
+    private sealed record RuntimeRunner(string Id, string Name, Func<string?> Folder, string InstalledFile, string RootInFolder);
 
     private List<RuntimeRunner> RuntimeRunners() =>
     [
-        new("original", "Original CNF", () => CnfOriginalFolder, @"bin\larp.exe"),
-        new("larpcity", "Larpcity (Community)", () => CnfCommunityFolder, @"bin\larp.exe"),
-        new("amd", "Larp-AMD", () => CnfAmdFolder, @"bin\larp.exe"),
-        new("gimzzy", "Gimzzy", () => CnfGimzzyFolder, @"bin\launch.ps1"),
-        new("vodka", "Vodka", () => { var p = _profiles.FirstOrDefault(IsVodka); return p == null ? null : VodkaOutputDir(p); }, "vodka.exe"),
+        new("original", "Original CNF", () => CnfOriginalFolder, @"bin\larp.exe", "bin"),
+        new("larpcity", "Larpcity (Community)", () => CnfCommunityFolder, @"bin\larp.exe", "bin"),
+        new("amd", "Larp-AMD", () => CnfAmdFolder, @"bin\larp.exe", "bin"),
+        new("gimzzy", "Gimzzy", () => CnfGimzzyFolder, @"bin\launch.ps1", "bin"),
+        new("vodka", "Vodka", () => { var p = _profiles.FirstOrDefault(IsVodka); return p == null ? null : VodkaOutputDir(p); }, "vodka.exe", ""),
     ];
 
     private async Task RefreshRuntimePageAsync()
@@ -44,17 +45,10 @@ public partial class MainWindow
             bool exists = !string.IsNullOrWhiteSpace(folder) && Directory.Exists(folder);
 
             string state, badge;
-            string tip = "";
+            RuntimeCheck.RuntimeResult? result = null;
             if (!installed)
             {
                 state = "black"; badge = "Not installed";
-            }
-            else if (runner.Id == "vodka")
-            {
-                // Vodka's files are checked by their markers only; its SHA-256 list is in its own repository script.
-                var missing = VodkaRuntimes.Where(r => folder == null || !File.Exists(Path.Combine(folder, r.Marker))).Select(r => r.Label).ToList();
-                (state, badge) = Summarize(VodkaRuntimes.Length - missing.Count, VodkaRuntimes.Length);
-                tip = string.Join("\n", missing.Select(m => "Missing: " + m));
             }
             else if (!manifest.TryGetValue(runner.Id, out var set))
             {
@@ -62,28 +56,25 @@ public partial class MainWindow
             }
             else
             {
-                // The runtime files are in the runner's bin folder; the paths in the manifest are relative to it.
-                var result = await RuntimeCheck.VerifyAsync(set, Path.Combine(folder!, "bin"));
-                (state, badge) = Summarize(result.Ok, result.Total);
-                tip = string.Join("\n", result.Missing.Select(m => "Missing: " + m));
+                var root = string.IsNullOrEmpty(runner.RootInFolder) ? folder! : Path.Combine(folder!, runner.RootInFolder);
+                result = await RuntimeCheck.VerifyAsync(set, root);
+                var complete = result.Components.Count(c => c.Ok == c.Total);
+                (state, badge) = complete == result.Components.Count && complete > 0 ? ("green", $"All {complete} components")
+                    : complete == 0 ? ("yellow", "No runtime")
+                    : ("half", $"{complete} of {result.Components.Count} components");
             }
 
-            RuntimePanel.Children.Add(RuntimeRow(runner.Name, folder, exists, state, badge, tip));
+            RuntimePanel.Children.Add(RuntimeRow(runner, folder, exists, state, badge, result));
             if (i < runners.Count - 1)
                 RuntimePanel.Children.Add(new Border { Height = 1, Background = ThemeBrushes.Get("Surface.Elevated"), Margin = new Thickness(18, 0, 18, 0) });
         }
     }
 
-    private static (string State, string Badge) Summarize(int ok, int total)
+    private UIElement RuntimeRow(RuntimeRunner runner, string? folder, bool exists, string state, string badge, RuntimeCheck.RuntimeResult? result)
     {
-        if (total > 0 && ok == total) return ("green", $"All {total} files");
-        if (ok == 0) return ("yellow", "No runtime");
-        return ("half", $"{ok} of {total} files");
-    }
+        var column = new StackPanel();
 
-    private UIElement RuntimeRow(string name, string? folder, bool exists, string state, string badge, string tip)
-    {
-        var grid = new Grid { Margin = new Thickness(18, 14, 18, 14), ToolTip = string.IsNullOrEmpty(tip) ? null : tip };
+        var grid = new Grid { Margin = new Thickness(18, 14, 18, 10) };
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -93,9 +84,7 @@ public partial class MainWindow
         grid.Children.Add(dotHost);
 
         var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        var head = new StackPanel { Orientation = Orientation.Horizontal };
-        head.Children.Add(new TextBlock { Text = name, FontSize = 14, FontWeight = FontWeights.SemiBold, Foreground = ThemeBrushes.Get("Text.Heading") });
-        text.Children.Add(head);
+        text.Children.Add(new TextBlock { Text = runner.Name, FontSize = 14, FontWeight = FontWeights.SemiBold, Foreground = ThemeBrushes.Get("Text.Heading") });
         if (!exists || folder == null)
             text.Children.Add(new TextBlock { Text = "Folder not found", FontSize = 12, Foreground = ThemeBrushes.Get("Status.Attention"), Margin = new Thickness(0, 4, 0, 0) });
         else
@@ -114,8 +103,56 @@ public partial class MainWindow
         };
         Grid.SetColumn(pill, 2);
         grid.Children.Add(pill);
-        return grid;
+        column.Children.Add(grid);
+
+        if (result != null)
+        {
+            var list = new StackPanel { Margin = new Thickness(42, 0, 18, 14) };
+            foreach (var c in result.Components)
+            {
+                var line = new Grid { Margin = new Thickness(0, 3, 0, 3) };
+                line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(22) });
+                line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+                line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                bool done = c.Ok == c.Total;
+                var mark = new TextBlock { Text = done ? "✓" : "✗", FontSize = 13, FontWeight = FontWeights.Bold, Foreground = ThemeBrushes.Get(done ? "Status.Success" : "Status.Attention") };
+                line.Children.Add(mark);
+                var name = new TextBlock { Text = $"{c.Name}  ({c.Ok}/{c.Total} files)", FontSize = 13, Foreground = ThemeBrushes.Get("Text.Body"), VerticalAlignment = VerticalAlignment.Center };
+                Grid.SetColumn(name, 1);
+                line.Children.Add(name);
+                if (!done)
+                {
+                    var install = new Button { Content = "Install", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(12, 3, 12, 4), FontSize = 12 };
+                    var canInstall = runner.Id == "vodka";
+                    install.IsEnabled = canInstall;
+                    install.ToolTip = canInstall ? "Download " + c.Name + " (the Vodka runtime download)" : "No download source for this runner yet";
+                    var component = c.Name;
+                    install.Click += async (_, _) =>
+                    {
+                        install.IsEnabled = false;
+                        await InstallRuntimeComponentAsync(runner.Id, component);
+                        await RefreshRuntimePageAsync();
+                    };
+                    Grid.SetColumn(install, 2);
+                    line.Children.Add(install);
+                }
+                list.Children.Add(line);
+            }
+            column.Children.Add(list);
+        }
+        return column;
     }
+
+    /// <summary>Install of one missing component. Vodka uses its own runtime download; other runners have no source yet.</summary>
+    private async Task InstallRuntimeComponentAsync(string runnerId, string component)
+    {
+        if (runnerId != "vodka") return;
+        var profile = _profiles.FirstOrDefault(IsVodka);
+        if (profile == null) return;
+        await DownloadVodkaRuntimesAsync(profile, new[] { component }, _ => { });
+    }
+
+    private static string RuntimeSummary(int ok, int total) => $"{ok} of {total}";
 
     private void SetRuntimeDot(Grid host, string state)
     {

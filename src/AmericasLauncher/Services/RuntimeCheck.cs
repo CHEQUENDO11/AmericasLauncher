@@ -16,13 +16,19 @@ namespace AmericasLauncher.Services;
 /// </summary>
 public static class RuntimeCheck
 {
-    public sealed record RuntimeFile(string Path, string Sha256);
+    /// <summary>One file. Component is the runtime it belongs to (DLSS, Streamline, FSR, XeSS, ...), also the Vodka download key.</summary>
+    public sealed record RuntimeFile(string Component, string Path, string Sha256);
     public sealed record RuntimeSet(string Runner, List<RuntimeFile> Files);
-    public sealed record RuntimeResult(int Ok, int Total, List<string> Missing);
+    public sealed record ComponentResult(string Name, int Ok, int Total);
+    public sealed record RuntimeResult(List<ComponentResult> Components)
+    {
+        public int Ok => Components.Sum(c => c.Ok);
+        public int Total => Components.Sum(c => c.Total);
+    }
 
     private static readonly ConcurrentDictionary<string, (long Length, long Ticks, bool Ok)> _cache = new();
 
-    /// <summary>The manifest from the exe; an empty list when it cannot be read.</summary>
+    /// <summary>The manifest from the exe; empty when it cannot be read.</summary>
     public static Dictionary<string, RuntimeSet> Manifest()
     {
         try
@@ -35,18 +41,18 @@ public static class RuntimeCheck
         catch (Exception e) when (e is IOException or JsonException or NotSupportedException) { return new(); }
     }
 
-    /// <summary>Checks every file of the set under folder. Hashes are cached per file, by size and write time.</summary>
-    public static async Task<RuntimeResult> VerifyAsync(RuntimeSet set, string folder)
+    /// <summary>Checks every file of the set under root, grouped by component. A file counts only when its SHA-256 matches.</summary>
+    public static async Task<RuntimeResult> VerifyAsync(RuntimeSet set, string root)
     {
-        var missing = new List<string>();
-        int ok = 0;
-        foreach (var file in set.Files)
+        var results = new List<ComponentResult>();
+        foreach (var group in set.Files.GroupBy(f => f.Component))
         {
-            var full = Path.Combine(folder, file.Path);
-            if (await MatchesAsync(full, file.Sha256)) ok++;
-            else missing.Add(file.Path);
+            int ok = 0;
+            foreach (var file in group)
+                if (await MatchesAsync(Path.Combine(root, file.Path), file.Sha256)) ok++;
+            results.Add(new ComponentResult(group.Key, ok, group.Count()));
         }
-        return new RuntimeResult(ok, set.Files.Count, missing);
+        return new RuntimeResult(results);
     }
 
     private static async Task<bool> MatchesAsync(string full, string expected)

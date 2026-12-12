@@ -1090,11 +1090,7 @@
                                             <Button x:Name="RuntimeButton" Style="{StaticResource SecondaryButton}" Content="Runtime" Margin="0,0,10,8"
                                                     Visibility="Collapsed" ToolTip="Download the runtime files (DLSS, Streamline, FSR, ...) next to vodka.exe."
                                                     Click="Runtime_Click"/>
-                                            <!-- MiniXS only: yellow while the Direct3D Agility SDK is missing (Play waits for it) -->
-                                            <Ellipse x:Name="MiniXsLaunchRuntimeDot" Width="8" Height="8" Fill="{DynamicResource Status.Attention}"
-                                                     Margin="-4,0,10,8" VerticalAlignment="Center" Visibility="Collapsed"
-                                                     ToolTip="Direct3D Agility SDK is missing. Download it in Runtime to enable Play."/>
-                                            <!-- Secondary actions share one dock; what shows depends on the runner (MainWindow.RunnerList.cs) -->
+                                                                                        <!-- Secondary actions share one dock; what shows depends on the runner (MainWindow.RunnerList.cs) -->
                                             <Border x:Name="LaunchActionDock" Style="{StaticResource ActionDock}" Margin="0,0,10,8">
                                                 <!-- Wraps: in a narrow window (or a long language) the last buttons go to a second line instead of being cut off -->
                                                 <WrapPanel>
@@ -1121,19 +1117,7 @@
                                                     <!-- Vodka and VIctory-Bogdy: checks their release (or main) against the installed source -->
                                                     <Button x:Name="VodkaCheckButton" Style="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates"
                                                             Visibility="Collapsed" ToolTip="Checks whether a newer release or commit is available." Click="VodkaCheck_Click"/>
-                                                    <!-- MiniXS only: Install ▾ opens this menu (Install Stable, Select Version) -->
-                                                    <Popup x:Name="MiniXsInstallMenu" PlacementTarget="{Binding ElementName=InstallButton}" Placement="Bottom"
-                                                           StaysOpen="False" AllowsTransparency="True">
-                                                        <Border Style="{StaticResource MenuSurface}">
-                                                            <StackPanel MinWidth="200">
-                                                                <Button Style="{StaticResource MenuItemButton}" Content="Install Stable" Click="MiniXsInstallStable_Click"
-                                                                        ToolTip="Downloads the newest stable MiniXS.exe."/>
-                                                                <Button Style="{StaticResource MenuItemButton}" Content="Select Version" Click="MiniXsSelectVersion_Click"
-                                                                        ToolTip="Pick any release, pre-releases included."/>
-                                                            </StackPanel>
-                                                        </Border>
-                                                    </Popup>
-                                                    <Button x:Name="InstallButton" Style="{StaticResource DockButton}" Tag="&#xE896;"
+                                                                                                        <Button x:Name="InstallButton" Style="{StaticResource DockButton}" Tag="&#xE896;"
                                                             Content="Install / Update" Click="Install_Click"/>
                                                     <!-- Vodka only: a yellow dot next to Build when a downloaded source is not built yet -->
                                                     <Ellipse x:Name="VodkaBuildDot" Width="8" Height="8" Fill="{DynamicResource Status.Attention}" Margin="-6,0,6,0"
@@ -1165,6 +1149,33 @@
                                                 </WrapPanel>
                                             </Border>
                                         </WrapPanel>
+                                        <!-- MiniXS only: Runtime under Play (yellow while the Direct3D Agility SDK is missing), then the dock with Install and Check for updates -->
+                                        <StackPanel x:Name="MiniXsCardRows" Visibility="Collapsed" Margin="0,4,0,0">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button x:Name="MiniXsRuntimeButton" Style="{StaticResource SecondaryButton}" Content="Runtime" Margin="0,0,10,8"
+                                                        ToolTip="Download the runtime files MiniXS uses, into its folder." Click="MiniXsRuntime_Click"/>
+                                                <Ellipse x:Name="MiniXsLaunchRuntimeDot" Width="8" Height="8" Fill="{DynamicResource Status.Attention}" Margin="-4,0,0,8"
+                                                         VerticalAlignment="Center" Visibility="Collapsed"
+                                                         ToolTip="Direct3D Agility SDK is missing. Download it in Runtime to enable Play."/>
+                                            </StackPanel>
+                                            <Border x:Name="MiniXsActionDock" Style="{StaticResource ActionDock}" Margin="0,0,0,8" HorizontalAlignment="Left">
+                                                <WrapPanel>
+                                                    <Button x:Name="MiniXsInstallButton" Style="{StaticResource DockButton}" Tag="&#xE896;" Content="Install" Click="MiniXsInstall_Click"/>
+                                                    <Popup x:Name="MiniXsInstallMenu" PlacementTarget="{Binding ElementName=MiniXsInstallButton}" Placement="Bottom"
+                                                           StaysOpen="False" AllowsTransparency="True">
+                                                        <Border Style="{StaticResource MenuSurface}">
+                                                            <StackPanel MinWidth="200">
+                                                                <Button Style="{StaticResource MenuItemButton}" Content="Install Stable" Click="MiniXsInstallStable_Click"
+                                                                        ToolTip="Downloads the newest stable MiniXS.exe."/>
+                                                                <Button Style="{StaticResource MenuItemButton}" Content="Select Version" Click="MiniXsSelectVersion_Click"
+                                                                        ToolTip="Pick any release, pre-releases included."/>
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </Popup>
+                                                    <Button x:Name="MiniXsCheckButton" Style="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates" Click="MiniXsCheck_Click"/>
+                                                </WrapPanel>
+                                            </Border>
+                                        </StackPanel>
                                         <!-- Meta row: the version, then the links (out to the web ↗, or to the runner's own page →) -->
                                         <WrapPanel Margin="0,2,0,0">
                                         <TextBlock x:Name="VersionText"

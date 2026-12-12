@@ -388,7 +388,7 @@ public partial class MainWindow
         else
         {
             RuntimeButton.Visibility = Visibility.Collapsed;
-            MiniXsLaunchRuntimeDot.Visibility = Visibility.Collapsed;
+            MiniXsCardRows.Visibility = Visibility.Collapsed;
             MiniXsConsoleSwitch.Visibility = Visibility.Collapsed;
         }
         if (running) SetStatus("Running...", ThemeBrushes.Get("Accent.Light"));
@@ -431,7 +431,7 @@ public partial class MainWindow
             if (IsNvidiaProfile(p)) { NvidiaInstall_Click(this, new RoutedEventArgs()); return; }
             if (!ReferenceEquals(Selected, p)) return;   // another card was picked meanwhile: its buttons are not this runner's
             var menu = IsFoxHound(p) ? FoxHoundInstallMenu : IsMiniXs(p) ? MiniXsInstallMenu : ReVIctoryInstallMenu;
-            menu.PlacementTarget = InstallButton.IsVisible ? InstallButton : LaunchButton;
+            menu.PlacementTarget = IsMiniXs(p) ? MiniXsInstallButton : InstallButton.IsVisible ? InstallButton : LaunchButton;
             menu.IsOpen = true;
         });
     }

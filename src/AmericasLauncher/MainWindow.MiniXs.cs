@@ -48,10 +48,13 @@ public partial class MainWindow
         LaunchButton.Content = installed ? "▶  Play" : "Install";
         LaunchButton.IsEnabled = installed ? idle && playable : idle;
         PageRunnerReleasesButton.Visibility = Visibility.Collapsed;   // MiniXS releases are in Install ▾
-        RuntimeButton.Content = "Runtime";
-        RuntimeButton.ToolTip = "Download the runtime files MiniXS uses, into its folder.";
-        RuntimeButton.Visibility = Visibility.Visible;
+        // MiniXS's own rows (Runtime, Install, Check for updates) sit under Play; the shared dock and Runtime button stay hidden.
+        LaunchActionDock.Visibility = Visibility.Collapsed;
+        RuntimeButton.Visibility = Visibility.Collapsed;
+        MiniXsCardRows.Visibility = Visibility.Visible;
         MiniXsLaunchRuntimeDot.Visibility = _mxReady ? Visibility.Collapsed : Visibility.Visible;
+        MiniXsInstallButton.IsEnabled = idle;
+        MiniXsCheckButton.IsEnabled = installed && idle;
         MiniXsConsoleSwitch.Visibility = Visibility.Visible;
         ApplyMiniXsConsoleThumb(MiniXsService.LoadState().SeriesS);
         RunnerColorLegendText.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding(nameof(TextBlock.Text)) { Source = MiniXsStatusText });

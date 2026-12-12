@@ -417,7 +417,23 @@ public partial class MainWindow
     /// </summary>
     private void UpdateCnfCards(bool activeHasUpdate = false)
     {
-        if (CnfCardVodka != null) CnfCardVodka.Tag = _vodkaOnCnf ? "Selected" : null;
+        if (CnfCardVodka != null)
+        {
+            CnfCardVodka.Tag = _vodkaOnCnf ? "Selected" : null;
+            var vodkaProfile = _launchProfiles.FirstOrDefault(IsVodka);
+            var vodkaInstalled = vodkaProfile != null && _runners.IsInstalled(vodkaProfile);
+            var vodkaUpdate = vodkaInstalled && vodkaProfile?.HealthState == RunnerHealthState.UpdateAvailable;
+            if (CnfCardVodkaTint != null)
+            {
+                if (vodkaInstalled) CnfCardVodkaTint.SetResourceReference(Border.BackgroundProperty, vodkaUpdate ? "Status.Warning" : "Status.Success");
+                else CnfCardVodkaTint.Background = System.Windows.Media.Brushes.Transparent;
+            }
+            if (CnfCardVodkaIcon != null)
+            {
+                CnfCardVodkaIcon.Text = vodkaUpdate ? "\uE895" : vodkaInstalled ? "\uE73E" : "\uE896";
+                CnfCardVodkaIcon.SetResourceReference(TextBlock.ForegroundProperty, vodkaInstalled ? "Text.Heading" : "Text.Muted");
+            }
+        }
         var rows = new (CnfRunner Runner, Button Card, Border Tint, TextBlock Icon)[]
         {
             (CnfRunner.Community, CnfCardCommunity, CnfCardCommunityTint, CnfCardCommunityIcon),

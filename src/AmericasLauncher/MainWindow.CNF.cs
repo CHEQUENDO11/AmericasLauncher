@@ -575,6 +575,9 @@ public partial class MainWindow
         win.Closed += (_, _) =>
         {
             scroller.Content = null;   // the controls go back where they were
+            // Gimzzy's pop-up puts them in a panel of its own (under its resolution box). They have to leave it,
+            // or they cannot go back and Game Settings never opens again, for any version.
+            if (content is FrameworkElement { Parent: Panel wrap }) wrap.Children.Remove(content);
             CnfSettingsExpander.Content = content;
         };
         win.ShowDialog();

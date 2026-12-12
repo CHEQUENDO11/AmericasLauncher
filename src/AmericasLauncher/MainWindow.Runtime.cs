@@ -35,6 +35,8 @@ public partial class MainWindow
         if (RuntimePanel == null) return;
         var manifest = RuntimeCheck.Manifest();
         RuntimePanel.Children.Clear();
+        if (_runtimeNotice != null)
+            RuntimePanel.Children.Add(new TextBlock { Text = _runtimeNotice, FontSize = 12, Foreground = ThemeBrushes.Get("Text.Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(18, 14, 18, 0) });
 
         var runners = RuntimeRunners();
         for (int i = 0; i < runners.Count; i++)
@@ -136,14 +138,12 @@ public partial class MainWindow
                 if (!done)
                 {
                     var install = new Button { Content = "Install", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(12, 3, 12, 4), FontSize = 12 };
-                    var canInstall = runner.Id == "vodka";
-                    install.IsEnabled = canInstall;
-                    install.ToolTip = canInstall ? "Download " + c.Name + " (the Vodka runtime download)" : "No download source for this runner yet";
+                    install.ToolTip = "Download " + c.Name + " with the Vodka runtime script and put it in " + (runner.Id == "vodka" ? "the Vodka folder" : "the bin folder");
                     var component = c.Name;
                     install.Click += async (_, _) =>
                     {
                         install.IsEnabled = false;
-                        var ok = await InstallRuntimeComponentAsync(runner.Id, component, msg => { status.Text = msg; status.Visibility = Visibility.Visible; });
+                        var ok = await InstallRuntimeComponentAsync(runner, component, msg => { status.Text = msg; status.Visibility = Visibility.Visible; });
                         if (ok) await RefreshRuntimePageAsync();
                         else install.IsEnabled = true;
                     };
@@ -162,15 +162,63 @@ public partial class MainWindow
         return column;
     }
 
-    /// <summary>Install of one missing component. Vodka uses its own runtime download; other runners have no source yet.</summary>
-    private async Task<bool> InstallRuntimeComponentAsync(string runnerId, string component, Action<string> show)
+    /// <summary>
+    /// Installs one missing component. Vodka's files go straight into its folder. For the other runners the same
+    /// script (same URLs, same pinned SHA-256) downloads into a temporary folder, and every file whose hash matches
+    /// a manifest file of that component is copied into the runner's bin folder at the manifest path.
+    /// </summary>
+    private async Task<bool> InstallRuntimeComponentAsync(RuntimeRunner runner, string component, Action<string> show)
     {
-        if (runnerId != "vodka") return false;
         var profile = RuntimeVodkaProfile();
-        if (profile == null) { show("Vodka profile not found."); return false; }
-        show($"Downloading {component}...");
-        return await DownloadVodkaRuntimesAsync(profile, new[] { component }, show);
+        if (profile == null) { show("Vodka profile not found; its source supplies the runtime script."); return false; }
+        var folder = runner.Folder();
+        if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder)) { show("The runner folder was not found."); return false; }
+
+        if (runner.Id == "vodka")
+            return await DownloadVodkaRuntimesAsync(profile, new[] { component }, show);
+
+        var set = RuntimeCheck.Manifest().GetValueOrDefault(runner.Id);
+        if (set == null) { show("No hash list for this runner."); return false; }
+        var root = Path.Combine(folder, runner.RootInFolder);
+
+        var stage = Path.Combine(Path.GetTempPath(), "AmericasLauncher-runtime-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(stage);
+        try
+        {
+            show($"Downloading {component}...");
+            if (!await DownloadVodkaRuntimesAsync(profile, new[] { component }, show, stage)) return false;
+
+            var staged = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var file in Directory.EnumerateFiles(stage, "*", SearchOption.AllDirectories))
+            {
+                using var fs = File.OpenRead(file);
+                staged.TryAdd(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(fs)), file);
+            }
+
+            int copied = 0;
+            var noSource = new List<string>();
+            foreach (var f in set.Files.Where(f => f.Component == component))
+            {
+                if (!staged.TryGetValue(f.Sha256.ToUpperInvariant(), out var src)) { noSource.Add(f.Path); continue; }
+                var target = Path.Combine(root, f.Path);
+                Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                File.Copy(src, target, true);
+                copied++;
+            }
+
+            _runtimeNotice = noSource.Count == 0
+                ? $"{component}: {copied} file(s) installed into {root}."
+                : $"{component}: {copied} file(s) installed. No download source for {noSource.Count} file(s): {string.Join(", ", noSource)}";
+            show(_runtimeNotice);
+            return true;
+        }
+        finally
+        {
+            try { Directory.Delete(stage, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+        }
     }
+
+    private string? _runtimeNotice;
 
     // Vodka sits in _launchProfiles when it is not in the runner list (same fallback as MainWindow.CNF.cs).
     private RunnerProfile? RuntimeVodkaProfile() =>

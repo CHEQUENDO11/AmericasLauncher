@@ -522,6 +522,11 @@
                                                FontSize="{StaticResource Type.Caption}" VerticalAlignment="Center"/>
                                 </Grid>
                             </RadioButton>
+                            <RadioButton x:Name="MiniXsNavButton" GroupName="Nav"
+                                         Style="{StaticResource NavSubRadioStyle}"
+                                         Checked="Nav_Checked">
+                                <TextBlock Text="MiniXS" VerticalAlignment="Center"/>
+                            </RadioButton>
                             </StackPanel>
                             <Border x:Name="LaunchSubLine" Width="1" Background="{DynamicResource Border.Strong}" HorizontalAlignment="Left" Margin="16,4,0,4" IsHitTestVisible="False"/>
                         </Grid>
@@ -1631,6 +1636,54 @@
                         </Grid>
 
 
+                    </StackPanel>
+                </ScrollViewer>
+
+<!-- VIEW: MINIXS (a sub-page of Launch; MiniXS.exe in %LocalAppData%\minixs, built in MainWindow.MiniXs.cs) -->
+                <ScrollViewer x:Name="MiniXsView" Visibility="Collapsed" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,0,0,16">
+                        <TextBlock Text="MiniXS" Style="{StaticResource PageTitle}" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="MiniXsStatusText" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.BodyMuted}"
+                                   TextWrapping="Wrap" Margin="0,0,0,20"/>
+                        <WrapPanel>
+                            <Button x:Name="MiniXsPlayButton" Style="{StaticResource PatriotRedButton}" Content="▶  Play" Padding="28,11" MinWidth="176"
+                                    Margin="0,0,12,8" FontSize="{StaticResource Type.Subtitle}" Click="MiniXsPlay_Click"/>
+                            <Border CornerRadius="8" Background="{DynamicResource Surface.Elevated}" Padding="4" Margin="0,0,12,8" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton x:Name="MiniXsSeriesSButton" GroupName="MiniXsSeries" Content="Series S" Padding="14,8"
+                                                 Style="{StaticResource NavSubRadioStyle}" Checked="MiniXsSeries_Checked"/>
+                                    <RadioButton x:Name="MiniXsSeriesXButton" GroupName="MiniXsSeries" Content="Series X" Padding="14,8"
+                                                 Style="{StaticResource NavSubRadioStyle}" Checked="MiniXsSeries_Checked"/>
+                                </StackPanel>
+                            </Border>
+                        </WrapPanel>
+                        <Border Style="{StaticResource ActionDock}" Margin="0,0,0,12" HorizontalAlignment="Left">
+                            <WrapPanel>
+                                <Button x:Name="MiniXsInstallButton" Style="{StaticResource DockButton}" Tag="&#xE896;" Content="Install ▾" Click="MiniXsInstall_Click"/>
+                                <Popup x:Name="MiniXsInstallMenu" PlacementTarget="{Binding ElementName=MiniXsInstallButton}" Placement="Bottom"
+                                       StaysOpen="False" AllowsTransparency="True">
+                                    <Border Style="{StaticResource MenuSurface}">
+                                        <StackPanel MinWidth="200">
+                                            <Button Style="{StaticResource MenuItemButton}" Content="Install Stable" Click="MiniXsInstallStable_Click"
+                                                    ToolTip="Downloads the newest stable MiniXS.exe."/>
+                                            <Button Style="{StaticResource MenuItemButton}" Content="Select Version" Click="MiniXsSelectVersion_Click"
+                                                    ToolTip="Pick any release, pre-releases included."/>
+                                        </StackPanel>
+                                    </Border>
+                                </Popup>
+                                <Button x:Name="MiniXsCheckButton" Style="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates"
+                                        Click="MiniXsCheck_Click"/>
+                                <Button x:Name="MiniXsRuntimeButton" Style="{StaticResource DockButton}" Tag="&#xE896;" Content="Runtime" Click="MiniXsRuntime_Click"/>
+                                <Ellipse x:Name="MiniXsRuntimeDot" Width="8" Height="8" Fill="{DynamicResource Status.Attention}" Margin="-6,0,6,0"
+                                         VerticalAlignment="Center" Visibility="Collapsed"
+                                         ToolTip="Direct3D Agility SDK is missing. Download it in Runtime to enable Play."/>
+                            </WrapPanel>
+                        </Border>
+                        <TextBlock Text="Game executable" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" Margin="0,8,0,6"/>
+                        <WrapPanel>
+                            <TextBox x:Name="MiniXsGamePathText" IsReadOnly="True" MinWidth="360" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <Button Style="{StaticResource SecondaryButton}" Content="Browse" Padding="14,6,14,7" Click="MiniXsBrowse_Click"/>
+                        </WrapPanel>
                     </StackPanel>
                 </ScrollViewer>
 

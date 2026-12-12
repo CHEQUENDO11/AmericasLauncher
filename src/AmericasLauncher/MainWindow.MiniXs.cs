@@ -1,0 +1,328 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using AmericasLauncher.Models;
+using AmericasLauncher.Services;
+using Microsoft.Win32;
+
+namespace AmericasLauncher;
+
+/// <summary>The MiniXS page under Launch: Play (Series S or X), the game exe, Install, Check for updates and Runtime.</summary>
+public partial class MainWindow
+{
+    private bool _mxLoading;
+    private bool _mxRunning;
+    private bool _mxBusy;
+
+    private async Task RefreshMiniXsPageAsync()
+    {
+        if (MiniXsView == null) return;
+        var state = MiniXsService.LoadState();
+        _mxLoading = true;
+        MiniXsSeriesSButton.IsChecked = state.SeriesS;
+        MiniXsSeriesXButton.IsChecked = !state.SeriesS;
+        MiniXsGamePathText.Text = state.GameExe;
+        _mxLoading = false;
+
+        bool installed = MiniXsService.IsInstalled;
+        bool ready = await MiniXsRuntimeReadyAsync();
+        if (!installed) MiniXsStatusText.Text = "Not installed. Click Install.";
+        else if (!ready) MiniXsStatusText.Text = $"Installed: {state.Tag ?? "unknown"}. Download the Direct3D Agility SDK in Runtime first, Play stays off until then.";
+        else if (string.IsNullOrEmpty(state.GameExe)) MiniXsStatusText.Text = $"Installed: {state.Tag ?? "unknown"}. Choose the game exe.";
+        else MiniXsStatusText.Text = $"Installed: {state.Tag ?? "unknown"} ({(state.Channel == "stable" ? "Stable" : "Selected version")})";
+
+        MiniXsPlayButton.IsEnabled = installed && ready && !_mxRunning && !_mxBusy && File.Exists(state.GameExe);
+        MiniXsRuntimeDot.Visibility = ready ? Visibility.Collapsed : Visibility.Visible;
+        MiniXsCheckButton.IsEnabled = installed && !_mxBusy;
+        MiniXsInstallButton.IsEnabled = !_mxRunning && !_mxBusy;
+    }
+
+    /// <summary>The Direct3D Agility SDK is what MiniXS cannot run without: Play waits for it.</summary>
+    private async Task<bool> MiniXsRuntimeReadyAsync()
+    {
+        var result = await MiniXsRuntimeStatusAsync();
+        return result?.Components.Any(c => c.Name == "D3D12" && c.Total > 0 && c.Ok == c.Total) ?? false;
+    }
+
+    /// <summary>The runtime files of MiniXS, checked by SHA-256 against Vodka's runtime list (the same files Vodka's script downloads).</summary>
+    private static async Task<RuntimeCheck.RuntimeResult?> MiniXsRuntimeStatusAsync()
+    {
+        if (!RuntimeCheck.Manifest().TryGetValue("vodka", out var vodka)) return null;
+        var keys = MiniXsService.Runtimes.Select(r => r.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var set = new RuntimeCheck.RuntimeSet("minixs", vodka.Files.Where(f => keys.Contains(f.Component)).ToList());
+        return await RuntimeCheck.VerifyAsync(set, MiniXsService.Dir);
+    }
+
+    private async void MiniXsPlay_Click(object sender, RoutedEventArgs e)
+    {
+        var state = MiniXsService.LoadState();
+        _mxRunning = true;
+        await RefreshMiniXsPageAsync();
+        Log($"MiniXS: play {state.GameExe} ({(state.SeriesS ? "Series S" : "Series X")})");
+        try
+        {
+            await ProcessRunner.RunAsync(MiniXsService.Exe, MiniXsService.PlayArguments(state), MiniXsService.Dir,
+                line => Log(line), CancellationToken.None);
+        }
+        catch (Exception ex)
+        {
+            Log("ERROR: MiniXS: " + ex.Message);
+        }
+        finally
+        {
+            _mxRunning = false;
+            await RefreshMiniXsPageAsync();
+        }
+    }
+
+    private void MiniXsSeries_Checked(object sender, RoutedEventArgs e)
+    {
+        if (_mxLoading) return;
+        var state = MiniXsService.LoadState();
+        state.SeriesS = MiniXsSeriesSButton.IsChecked == true;
+        MiniXsService.SaveState(state);
+        _ = RefreshMiniXsPageAsync();
+    }
+
+    private void MiniXsBrowse_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new OpenFileDialog { Title = "Choose the game executable", Filter = "Executable (*.exe)|*.exe|All files (*.*)|*.*" };
+        if (dialog.ShowDialog(this) != true) return;
+        var state = MiniXsService.LoadState();
+        state.GameExe = dialog.FileName;
+        MiniXsService.SaveState(state);
+        _ = RefreshMiniXsPageAsync();
+    }
+
+    private void MiniXsInstall_Click(object sender, RoutedEventArgs e) => MiniXsInstallMenu.IsOpen = true;
+
+    private async void MiniXsInstallStable_Click(object sender, RoutedEventArgs e)
+    {
+        MiniXsInstallMenu.IsOpen = false;
+        await MiniXsInstallAsync(stable: true, pickedTag: null);
+    }
+
+    private async void MiniXsSelectVersion_Click(object sender, RoutedEventArgs e)
+    {
+        MiniXsInstallMenu.IsOpen = false;
+        List<MiniXsService.Release> releases;
+        try { releases = await MiniXsService.GetReleasesAsync(); }
+        catch (Exception ex) { Log("ERROR: MiniXS releases: " + ex.Message); return; }
+        var tag = PickMiniXsRelease(releases);
+        if (tag != null) await MiniXsInstallAsync(stable: false, pickedTag: tag);
+    }
+
+    private async Task MiniXsInstallAsync(bool stable, string? pickedTag)
+    {
+        _mxBusy = true;
+        await RefreshMiniXsPageAsync();
+        try
+        {
+            string tag, channel;
+            if (stable)
+            {
+                var latest = MiniXsService.LatestStable(await MiniXsService.GetReleasesAsync())
+                    ?? throw new InvalidOperationException("No stable release was found.");
+                tag = latest.Tag;
+                channel = "stable";
+            }
+            else
+            {
+                tag = pickedTag ?? throw new InvalidOperationException("No version was picked.");
+                channel = "select";
+            }
+
+            await MiniXsService.InstallAsync(tag, line => Dispatcher.BeginInvoke(() => MiniXsStatusText.Text = line));
+            var state = MiniXsService.LoadState();
+            state.Tag = tag;
+            state.Channel = channel;
+            MiniXsService.SaveState(state);
+            Log($"MiniXS: installed {tag} ({(channel == "stable" ? "Install Stable" : "Select Version")}).");
+        }
+        catch (Exception ex)
+        {
+            Log("ERROR: MiniXS install: " + ex.Message);
+        }
+        finally
+        {
+            _mxBusy = false;
+            await RefreshMiniXsPageAsync();
+        }
+    }
+
+    /// <summary>Select Version: every release, pre-releases included. Returns the tag picked, or null.</summary>
+    private string? PickMiniXsRelease(List<MiniXsService.Release> releases)
+    {
+        if (releases.Count == 0) return null;
+        string? picked = null;
+        var list = new ListBox
+        {
+            Height = 300,
+            Margin = new Thickness(0, 0, 0, 12),
+            ItemsSource = releases.Select(r => r.Tag + (r.PreRelease ? "   (pre-release)" : "")).ToList(),
+            SelectedIndex = 0,
+        };
+        var install = new Button { Content = "Install", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 6, 18, 7), IsDefault = true, HorizontalAlignment = HorizontalAlignment.Left };
+        var window = new Window
+        {
+            Title = "Select MiniXS version",
+            Owner = this,
+            Width = 380,
+            SizeToContent = SizeToContent.Height,
+            ResizeMode = ResizeMode.NoResize,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Background = ThemeBrushes.Get("Surface.Card"),
+        };
+        install.Click += (_, _) =>
+        {
+            if (list.SelectedIndex < 0) return;
+            picked = releases[list.SelectedIndex].Tag;
+            window.Close();
+        };
+        window.Content = new StackPanel { Margin = new Thickness(20), Children = { list, install } };
+        window.ShowDialog();
+        return picked;
+    }
+
+    private async void MiniXsCheck_Click(object sender, RoutedEventArgs e)
+    {
+        if (!MiniXsService.IsInstalled) { MiniXsStatusText.Text = "Not installed. Click Install."; return; }
+        var state = MiniXsService.LoadState();
+        MiniXsStatusText.Text = "Checking for updates...";
+        _mxBusy = true;
+        MiniXsCheckButton.IsEnabled = false;
+        try
+        {
+            var update = MiniXsService.FindUpdate(await MiniXsService.GetReleasesAsync(), state.Tag, state.Channel);
+            MiniXsStatusText.Text = update == null
+                ? $"Up to date ({state.Tag})."
+                : $"New update available: {state.Tag} -> {update.Tag}. Use Install to update.";
+        }
+        catch (Exception ex)
+        {
+            MiniXsStatusText.Text = "Could not check for updates: " + ex.Message;
+        }
+        finally
+        {
+            _mxBusy = false;
+            await RefreshMiniXsPageAsync();
+        }
+    }
+
+    private void MiniXsRuntime_Click(object sender, RoutedEventArgs e) => ShowMiniXsRuntimeDialog();
+
+    /// <summary>Downloads the given runtime components straight into the MiniXS folder, with Vodka's runtime script.</summary>
+    private async Task DownloadMiniXsRuntimeAsync(string[] keys, Action<string> show)
+    {
+        var profile = RuntimeVodkaProfile();
+        if (profile == null)
+        {
+            show("Vodka's source is not downloaded. Pick Install Stable in the Vodka Install Source menu first.");
+            return;
+        }
+        Directory.CreateDirectory(MiniXsService.Dir);
+        await DownloadVodkaRuntimesAsync(profile, keys, msg => Dispatcher.BeginInvoke(() => show(msg)), MiniXsService.Dir);
+    }
+
+    private void ShowMiniXsRuntimeDialog()
+    {
+        var rows = new StackPanel();
+        var note = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 12, 0, 0), FontSize = 12, Foreground = ThemeBrushes.Get("Text.Muted") };
+        var downloadAll = new Button { Content = "Download all", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(14, 6, 14, 7), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 16, 0, 0) };
+
+        var nvRow = new StackPanel { Margin = new Thickness(0, 18, 0, 0) };
+        nvRow.Children.Add(new TextBlock { Text = "NV-Profile", FontWeight = FontWeights.SemiBold, Foreground = ThemeBrushes.Get("Text.Heading") });
+        nvRow.Children.Add(new TextBlock
+        {
+            Text = "Creates the \"Larp (shader heap)\" NVIDIA driver profile. Run it once, from an administrator console.",
+            TextWrapping = TextWrapping.Wrap, FontSize = 12, Foreground = ThemeBrushes.Get("Text.Muted"), Margin = new Thickness(0, 4, 0, 8),
+        });
+        var nvButtons = new StackPanel { Orientation = Orientation.Horizontal };
+        foreach (var mb in new[] { 2048, 1024 })
+        {
+            var button = new Button { Content = mb.ToString(), Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(14, 6, 14, 7), Margin = new Thickness(0, 0, 10, 0) };
+            button.Click += (_, _) =>
+            {
+                try { MiniXsService.NvProfile(mb); }
+                catch (Exception ex) { note.Text = "NV-Profile did not start: " + ex.Message; }
+            };
+            nvButtons.Children.Add(button);
+        }
+        nvRow.Children.Add(nvButtons);
+
+        var panel = new StackPanel { Margin = new Thickness(20) };
+        panel.Children.Add(rows);
+        panel.Children.Add(downloadAll);
+        panel.Children.Add(note);
+        panel.Children.Add(nvRow);
+        var window = new Window
+        {
+            Title = "MiniXS runtime",
+            Owner = this,
+            Width = 520,
+            SizeToContent = SizeToContent.Height,
+            ResizeMode = ResizeMode.NoResize,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Background = ThemeBrushes.Get("Surface.Card"),
+            Content = panel,
+        };
+
+        async Task Refresh()
+        {
+            rows.Children.Clear();
+            var result = await MiniXsRuntimeStatusAsync();
+            foreach (var (key, label) in MiniXsService.Runtimes)
+            {
+                var component = result?.Components.FirstOrDefault(c => c.Name == key);
+                int ok = component?.Ok ?? 0, total = component?.Total ?? 0;
+                bool done = total > 0 && ok == total;
+
+                var line = new Grid { Margin = new Thickness(0, 5, 0, 5) };
+                line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+                line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                var name = new TextBlock { Text = label, FontSize = 13, Foreground = ThemeBrushes.Get("Text.Body"), VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
+                line.Children.Add(name);
+                var status = new TextBlock
+                {
+                    Text = done ? "✓ installed" : $"✗ {ok}/{total} files",
+                    FontSize = 12, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0),
+                    Foreground = ThemeBrushes.Get(done ? "Status.Success" : "Status.Attention"),
+                };
+                Grid.SetColumn(status, 1);
+                line.Children.Add(status);
+                if (!done)
+                {
+                    var install = new Button { Content = "Install", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(12, 3, 12, 4), FontSize = 12, Margin = new Thickness(12, 0, 0, 0) };
+                    install.Click += async (_, _) =>
+                    {
+                        install.IsEnabled = false;
+                        await DownloadMiniXsRuntimeAsync(new[] { key }, msg => note.Text = msg);
+                        await Refresh();
+                    };
+                    Grid.SetColumn(install, 2);
+                    line.Children.Add(install);
+                }
+                rows.Children.Add(line);
+            }
+        }
+
+        downloadAll.Click += async (_, _) =>
+        {
+            downloadAll.IsEnabled = false;
+            await DownloadMiniXsRuntimeAsync(MiniXsService.Runtimes.Select(r => r.Key).ToArray(), msg => note.Text = msg);
+            downloadAll.IsEnabled = true;
+            await Refresh();
+        };
+        window.Closed += (_, _) => _ = RefreshMiniXsPageAsync();
+
+        _ = Refresh();
+        window.ShowDialog();
+    }
+}

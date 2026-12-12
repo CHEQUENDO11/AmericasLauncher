@@ -500,7 +500,7 @@ PROFILE ||| PERFIL
 Quality ||| Calidad
 RESOLUTION ||| RESOLUCIÓN
 Releases page ||| Página de versiones
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Funciona por sí solo. Instalar descarga el zip de FoxHound y lo descomprime; Abrir FoxHound inicia Foxhound.exe, que tiene su propia ventana de ajustes (pulsa F1 en el juego para sus ajustes).
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Funciona por sí solo. Instalar descarga el zip de FoxHound y lo descomprime; Iniciar juego inicia Foxhound.exe, que tiene su propia ventana de ajustes (pulsa F1 en el juego para sus ajustes).
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| CARPETA DE STREAMLINE (para DLSS; bin\x64 del SDK Streamline de NVIDIA)
 Series S (faster) ||| Series S (más rápido)
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| Inicia Foxhound.exe. Sus ajustes (resolución, DLSS, carpetas...) están en su propia ventana.
@@ -646,7 +646,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| Iniciar ReVIctory
 Running... ||| Ejecutándose...
 Choose a ReVIctory release to download: ||| Elige una versión de ReVIctory para descargar:
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| Install descarga victory.exe en tu Carpeta del juego (en Ajustes). Launch ReVIctory lo inicia; Stop lo detiene.
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| Install descarga victory.exe en tu Carpeta del juego (en Ajustes). Iniciar juego lo inicia; Detener juego lo detiene.
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Primero configura la Carpeta del juego en Ajustes. victory.exe se descarga ahí.
 Delete victory.exe in folder ||| Borrar victory.exe de la carpeta
 Delete everything about ReVIctory ||| Borrar todo sobre ReVIctory

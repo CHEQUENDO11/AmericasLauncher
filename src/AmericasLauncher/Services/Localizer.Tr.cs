@@ -490,7 +490,7 @@ PROFILE ||| PROFİL
 Quality ||| Kalite
 RESOLUTION ||| ÇÖZÜNÜRLÜK
 Releases page ||| Sürümler sayfası
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Bağımsız çalışır. Kur, FoxHound zip dosyasını indirir ve açar; FoxHound'u aç, kendi ayarlar penceresi olan Foxhound.exe'yi başlatır (ayarları için oyunda F1'e basın).
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Bağımsız çalışır. Kur, FoxHound zip dosyasını indirir ve açar; Oyunu başlat, kendi ayarlar penceresi olan Foxhound.exe'yi başlatır (ayarları için oyunda F1'e basın).
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| STREAMLINE KLASÖRÜ (DLSS için; NVIDIA'nın Streamline SDK'sının bin\x64 klasörü)
 Series S (faster) ||| Series S (daha hızlı)
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| Foxhound.exe'yi başlatır. Ayarları (çözünürlük, DLSS, klasörler...) kendi penceresinde.
@@ -636,7 +636,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| ReVIctory'yi başlat
 Running... ||| Çalışıyor...
 Choose a ReVIctory release to download: ||| İndirmek için bir ReVIctory sürümü seçin:
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| Install, victory.exe'yi Ayarlar'daki Oyun Klasörü'ne indirir. Launch ReVIctory'yi başlatır; Stop durdurur.
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| Install, victory.exe'yi Ayarlar'daki Oyun Klasörü'ne indirir. Oyunu başlat onu başlatır; Oyunu durdur durdurur.
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Önce Ayarlar'da Oyun Klasörü'nü seçin. victory.exe oraya indirilir.
 Delete victory.exe in folder ||| Klasördeki victory.exe'yi sil
 Delete everything about ReVIctory ||| ReVIctory hakkında her şeyi sil

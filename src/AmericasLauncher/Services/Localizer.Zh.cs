@@ -483,7 +483,7 @@ PROFILE ||| 配置文件
 Quality ||| 质量
 RESOLUTION ||| 分辨率
 Releases page ||| 发布页面
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| 独立运行。安装会下载 FoxHound 压缩包并解压；打开 FoxHound 会启动 Foxhound.exe，它有自己的设置窗口（在游戏中按 F1 打开其设置）。
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| 独立运行。安装会下载 FoxHound 压缩包并解压；启动游戏 会启动 Foxhound.exe，它有自己的设置窗口（在游戏中按 F1 打开其设置）。
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| STREAMLINE 文件夹（用于 DLSS；NVIDIA Streamline SDK 的 bin\x64）
 Series S (faster) ||| Series S（更快）
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| 启动 Foxhound.exe。其设置（分辨率、DLSS、文件夹等）在其自己的窗口中。
@@ -688,7 +688,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| 启动 ReVIctory
 Running... ||| 运行中...
 Choose a ReVIctory release to download: ||| 选择要下载的 ReVIctory 版本：
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| 安装会将 victory.exe 下载到设置中的游戏文件夹。启动 ReVIctory 会运行它；停止会结束它。
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| 安装会将 victory.exe 下载到设置中的游戏文件夹。启动游戏会运行它；停止游戏会结束它。
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| 请先在设置中选择游戏文件夹，victory.exe 将下载到那里。
 Delete victory.exe in folder ||| 删除文件夹中的 victory.exe
 Delete everything about ReVIctory ||| 删除有关 ReVIctory 的所有内容

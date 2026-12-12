@@ -460,7 +460,7 @@ PROFILE ||| الملف الشخصي
 Quality ||| جودة
 RESOLUTION ||| الدقة
 Releases page ||| صفحة الإصدارات
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| يعمل بشكل مستقل. زر التثبيت ينزّل ملف FoxHound المضغوط ويفك ضغطه؛ و«فتح FoxHound» يشغّل Foxhound.exe الذي له نافذة إعدادات خاصة (اضغط F1 داخل اللعبة لإعداداته).
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| يعمل بشكل مستقل. زر التثبيت ينزّل ملف FoxHound المضغوط ويفك ضغطه؛ و«تشغيل اللعبة» يشغّل Foxhound.exe الذي له نافذة إعدادات خاصة (اضغط F1 داخل اللعبة لإعداداته).
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| مجلد STREAMLINE (لـ DLSS؛ مجلد ‎bin\x64‎ من Streamline SDK من NVIDIA)
 Series S (faster) ||| Series S (أسرع)
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| يشغّل Foxhound.exe. إعداداته (الدقة، DLSS، المجلدات ...) موجودة في نافذته الخاصة.
@@ -600,7 +600,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| تشغيل ReVIctory
 Running... ||| قيد التشغيل...
 Choose a ReVIctory release to download: ||| اختر إصدار ReVIctory الذي تريد تنزيله:
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| زر التثبيت ينزّل victory.exe إلى مجلد اللعبة (المحدد في الإعدادات). «تشغيل ReVIctory» يشغّله، و«إيقاف» ينهيه.
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| زر التثبيت ينزّل victory.exe إلى مجلد اللعبة (المحدد في الإعدادات). «تشغيل اللعبة» يشغّله، و«إيقاف اللعبة» ينهيه.
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| حدد مجلد اللعبة في الإعدادات أولًا. يُنزَّل victory.exe إليه.
 Delete victory.exe in folder ||| حذف victory.exe من المجلد
 Delete everything about ReVIctory ||| حذف كل ما يخص ReVIctory

@@ -376,9 +376,13 @@ public partial class MainWindow
         }
         // Vodka replaces the shown CNF version: none is selected then, so clicking one of them selects it again.
         if (on) _cnfExpanded = false;
-        RebuildLaunchList(on ? "vodka" : null);
+        RebuildLaunchList(on ? "vodka" : _config.SelectedRunnerId);   // back on Launch: the card that was selected there
+        // The rebuild changes the selected runner without the selection handler: the panel still has the buttons of
+        // the card that was selected before (ReVIctory's options and console, a page runner's Install ...).
+        // While a game runs the primary button is Stop Game and has to stay that.
+        if (_launchCts == null) UpdateRunnerLegendAndButtons(Selected);
         UpdateCnfCards();
-        if (on) _ = RefreshVersionAsync();
+        if (on || (_launchCts == null && !Progress.IsIndeterminate)) _ = RefreshVersionAsync();   // version line and pill of the card that is shown now
     }
 
     private void CnfCardCommunity_Click(object sender, RoutedEventArgs e)

@@ -183,13 +183,26 @@ public partial class MainWindow
     }
 
     // ---- Page runners: Darner, FoxHound, ReVIctory -----------------------------------------------------------------
-    // Listed here as well as in the sidebar. Their own pages install, start and set them up: the Launch panel only
-    // shows their state and calls those pages' handlers. CNF stays on its own page and is not listed.
+    // Runners that come as a release (no git, no build). Darner is also a page in the sidebar: that page installs,
+    // starts and sets it up, and the Launch panel only shows its state and calls the page's handlers. FoxHound and
+    // ReVIctory have no page: their install menu, update check, settings, options and console are all on the Launch
+    // panel, shown while their card is selected. CNF stays on its own page and is not listed.
 
-    private readonly RunnerProfile _foxHoundItem = new() { Id = "foxhound", Name = "FoxHound", Notes = "Settings on its own page" };
-    private readonly RunnerProfile _reVIctoryItem = new() { Id = "revictory", Name = "ReVIctory", Notes = "Settings on its own page" };
+    private readonly RunnerProfile _foxHoundItem = new()
+    {
+        Id = "foxhound", Name = "FoxHound", Author = "by readmet3xt-lab",
+        Notes = "Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings)."
+    };
+    private readonly RunnerProfile _reVIctoryItem = new()
+    {
+        Id = "revictory", Name = "ReVIctory", Author = "by ReTerryDavis",
+        Notes = "Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it."
+    };
 
-    /// <summary>Darner (its entry in Data\runners.json), FoxHound and ReVIctory, in the sidebar's order.</summary>
+    private static bool IsFoxHound(RunnerProfile? p) => SameId(p?.Id, "foxhound");
+    private static bool IsReVIctory(RunnerProfile? p) => SameId(p?.Id, "revictory");
+
+    /// <summary>Darner (its entry in Data\runners.json), FoxHound and ReVIctory.</summary>
     private IEnumerable<RunnerProfile> PageRunners()
     {
         if (_profiles?.FirstOrDefault(IsNvidiaProfile) is { } darner) yield return darner;
@@ -197,32 +210,30 @@ public partial class MainWindow
         yield return _reVIctoryItem;
     }
 
-    /// <summary>Installed: Darner / FoxHound / ReVIctory by their page's check, every other runner by its own check.</summary>
+    /// <summary>Installed: Darner / FoxHound / ReVIctory by their own check (the file is there), every other runner by the git check.</summary>
     private bool RunnerInstalled(RunnerProfile p) =>
         p.IsPageRunner ? PageRunnerInstalled(p) : _runners.IsInstalled(p);
 
     private bool PageRunnerInstalled(RunnerProfile p) =>
-        IsNvidiaProfile(p) ? NvidiaInstalled : SameId(p.Id, "foxhound") ? FoxHoundInstalled : ReVIctoryInstalled;
+        IsNvidiaProfile(p) ? NvidiaInstalled : IsFoxHound(p) ? FoxHoundInstalled : ReVIctoryInstalled;
 
-    /// <summary>Downloading, checking or unpacking on its page.</summary>
+    /// <summary>Downloading, checking or unpacking.</summary>
     private bool PageRunnerBusy(RunnerProfile p) =>
-        IsNvidiaProfile(p) ? _nvidiaBusy : SameId(p.Id, "foxhound") ? _foxBusy : _reviBusy;
+        IsNvidiaProfile(p) ? _nvidiaBusy : IsFoxHound(p) ? _foxBusy : _reviBusy;
 
-    /// <summary>Darner and ReVIctory run inside the launcher (their log is on their page); FoxHound runs in its own window.</summary>
+    /// <summary>Darner and ReVIctory run inside the launcher (with a log and an input line); FoxHound runs in its own window.</summary>
     private bool PageRunnerRunning(RunnerProfile p) =>
-        IsNvidiaProfile(p) ? _nvidiaRunning : !SameId(p.Id, "foxhound") && _reviRunning;
+        IsNvidiaProfile(p) ? _nvidiaRunning : !IsFoxHound(p) && _reviRunning;
 
     private (string Exe, string Tag) PageRunnerFiles(RunnerProfile p) =>
         IsNvidiaProfile(p) ? (NvidiaExe, _config.NvidiaTag)
-        : SameId(p.Id, "foxhound") ? (FoxHoundExe, _config.FoxHoundTag)
+        : IsFoxHound(p) ? (FoxHoundExe, _config.FoxHoundTag)
         : (ReVIctoryExe, _config.ReVIctoryTag);
-
-    private RadioButton PageRunnerNavButton(RunnerProfile p) =>
-        IsNvidiaProfile(p) ? NvidiaNavButton : SameId(p.Id, "foxhound") ? FoxHoundNavButton : ReVIctoryNavButton;
 
     /// <summary>
     /// The page runners' cards follow their own installed check (green = installed, dark = not). Called when the list is
-    /// built and whenever one of their pages updates its state (after an install, a delete, a start or a stop).
+    /// built, when the Launch page is shown, and whenever one of them changes state (after an install, a delete, a
+    /// start or a stop).
     /// </summary>
     private void SyncPageRunnerStates()
     {
@@ -234,15 +245,29 @@ public partial class MainWindow
 
     /// <summary>
     /// Sets the panel's actions for the selected runner. A page runner gets Launch Game (or Install when it is not
-    /// installed), Install / Update and Open page; Update Source, Build and GitHub belong to the git runners and are hidden.
-    /// Called after every other button update, so it has the last word.
+    /// installed), Install and Check for updates; Update Source, Build and GitHub belong to the git runners and are
+    /// hidden. Darner also gets Open page; FoxHound its Settings and its tip; ReVIctory its options (the gear) and
+    /// its console. Called after every other button update, so it has the last word.
     /// </summary>
     private void UpdatePageRunnerUi()
     {
         if (PageRunnerOpenButton == null) return;
         var review = _config.ReviewBeforeBuild;
+        // What only FoxHound and ReVIctory have shows with their card and goes away with any other.
+        var fox = IsFoxHound(Selected);
+        FoxHoundSettingsButton.Visibility = fox ? Visibility.Visible : Visibility.Collapsed;
+        ReVIctoryGearButton.Visibility = IsReVIctory(Selected) ? Visibility.Visible : Visibility.Collapsed;
+        LaunchButton.ToolTip = fox && FoxHoundInstalled
+            ? "Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window." : null;
+        // Vodka and VIctory-Bogdy turn the primary button grey until they are built: every other runner gets it back.
+        LaunchButton.Style = (Style)FindResource("PatriotRedButton");
         if (Selected is not { IsPageRunner: true } page)
         {
+            // A page runner that is not installed hides Install and the version line and makes the primary button
+            // "Install": the next card must not inherit that.
+            InstallButton.Visibility = Visibility.Visible;
+            VersionText.Visibility = Visibility.Visible;
+            if (_launchCts == null) LaunchButton.Content = "▶  Launch Game";
             // Vodka and VIctory-Bogdy: ApplyActionButtons already set their Install / Build / Runtime buttons.
             // The generic lines below would overwrite them, so they stop here.
             if (RunnerService.IsChannelRunner(Selected))
@@ -278,8 +303,6 @@ public partial class MainWindow
             System.Windows.Data.BindingOperations.ClearBinding(RunnerColorLegendText, TextBlock.TextProperty);
             PageRunnerEmptyState.Visibility = Visibility.Collapsed;   // the normal runners' log is back
             PlacePageConsoles();
-            VersionText.Visibility = Visibility.Visible;
-            if (_launchCts == null) LaunchButton.Content = "▶  Launch Game";
             SyncActionDock(LaunchActionDock);
             return;
         }
@@ -289,38 +312,49 @@ public partial class MainWindow
         var running = PageRunnerRunning(page);
         var (exe, tag) = PageRunnerFiles(page);
         var idle = !busy && !running && _launchCts == null;
+        var darner = IsNvidiaProfile(page);
 
         UpdateSourceButton.Visibility = Visibility.Collapsed;
         RunnerGithubButton.Visibility = Visibility.Collapsed;
         VodkaGithubButton.Visibility = Visibility.Collapsed;
-        PageRunnerOpenButton.Visibility = Visibility.Visible;
+        PageRunnerOpenButton.Visibility = darner ? Visibility.Visible : Visibility.Collapsed;   // only Darner has a page
         PageRunnerCheckButton.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;
         PageRunnerCheckButton.IsEnabled = idle;
         PageRunnerReleasesButton.Visibility = Visibility.Visible;
-        // One status line: its page's own (installed path and release, update checks, downloads), shown live.
         PageRunnerNoteText.Visibility = Visibility.Collapsed;
         // Darner and ReVIctory run inside the launcher: while one runs, the primary button stops it.
         VodkaCheckButton.Visibility = Visibility.Collapsed;
-        var stoppable = running && !SameId(page.Id, "foxhound");
+        var stoppable = running && !IsFoxHound(page);
         LaunchButton.Content = stoppable ? "■  Stop Game" : installed ? "▶  Launch Game" : "Install";
         LaunchButton.IsEnabled = idle || stoppable;
-        InstallButton.Content = "Install / Update";
+        // Darner's Install goes to its page; FoxHound's and ReVIctory's opens their menu here (Install last / Install old).
+        InstallButton.Content = darner ? "Install / Update" : "Install ▾";
         InstallButton.Tag = "\uE896";
-        InstallButton.ToolTip = null;
+        InstallButton.ToolTip = darner ? null
+            : IsFoxHound(page) ? "Install last downloads the newest stable FoxHound. Install old lets you pick any release, experimental ones included."
+            : "Install last downloads the newest victory.exe. Install old lets you pick any release.";
         InstallButton.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;   // not installed: the primary button installs
         InstallButton.IsEnabled = idle;
 
-        // Its page fills that line in once the page has been shown; until then a short line of our own stands in.
-        RunnerColorLegendText.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding(nameof(TextBlock.Text))
+        // One status line (installed path and release, update checks, downloads), shown live.
+        if (darner)
         {
-            Source = PageRunnerStatusText(page),
-            Converter = new FallbackText(Localizer.T(installed ? "Installed: {0}" : "Not installed yet. Click Install.").Replace("{0}", exe))
-        });
+            // Its page fills that line in once the page has been shown; until then a short line of our own stands in.
+            RunnerColorLegendText.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding(nameof(TextBlock.Text))
+            {
+                Source = NvidiaStatusText,
+                Converter = new FallbackText(Localizer.T(installed ? "Installed: {0}" : "Not installed yet. Click Install.").Replace("{0}", exe))
+            });
+        }
+        else
+        {
+            RunnerColorLegendText.Text = IsFoxHound(page) ? FoxHoundStatus : ReVIctoryStatus;   // replaces Darner's binding
+        }
         // Only a real version is worth a line; "not installed" is already said above and "unknown" says nothing.
         var hasVersion = installed && !string.IsNullOrWhiteSpace(tag);
         VersionText.Text = hasVersion ? "Emulator version: " + tag : "";
         VersionText.Visibility = hasVersion ? Visibility.Visible : Visibility.Collapsed;
-        PageRunnerEmptyText.Text = string.Format(Localizer.T("Progress and logs for {0} are on its page."), page.Name);
+        PageRunnerEmptyText.Text = "Tip: once you are inside the game, press F1 to open the game's own settings menu (DLSS, frame generation, frame rate cap and more).";
         PlacePageConsoles();
         SyncActionDock(LaunchActionDock);
         if (running) SetStatus("Running...", ThemeBrushes.Get("Accent.Light"));
@@ -330,15 +364,13 @@ public partial class MainWindow
     }
 
     /// <summary>
-    /// Primary button of a page runner: Install when it is not installed, else start it. Install, Darner and ReVIctory
-    /// switch to their page first: the install menu, the progress, the game's log and Stop are there. FoxHound opens
-    /// its own window, so the Launch page stays.
+    /// Primary button of a page runner: Install when it is not installed, else start it. FoxHound opens its own
+    /// window; Darner and ReVIctory start here, with their console in the log area, and the same button stops them.
     /// </summary>
     private void PageRunnerPrimary(RunnerProfile p)
     {
         if (!PageRunnerInstalled(p)) { PageRunnerInstall(p); return; }
-        if (SameId(p.Id, "foxhound")) { FoxHoundOpen_Click(this, new RoutedEventArgs()); return; }
-        // Darner and ReVIctory now show their console here, so the game starts (and stops) without leaving Launch.
+        if (IsFoxHound(p)) { FoxHoundOpen_Click(this, new RoutedEventArgs()); return; }
         if (PageRunnerRunning(p))
         {
             if (IsNvidiaProfile(p)) NvidiaStop_Click(this, new RoutedEventArgs());
@@ -349,21 +381,40 @@ public partial class MainWindow
         else ReVIctoryPlay_Click(this, new RoutedEventArgs());
     }
 
-    /// <summary>Install / Update of a page runner: its page's own Install (the menu with Install last and Install old).</summary>
+    /// <summary>
+    /// Install of a page runner: the menu with Install last and Install old. Darner's is on its page, which opens
+    /// first. FoxHound's and ReVIctory's opens on Launch, under the button that was clicked: the primary button while
+    /// nothing is installed, else Install in the dock.
+    /// </summary>
     private void PageRunnerInstall(RunnerProfile p)
     {
-        if (!RequireGamePaths()) return;   // the pages' handlers ask the same; checked here so the page does not open for nothing
-        OpenPageRunnerPage(p);
-        // The install menu opens under the page's Install button: wait until the page is laid out.
+        if (!RequireGamePaths()) return;   // Darner's page asks the same; checked here so the page does not open for nothing
+        if (IsNvidiaProfile(p)) NvidiaNavButton.IsChecked = true;
+        // The menu opens under a button: wait until the page it is on is laid out.
         Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
         {
-            if (IsNvidiaProfile(p)) NvidiaInstall_Click(this, new RoutedEventArgs());
-            else if (SameId(p.Id, "foxhound")) FoxHoundInstall_Click(this, new RoutedEventArgs());
-            else ReVIctoryInstall_Click(this, new RoutedEventArgs());
+            if (IsNvidiaProfile(p)) { NvidiaInstall_Click(this, new RoutedEventArgs()); return; }
+            if (!ReferenceEquals(Selected, p)) return;   // another card was picked meanwhile: its buttons are not this runner's
+            var menu = IsFoxHound(p) ? FoxHoundInstallMenu : ReVIctoryInstallMenu;
+            menu.PlacementTarget = InstallButton.IsVisible ? InstallButton : LaunchButton;
+            menu.IsOpen = true;
         });
     }
 
-    private void OpenPageRunnerPage(RunnerProfile p) => PageRunnerNavButton(p).IsChecked = true;
+    /// <summary>
+    /// The gear on a page runner's card. Darner: its page, where its settings are. FoxHound: its settings pop-up.
+    /// ReVIctory has no settings: its card is selected and its options menu (the gear on the banner) opens.
+    /// </summary>
+    private void OpenPageRunnerSettings(RunnerProfile p)
+    {
+        if (IsNvidiaProfile(p)) { NvidiaNavButton.IsChecked = true; return; }
+        if (IsFoxHound(p)) { FoxHoundSettings_Click(this, new RoutedEventArgs()); return; }
+        RunnerBox.SelectedItem = p;   // shows its banner, and the gear the menu opens beside
+        Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
+        {
+            if (IsReVIctory(Selected) && ReVIctoryGearButton.IsVisible) ReVIctoryGearMenu.IsOpen = true;
+        });
+    }
 
     /// <summary>Shows the bound text, or the fallback while that text is still empty.</summary>
     private sealed class FallbackText(string fallback) : System.Windows.Data.IValueConverter
@@ -471,28 +522,25 @@ public partial class MainWindow
         dock.Visibility = any ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private TextBlock PageRunnerStatusText(RunnerProfile p) =>
-        IsNvidiaProfile(p) ? NvidiaStatusText : SameId(p.Id, "foxhound") ? FoxHoundStatusText : ReVIctoryStatusText;
-
-    /// <summary>Check for updates on Launch: its page's own check (the answer shows in the status line under the name).</summary>
+    /// <summary>Check for updates on Launch: the runner's own check (the answer shows in the status line under the name).</summary>
     private void PageRunnerCheck_Click(object sender, RoutedEventArgs e)
     {
         if (Selected is not { IsPageRunner: true } p) return;
         if (IsNvidiaProfile(p)) NvidiaCheck_Click(sender, e);
-        else if (SameId(p.Id, "foxhound")) FoxHoundCheck_Click(sender, e);
+        else if (IsFoxHound(p)) FoxHoundCheck_Click(sender, e);
         else ReVIctoryCheck_Click(sender, e);
     }
 
-    /// <summary>Releases page on Launch: the same page its own page links to.</summary>
+    /// <summary>Releases page on Launch: where the runner's releases are published.</summary>
     private void PageRunnerReleases_Click(object sender, RoutedEventArgs e)
     {
         if (Selected is not { IsPageRunner: true } p) return;
-        if (SameId(p.Id, "foxhound")) { FoxHoundReleases_Click(sender, e); return; }
+        if (IsFoxHound(p)) { FoxHoundReleases_Click(sender, e); return; }
         if (!IsNvidiaProfile(p)) { ReVIctoryReleases_Click(sender, e); return; }
         NvidiaReleases_Click(sender, e);
     }
 
-    /// <summary>Darner's releases page, like FoxHound's and ReVIctory's own Releases page links.</summary>
+    /// <summary>Darner's releases page.</summary>
     private void NvidiaReleases_Click(object sender, RoutedEventArgs e)
     {
         try { Process.Start(new ProcessStartInfo($"{NvidiaSite}/{NvidiaRepo}/releases") { UseShellExecute = true }); } catch { }
@@ -500,46 +548,44 @@ public partial class MainWindow
 
     // ---- Page runner consoles on Launch --------------------------------------------------------------------------
 
-    private Border? _nvidiaConsoleHome, _reviConsoleHome;
+    private Border? _nvidiaConsoleHome;
 
     /// <summary>
-    /// Darner's and ReVIctory's console (their log and input line) lives on their page. While one of them is selected on
-    /// Launch, the same console is moved into Launch's log area, and it goes back when the page itself is shown. It is the
-    /// same control either way, so nothing about the log or the input changes: only where it is drawn.
+    /// What the log area of Launch shows for a page runner. Darner's console (its log and input line) lives on its
+    /// page: while Darner is selected on Launch, the same control is moved into Launch's log area, and it goes back
+    /// when the page itself is shown, so nothing about the log or the input changes, only where it is drawn.
+    /// ReVIctory's console is part of Launch and shows while ReVIctory is selected. FoxHound runs in its own window
+    /// and has no log: a line says so.
     /// </summary>
     private void PlacePageConsoles()
     {
-        if (PageRunnerConsoleHost == null || NvidiaConsole == null || ReVIctoryConsole == null) return;
+        if (PageRunnerConsoleHost == null || NvidiaConsole == null || ReVIctoryConsoleHost == null) return;
         _nvidiaConsoleHome ??= NvidiaConsole.Parent as Border;
-        _reviConsoleHome ??= ReVIctoryConsole.Parent as Border;
-        if (_nvidiaConsoleHome == null || _reviConsoleHome == null) return;
+        if (_nvidiaConsoleHome == null) return;
 
-        var onLaunch = LaunchView.Visibility == Visibility.Visible;
         var page = Selected is { IsPageRunner: true } sp ? sp : null;
-        Grid? wanted = !onLaunch || page == null || SameId(page.Id, "foxhound") ? null
-            : IsNvidiaProfile(page) ? NvidiaConsole : ReVIctoryConsole;
-
-        void Home(Grid console, Border home)
+        var darnerOnLaunch = LaunchView.Visibility == Visibility.Visible && page != null && IsNvidiaProfile(page);
+        var moved = ReferenceEquals(NvidiaConsole.Parent, PageRunnerConsoleHost);
+        if (darnerOnLaunch && !moved)
         {
-            if (ReferenceEquals(console, wanted) || !ReferenceEquals(console.Parent, PageRunnerConsoleHost)) return;
+            _nvidiaConsoleHome.Child = null;
+            PageRunnerConsoleHost.Child = NvidiaConsole;
+        }
+        else if (!darnerOnLaunch && moved)
+        {
             PageRunnerConsoleHost.Child = null;
-            home.Child = console;
-        }
-        Home(NvidiaConsole, _nvidiaConsoleHome);
-        Home(ReVIctoryConsole, _reviConsoleHome);
-        if (wanted != null && !ReferenceEquals(wanted.Parent, PageRunnerConsoleHost))
-        {
-            ((Border)wanted.Parent).Child = null;
-            PageRunnerConsoleHost.Child = wanted;
+            _nvidiaConsoleHome.Child = NvidiaConsole;
         }
 
-        PageRunnerConsoleHost.Visibility = wanted != null ? Visibility.Visible : Visibility.Collapsed;
-        PageRunnerEmptyState.Visibility = onLaunch && page != null && wanted == null ? Visibility.Visible : Visibility.Collapsed;
+        PageRunnerConsoleHost.Visibility = darnerOnLaunch ? Visibility.Visible : Visibility.Collapsed;
+        ReVIctoryConsoleHost.Visibility = IsReVIctory(page) ? Visibility.Visible : Visibility.Collapsed;
+        PageRunnerEmptyState.Visibility = IsFoxHound(page) ? Visibility.Visible : Visibility.Collapsed;
     }
 
+    /// <summary>Open page on Launch: Darner's own page.</summary>
     private void PageRunnerOpen_Click(object sender, RoutedEventArgs e)
     {
-        if (Selected is { IsPageRunner: true } p) OpenPageRunnerPage(p);
+        if (Selected is { } p && IsNvidiaProfile(p)) NvidiaNavButton.IsChecked = true;
     }
 
     // ---- Favourites ----------------------------------------------------------------------------------------------

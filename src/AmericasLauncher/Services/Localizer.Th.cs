@@ -488,7 +488,7 @@ PROFILE ||| โปรไฟล์
 Quality ||| คุณภาพ
 RESOLUTION ||| ความละเอียด
 Releases page ||| หน้าเผยแพร่เวอร์ชัน
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| ทำงานแยกได้เอง ปุ่มติดตั้งจะดาวน์โหลดและแตกไฟล์ ZIP ของ FoxHound ส่วนปุ่มเปิด FoxHound จะเปิด Foxhound.exe ซึ่งมีหน้าตั้งค่าของตัวเอง (กด F1 ในเกมเพื่อตั้งค่า)
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| ทำงานแยกได้เอง ปุ่มติดตั้งจะดาวน์โหลดและแตกไฟล์ ZIP ของ FoxHound ส่วนปุ่มเปิดเกม จะเปิด Foxhound.exe ซึ่งมีหน้าตั้งค่าของตัวเอง (กด F1 ในเกมเพื่อตั้งค่า)
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| โฟลเดอร์ STREAMLINE (สำหรับ DLSS; bin\x64 ของ NVIDIA Streamline SDK)
 Series S (faster) ||| Series S (เร็วกว่า)
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| เปิด Foxhound.exe โดยมีการตั้งค่าความละเอียด DLSS และโฟลเดอร์ต่าง ๆ ในหน้าต่างของตัวเอง
@@ -629,7 +629,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| เปิด ReVIctory
 Running... ||| กำลังทำงาน...
 Choose a ReVIctory release to download: ||| เลือกเวอร์ชัน ReVIctory ที่ต้องการดาวน์โหลด:
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| ปุ่มติดตั้งจะดาวน์โหลด victory.exe ไปยังโฟลเดอร์เกมที่กำหนดในหน้าตั้งค่า ปุ่มเปิด ReVIctory จะเริ่มทำงาน และปุ่มหยุดจะปิดการทำงาน
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| ปุ่มติดตั้งจะดาวน์โหลด victory.exe ไปยังโฟลเดอร์เกมที่กำหนดในหน้าตั้งค่า ปุ่มเปิดเกมจะเริ่มทำงาน และปุ่มหยุดเกมจะปิดการทำงาน
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| กำหนดโฟลเดอร์เกมในหน้าตั้งค่าก่อน ระบบจะดาวน์โหลด victory.exe ไปไว้ที่นั่น
 Delete victory.exe in folder ||| ลบ victory.exe ในโฟลเดอร์
 Delete everything about ReVIctory ||| ลบข้อมูลทั้งหมดของ ReVIctory

@@ -491,7 +491,7 @@ PROFILE ||| PROFIL
 Quality ||| Qualität
 RESOLUTION ||| AUFLÖSUNG
 Releases page ||| Versionsseite
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Läuft eigenständig. Installieren lädt das FoxHound-ZIP herunter und entpackt es; FoxHound öffnen startet Foxhound.exe, die ein eigenes Einstellungsfenster hat (die Einstellungen des Spiels erreichst du mit F1 im Spiel).
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Läuft eigenständig. Installieren lädt das FoxHound-ZIP herunter und entpackt es; Spiel starten startet Foxhound.exe, die ein eigenes Einstellungsfenster hat (die Einstellungen des Spiels erreichst du mit F1 im Spiel).
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| STREAMLINE-ORDNER (für DLSS; bin\x64 des Streamline SDK von NVIDIA)
 Series S (faster) ||| Series S (schneller)
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| Startet Foxhound.exe. Ihre Einstellungen (Auflösung, DLSS, Ordner ...) befinden sich in ihrem eigenen Fenster.
@@ -637,7 +637,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| ReVIctory starten
 Running... ||| Läuft...
 Choose a ReVIctory release to download: ||| ReVIctory-Version zum Herunterladen wählen:
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| Installieren lädt victory.exe in deinen Spielordner (in den Einstellungen festgelegt). ReVIctory starten startet sie; Stopp beendet sie.
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| Installieren lädt victory.exe in deinen Spielordner (in den Einstellungen festgelegt). Spiel starten startet sie; Spiel beenden beendet sie.
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Lege zuerst den Spielordner in den Einstellungen fest. victory.exe wird dort hineingeladen.
 Delete victory.exe in folder ||| victory.exe im Ordner löschen
 Delete everything about ReVIctory ||| Alles zu ReVIctory löschen

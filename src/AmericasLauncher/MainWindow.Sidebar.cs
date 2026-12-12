@@ -29,7 +29,7 @@ public partial class MainWindow
         ApplyLaunchGroupState(animate: true);
     }
 
-    // Folds the runner pages (CNF, Darner, FoxHound, ReVIctory) under Launch; the chevron turns with it.
+    // Folds the runner pages (CNF, Darner) under Launch; the chevron turns with it.
     private void ApplyLaunchGroupState(bool animate)
     {
         bool folded = _config.LaunchMenuCollapsed;
@@ -246,8 +246,8 @@ public partial class MainWindow
 
     private IEnumerable<ContentControl> SidebarNavItems() => new ContentControl[]
     {
-        HomeNavButton, ReleaseNotesNavButton, LaunchNavButton, CnfNavButton, NvidiaNavButton, FoxHoundNavButton,
-        ReVIctoryNavButton, SaveNavButton, ModsNavButton, FoldersNavButton, RuntimeNavButton, DownloadGameNavButton, PortStatusNavButton,
+        HomeNavButton, ReleaseNotesNavButton, LaunchNavButton, CnfNavButton, NvidiaNavButton,
+        SaveNavButton, ModsNavButton, FoldersNavButton, RuntimeNavButton, DownloadGameNavButton, PortStatusNavButton,
         SettingsNavButton
     };
 

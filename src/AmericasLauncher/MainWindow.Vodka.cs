@@ -74,6 +74,9 @@ public partial class MainWindow
         UpdateSourceButton.ToolTip = "Download or update the runner's source with git. Nothing is built or run.";
         InstallButton.Content = review ? "⚙  Build" : "Install / Update";
         InstallButton.ClearValue(OpacityProperty);   // Vodka greys it out when there is nothing to build
+        InstallButton.ClearValue(Control.BackgroundProperty);   // ... and makes it blue with the yellow dot while a build is pending
+        InstallButton.ClearValue(Control.ForegroundProperty);
+        VodkaBuildDot.Visibility = Visibility.Collapsed;
         InstallButton.ToolTip = review ? "Build the source that is already downloaded. The source is not updated." : null;
     }
 

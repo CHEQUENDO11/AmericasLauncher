@@ -11,9 +11,9 @@ using AmericasLauncher.Services;
 namespace AmericasLauncher;
 
 /// <summary>
-/// ReVIctory (github.com/ReTerryDavis/ReVIctory), a sub-page of Launch next to Darner and FoxHound. Get ReVIctory
-/// downloads victory.exe from a release into a folder the user picks (the folder with the game files). Play starts
-/// victory.exe there, Stop ends it.
+/// ReVIctory (github.com/ReTerryDavis/ReVIctory). It has no page of its own: its card is on the Launch page, and its
+/// buttons, options menu and console are that page's (MainWindow.RunnerList.cs). Install downloads victory.exe from
+/// a release into the Game Folder. Launch Game starts victory.exe there, Stop Game ends it.
 /// </summary>
 public partial class MainWindow
 {
@@ -33,23 +33,16 @@ public partial class MainWindow
 
     private bool ReVIctoryInstalled => ReVIctoryExe != "" && File.Exists(ReVIctoryExe);
 
-    private void UpdateReVIctoryState()
-    {
-        if (ReVIctoryStatusText == null) return;
-        var installed = ReVIctoryInstalled;
-        if (_reviNote != null) ReVIctoryStatusText.Text = _reviNote;
-        else if (_reviBusy) ReVIctoryStatusText.Text = "Working...";
-        else if (_reviRunning) ReVIctoryStatusText.Text = "Running...";
-        else ReVIctoryStatusText.Text = installed
-            ? $"Installed: {ReVIctoryExe}" + (string.IsNullOrEmpty(_config.ReVIctoryTag) ? "" : $" (release {_config.ReVIctoryTag})")
-            : "Not installed yet. Click Install.";
-        ReVIctoryInstallButton.IsEnabled = !_reviBusy && !_reviRunning;
-        ReVIctoryCheckButton.IsEnabled = !_reviBusy && installed;
-        ReVIctoryPlayButton.IsEnabled = !_reviBusy && !_reviRunning && installed;
-        ReVIctoryStopButton.IsEnabled = _reviRunning;
-        SetPagePill(ReVIctoryPill, ReVIctoryPillDot, ReVIctoryLineDot, _reviRunning, _reviBusy, installed);
-        SyncPageRunnerStates();   // its card and panel on the Launch page
-    }
+    /// <summary>The line under its name on Launch: the last result or what it is doing, else where it is installed.</summary>
+    private string ReVIctoryStatus =>
+        _reviNote ?? (_reviBusy ? "Working..."
+            : _reviRunning ? "Running..."
+            : ReVIctoryInstalled
+                ? $"Installed: {ReVIctoryExe}" + (string.IsNullOrEmpty(_config.ReVIctoryTag) ? "" : $" (release {_config.ReVIctoryTag})")
+                : "Not installed yet. Click Install.");
+
+    /// <summary>Its card and panel on the Launch page follow its state (installed, busy, running, the status line).</summary>
+    private void UpdateReVIctoryState() => SyncPageRunnerStates();
 
     private static async Task<System.Text.Json.JsonElement> GetReVIctoryApiAsync(string path)
     {
@@ -92,12 +85,6 @@ public partial class MainWindow
             list.Add((tag, url, pre));
         }
         return list;
-    }
-
-    private void ReVIctoryInstall_Click(object sender, RoutedEventArgs e)
-    {
-        if (!RequireGamePaths()) return;
-        ReVIctoryInstallMenu.IsOpen = true;
     }
 
     private async void ReVIctoryInstallLast_Click(object sender, RoutedEventArgs e)

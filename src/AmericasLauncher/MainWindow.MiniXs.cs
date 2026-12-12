@@ -16,7 +16,6 @@ namespace AmericasLauncher;
 /// <summary>The MiniXS page under Launch: Play (Series S or X), the game exe, Install, Check for updates and Runtime.</summary>
 public partial class MainWindow
 {
-    private bool _mxLoading;
     private bool _mxRunning;
     private bool _mxBusy;
 
@@ -26,16 +25,10 @@ public partial class MainWindow
     /// <summary>The game exe is the Game Executable of Settings: MiniXS plays that one.</summary>
     private string MiniXsGameExe => _config?.GameExe ?? "";
 
+    /// <summary>Refreshes MiniXS's state (installed, runtime, game exe) and the Launch card that shows it.</summary>
     private async Task RefreshMiniXsPageAsync()
     {
-        if (MiniXsView == null) return;
         var state = MiniXsService.LoadState();
-        _mxLoading = true;
-        MiniXsSeriesSButton.IsChecked = state.SeriesS;
-        MiniXsSeriesXButton.IsChecked = !state.SeriesS;
-        _mxLoading = false;
-        MiniXsGamePathText.Text = MiniXsGameExe;
-
         bool installed = MiniXsService.IsInstalled;
         bool ready = await MiniXsRuntimeReadyAsync();
         _mxReady = ready;
@@ -45,12 +38,6 @@ public partial class MainWindow
         else if (!hasGame) MiniXsStatusText.Text = $"Installed: {state.Tag ?? "unknown"}. Set the Game Executable in Settings.";
         else MiniXsStatusText.Text = $"Installed: {state.Tag ?? "unknown"} ({(state.Channel == "stable" ? "Stable" : "Selected version")})";
 
-        MiniXsPlayButton.IsEnabled = installed && ready && hasGame && !_mxRunning && !_mxBusy;
-        MiniXsRuntimeDot.Visibility = ready ? Visibility.Collapsed : Visibility.Visible;
-        MiniXsCheckButton.IsEnabled = installed && !_mxBusy;
-        MiniXsInstallButton.IsEnabled = !_mxRunning && !_mxBusy;
-
-        // The Launch card of MiniXS shows the same state, so it follows the page.
         if (Selected is { } shown && IsMiniXs(shown)) UpdatePageRunnerUi();
     }
 
@@ -60,12 +47,26 @@ public partial class MainWindow
         bool playable = installed && _mxReady && File.Exists(MiniXsGameExe);
         LaunchButton.Content = installed ? "▶  Play" : "Install";
         LaunchButton.IsEnabled = installed ? idle && playable : idle;
-        PageRunnerReleasesButton.Visibility = Visibility.Collapsed;   // MiniXS releases are on its page
+        PageRunnerReleasesButton.Visibility = Visibility.Collapsed;   // MiniXS releases are in Install ▾
         RuntimeButton.Content = "Runtime";
         RuntimeButton.ToolTip = "Download the runtime files MiniXS uses, into its folder.";
         RuntimeButton.Visibility = Visibility.Visible;
         MiniXsLaunchRuntimeDot.Visibility = _mxReady ? Visibility.Collapsed : Visibility.Visible;
+        MiniXsConsoleSwitch.Visibility = Visibility.Visible;
+        ApplyMiniXsConsoleThumb(MiniXsService.LoadState().SeriesS);
         RunnerColorLegendText.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding(nameof(TextBlock.Text)) { Source = MiniXsStatusText });
+    }
+
+    /// <summary>Slides the Series S / Series X thumb to the console the switch shows (same travel as Larpcity's switch).</summary>
+    private void ApplyMiniXsConsoleThumb(bool seriesS)
+    {
+        double target = seriesS ? 0 : 101;
+        if (Math.Abs(MiniXsConsoleThumbOffset.X - target) < 0.5) return;
+        var anim = new System.Windows.Media.Animation.DoubleAnimation(target, TimeSpan.FromMilliseconds(180))
+        {
+            EasingFunction = new System.Windows.Media.Animation.QuadraticEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut }
+        };
+        MiniXsConsoleThumbOffset.BeginAnimation(TranslateTransform.XProperty, anim);
     }
 
     /// <summary>The Direct3D Agility SDK is what MiniXS cannot run without: Play waits for it.</summary>
@@ -107,13 +108,17 @@ public partial class MainWindow
         }
     }
 
-    private void MiniXsSeries_Checked(object sender, RoutedEventArgs e)
+    private void MiniXsSeriesS_Click(object sender, RoutedEventArgs e) => SetMiniXsSeries(seriesS: true);
+
+    private void MiniXsSeriesX_Click(object sender, RoutedEventArgs e) => SetMiniXsSeries(seriesS: false);
+
+    /// <summary>Saves the console Play uses and slides the switch to it.</summary>
+    private void SetMiniXsSeries(bool seriesS)
     {
-        if (_mxLoading) return;
         var state = MiniXsService.LoadState();
-        state.SeriesS = MiniXsSeriesSButton.IsChecked == true;
+        state.SeriesS = seriesS;
         MiniXsService.SaveState(state);
-        _ = RefreshMiniXsPageAsync();
+        ApplyMiniXsConsoleThumb(seriesS);
     }
 
     private void MiniXsInstall_Click(object sender, RoutedEventArgs e) => MiniXsInstallMenu.IsOpen = true;
@@ -213,7 +218,7 @@ public partial class MainWindow
         var state = MiniXsService.LoadState();
         MiniXsStatusText.Text = "Checking for updates...";
         _mxBusy = true;
-        MiniXsCheckButton.IsEnabled = false;
+        UpdatePageRunnerUi();
         try
         {
             var update = MiniXsService.FindUpdate(await MiniXsService.GetReleasesAsync(), state.Tag, state.Channel);

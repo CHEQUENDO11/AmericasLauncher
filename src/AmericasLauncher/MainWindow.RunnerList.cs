@@ -389,6 +389,7 @@ public partial class MainWindow
         {
             RuntimeButton.Visibility = Visibility.Collapsed;
             MiniXsLaunchRuntimeDot.Visibility = Visibility.Collapsed;
+            MiniXsConsoleSwitch.Visibility = Visibility.Collapsed;
         }
         if (running) SetStatus("Running...", ThemeBrushes.Get("Accent.Light"));
         else if (busy) SetStatus("Working...", ThemeBrushes.Get("Accent.Light"));
@@ -442,7 +443,6 @@ public partial class MainWindow
     private void OpenPageRunnerSettings(RunnerProfile p)
     {
         if (IsNvidiaProfile(p)) { NvidiaNavButton.IsChecked = true; return; }
-        if (IsMiniXs(p)) { MiniXsNavButton.IsChecked = true; return; }
         if (IsFoxHound(p)) { FoxHoundSettings_Click(this, new RoutedEventArgs()); return; }
         RunnerBox.SelectedItem = p;   // shows its banner, and the gear the menu opens beside
         Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
@@ -629,7 +629,6 @@ public partial class MainWindow
     {
         if (Selected is not { } p) return;
         if (IsNvidiaProfile(p)) NvidiaNavButton.IsChecked = true;
-        else if (IsMiniXs(p)) MiniXsNavButton.IsChecked = true;
     }
 
     // ---- Favourites ----------------------------------------------------------------------------------------------

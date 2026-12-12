@@ -1447,8 +1447,6 @@ public partial class MainWindow : Window
         ModsView.Visibility = ModsNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         RuntimeView.Visibility = RuntimeNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (RuntimeNavButton.IsChecked == true) _ = RefreshRuntimePageAsync();
-        MiniXsView.Visibility = MiniXsNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-        if (MiniXsNavButton.IsChecked == true) _ = RefreshMiniXsPageAsync();
         FoldersView.Visibility = FoldersNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (FoldersNavButton.IsChecked == true) RefreshFoldersPage();
         if (ModsNavButton.IsChecked == true) { RefreshModsPage(); RefreshVictoryModsPage(); }

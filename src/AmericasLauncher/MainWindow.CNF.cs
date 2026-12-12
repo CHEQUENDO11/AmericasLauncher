@@ -420,7 +420,7 @@ public partial class MainWindow
         if (CnfCardVodka != null)
         {
             CnfCardVodka.Tag = _vodkaOnCnf ? "Selected" : null;
-            var vodkaProfile = _launchProfiles.FirstOrDefault(IsVodka);
+            var vodkaProfile = _profiles.FirstOrDefault(IsVodka) ?? _launchProfiles.FirstOrDefault(IsVodka);
             var vodkaInstalled = vodkaProfile != null && _runners.IsInstalled(vodkaProfile);
             var vodkaUpdate = vodkaInstalled && vodkaProfile?.HealthState == RunnerHealthState.UpdateAvailable;
             if (CnfCardVodkaTint != null)

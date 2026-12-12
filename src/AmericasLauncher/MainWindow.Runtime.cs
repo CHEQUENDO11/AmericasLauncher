@@ -244,14 +244,29 @@ public partial class MainWindow
         var files = layout.Files
             .Where(f => !f.Path.Contains("development", StringComparison.OrdinalIgnoreCase) && scriptNames.Contains(FileName(f.Path)))
             .ToList();
+        // MFG Unlocker is not in the runner's own hash list, so it is added from Vodka's list at Vodka's path.
+        var layoutNames = new HashSet<string>(layout.Files.Select(f => FileName(f.Path)), StringComparer.OrdinalIgnoreCase);
+        files.AddRange(vodka.Files.Where(f => f.Component == "MFG" && !layoutNames.Contains(FileName(f.Path))));
         set = new RuntimeCheck.RuntimeSet(runnerId, files);
         return true;
     }
 
     private static RuntimeCheck.RuntimeResult PresenceResult(RuntimeCheck.RuntimeSet set, string root) =>
         new(set.Files.GroupBy(f => f.Component)
-            .Select(g => new RuntimeCheck.ComponentResult(g.Key, g.Count(f => File.Exists(Path.Combine(root, f.Path))), g.Count()))
+            .Select(g => new RuntimeCheck.ComponentResult(g.Key, g.Count(f => Present(root, f)), g.Count()))
             .ToList());
+
+    /// <summary>A file counts as there at its expected path, or anywhere under the bin folder with the same name.</summary>
+    private static bool Present(string root, RuntimeCheck.RuntimeFile f)
+    {
+        if (File.Exists(Path.Combine(root, f.Path))) return true;
+        try
+        {
+            return Directory.Exists(root) && Directory.EnumerateFiles(root, FileName(f.Path), SearchOption.AllDirectories).Any();
+        }
+        catch (IOException) { return false; }
+        catch (UnauthorizedAccessException) { return false; }
+    }
 
     private static void LogRuntimeError(string runnerId, string component, Exception ex)
     {
